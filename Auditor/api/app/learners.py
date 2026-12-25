@@ -20,6 +20,13 @@ r=Table('learner_question_record',b.md,Column('user_id',String(36),ForeignKey('l
 cr=Table('learner_card_record',b.md,Column('user_id',String(36),ForeignKey('learner_user.id',ondelete='CASCADE'),primary_key=True),Column('card_id',String(64),ForeignKey('bank_flashcard.id'),primary_key=True),Column('favorite',Boolean,nullable=False),Column('rating',String(8)),Column('updated_at',DateTime,nullable=False),mysql_charset='utf8mb4')
 e=Table('learner_activity',b.md,Column('id',String(36),primary_key=True),Column('user_id',String(36),ForeignKey('learner_user.id',ondelete='CASCADE'),nullable=False,index=True),Column('at',DateTime,nullable=False),Column('payload',JSON,nullable=False),mysql_charset='utf8mb4')
 
+owner = Table('learner_owner', b.md,
+    Column('slot', Integer, primary_key=True, autoincrement=False),
+    Column('user_id', String(36), ForeignKey('learner_user.id'), nullable=False))
+
+def owner_id():
+    return select(owner.c.user_id).where(owner.c.slot == 1).scalar_subquery()
+
 def migrate_learners(db):
     b.md.create_all(db)
     with db.begin() as c:c.execute(text("UPDATE schema_metadata SET version='0.6.0' WHERE name='auditor' AND version='0.5.0'"))
@@ -28,7 +35,7 @@ def csrf(req):
 def require_learner(req:Request):
     csrf(req);token=req.cookies.get(COOKIE,'')
     if len(token)!=43:raise HTTPException(401,'학습자 로그인이 필요합니다.')
-    with engine.connect() as c: user=c.execute(select(u.c.id,u.c.username).join(s,s.c.user_id==u.c.id).where(s.c.token_hash==digest(token),s.c.expires_at>now())).mappings().first()
+    with engine.connect() as c: user=c.execute(select(u.c.id,u.c.username).join(s,s.c.user_id==u.c.id).where(u.c.id==owner_id(),s.c.token_hash==digest(token),s.c.expires_at>now())).mappings().first()
     if not user:raise HTTPException(401,'학습자 로그인이 필요합니다.')
     expected=req.headers.get('X-Learner-Account')
     if expected is not None and expected!=user['username']:raise HTTPException(409,'계정이 변경되었습니다. 페이지를 새로고침하세요.')
@@ -38,19 +45,14 @@ class Credentials(Strict):
     username:str=Field(min_length=1,max_length=64)
     password:str=Field(min_length=1,max_length=256)
 def secure():return os.getenv('LEARNER_COOKIE_SECURE','true').lower()!='false'
-@router.post('/auth/register',status_code=201)
-def register(body:Credentials,req:Request):
-    csrf(req);name=body.username.strip().lower()
-    if not re.fullmatch(r'[a-z0-9_.-]{4,64}',name) or len(body.password)<12:raise HTTPException(422,'아이디는 영문·숫자·_.- 4~64자, 비밀번호는 12자 이상입니다.')
-    try:
-        with engine.begin() as c:c.execute(insert(u).values(id=str(uuid4()),username=name,password_hash=password_hash(body.password),failed_attempts=0,created_at=now()))
-    except IntegrityError:raise HTTPException(409,'사용할 수 없는 아이디입니다.')
-    return {'status':'registered'}
+@router.post('/auth/register')
+def register():
+    raise HTTPException(403, '개인 전용 서비스로 회원가입이 제한됩니다.')
 @router.post('/auth/login')
 def login(body:Credentials,req:Request,response:Response):
     csrf(req);token=None;current=now()
     with engine.begin() as c:
-        user=c.execute(select(u).where(u.c.username==body.username.strip().lower()).with_for_update()).mappings().first()
+        user=c.execute(select(u).where(u.c.id==owner_id(),u.c.username==body.username.strip().lower()).with_for_update()).mappings().first()
         valid=verify_password(body.password,user['password_hash'] if user else DUMMY)
         if user and not (user['locked_until'] and user['locked_until']>current):
             if valid:
