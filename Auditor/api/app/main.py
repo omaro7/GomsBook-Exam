@@ -61,8 +61,11 @@ app.include_router(flashcard_public)
 app.include_router(learner_router)
 from .practice import router as practice_router
 app.include_router(practice_router)
-from .practice_records import router as records_router, expire_practice
+from .practice_records import router as records_router, expire_practice, subjects, glossary
 app.include_router(records_router)
+# Keep the short practice URLs under the same learner authentication.
+app.add_api_route("/practice/subjects", subjects, methods=["GET"])
+app.add_api_route("/practice/glossary", glossary, methods=["GET"])
 from .practice_issues import router as issues_router
 app.include_router(issues_router)
 app.include_router(exam_router)

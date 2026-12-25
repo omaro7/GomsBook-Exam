@@ -127,7 +127,7 @@ def figure(year:int, number:int, choice:int=0):
         im.crop(tuple(box)).save(buf, format='PNG')
         return Response(buf.getvalue(), media_type='image/png')
 
-@router.get("/{year}")
+@router.get("/{year:int}")
 def catalog(year:int):
     return [dict(number=n,count=len(q["answers"]) if multiple(q) else 1,subject=q["subject"],status=q["status"],options=q["options"],**reader_text(year,n,q))
             for n,q in rows(year,with_text=True).items()]
