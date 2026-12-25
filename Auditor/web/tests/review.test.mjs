@@ -1,0 +1,15 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {parseStudy,parseExam,saveExam,questionRows,cardRows,removeQuestionFavorites,removeCardFavorites} from '../src/review/engine.ts';
+const qs=[{questionId:'AUDITOR-1',year:2026,category:'A',answer:2,options:['1','2']},{questionId:'AUDITOR-2',year:2026,category:'B',answer:1,options:['1','2']},{questionId:'AUDITOR-3',year:2025,category:'A',answer:1,options:['1','2']}];
+const study={favorites:['AUDITOR-1','AUDITOR-2'],records:{'AUDITOR-1':{choice:1,correct:false},'AUDITOR-2':{choice:1,correct:true}}};
+const exam=saveExam({},qs.slice(0,2),{'AUDITOR-1':1},42);
+const cards=[{id:'AUDITOR-a',year:2026,category:'A'},{id:'AUDITOR-b',year:2026,category:'B'}];const records={'AUDITOR-a':{rating:'hard',favorite:true},'AUDITOR-b':{rating:'easy',favorite:true}};
+test('old study format preserved and malformed data ignored',()=>{assert.deepEqual(parseStudy(JSON.stringify(study)),study);assert.deepEqual(parseStudy('bad'),{favorites:[],records:{}});assert.deepEqual(parseStudy('{"favorites":["AUDITOR-1","AUDITOR-1",1],"records":[]}'),{favorites:['AUDITOR-1'],records:{}})});
+test('exam submission distinguishes wrong and unanswered',()=>{assert.deepEqual(exam,{'AUDITOR-1':{choice:1,correct:false,submittedAt:42},'AUDITOR-2':{choice:null,correct:false,submittedAt:42}});assert.deepEqual(parseExam(JSON.stringify(exam)),exam)});
+test('new partial exam preserves nonparticipating results',()=>{const next=saveExam(exam,[qs[0]],{'AUDITOR-1':2},43);assert.equal(next['AUDITOR-1'].correct,true);assert.deepEqual(next['AUDITOR-2'],exam['AUDITOR-2']);assert.equal(exam['AUDITOR-1'].correct,false)});
+test('wrong from both sources deduplicated',()=>assert.deepEqual(questionRows(qs,study,exam,'wrong','전체 과목',2026).map(q=>q.questionId),['AUDITOR-1']));
+test('unanswered not included in wrong unless study wrong',()=>assert.deepEqual(questionRows(qs,study,exam,'unanswered','전체 과목',2026).map(q=>q.questionId),['AUDITOR-2']));
+test('favorites filter by subject and year',()=>{assert.equal(questionRows(qs,study,exam,'questions','B',2026).length,1);assert.equal(questionRows(qs,study,exam,'questions','전체 과목',2025).length,0)});
+test('card difficulty and favorites separate',()=>{assert.equal(cardRows(cards,records,'cards','전체 과목',2026).length,2);assert.equal(cardRows(cards,records,'hard','전체 과목',2026).length,1)});
+test('bulk question unstar preserves attempts',()=>{const next=removeQuestionFavorites(study,['AUDITOR-1']);assert.deepEqual(next.favorites,['AUDITOR-2']);assert.deepEqual(next.records,study.records);assert.equal(study.favorites.length,2)});
+test('bulk card unstar preserves rating',()=>{const next=removeCardFavorites(records,['AUDITOR-a','unknown']);assert.deepEqual(next['AUDITOR-a'],{rating:'hard',favorite:false});assert.equal(next['AUDITOR-b'].favorite,true);assert.equal(records['AUDITOR-a'].favorite,true)});

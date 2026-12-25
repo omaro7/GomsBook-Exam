@@ -1,0 +1,73 @@
+:root{
+ --ink:#172741;--muted:#52637c;--line:#dce4f0;--accent:#345ada;
+ --soft:#eef4ff;--radius:14px;--space:clamp(14px,1.5vw,22px)
+}
+.admin-main :is(.catalog,.catalog-review){padding:0}
+.admin-main h2+p:not([role]){color:var(--muted);margin:6px 0 20px}
+.admin-main :is(.extract-form,.job-panel,.manual-form,.bank-editor,.cat-controls,.cards article,section>.admin-form,section>form.bank-filter),.login-card{
+ background:white;border:1px solid var(--line);border-radius:var(--radius);padding:var(--space);margin:16px 0;box-shadow:0 3px 9px #23376606
+}
+.admin-main :is(.section-title,.bank-actions,.job-tools,.upload-foot){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-main :is(.bank-filter,.admin-form,.cat-query,.extract-form,.job-tools,.bank-editor) :is(input:not([type=checkbox],[type=radio]),select,textarea),.login-card input{
+ box-sizing:border-box;min-width:0;max-width:100%;border:1px solid #cbd7e6;border-radius:8px;
+ min-height:40px;padding:8px 12px;font:400 14px/1.55 "Segoe UI","Malgun Gothic",sans-serif;color:var(--ink);background:white
+}
+.admin-main :is(input,textarea,select):focus-visible{border-color:var(--accent);outline:3px solid #345ada24}
+.admin-main :is(.primary,.bank-filter>button[type=submit],form.bank-filter>button:first-of-type),.login-card button{
+ background:var(--accent);border-color:transparent;color:white
+}
+.admin-main button.primary:hover:enabled,.login-card button:hover:enabled{background:#2544b6;color:white}
+.admin-main .bank-filter label,.extract-form label{font-size:14px;font-weight:600;color:#304360;gap:7px}
+.admin-main .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px}
+.admin-main .cards article{display:grid;gap:10px;text-transform:uppercase;color:var(--muted)}
+.admin-main .cards article span{font-size:22px;color:var(--accent)}
+.admin-main [role=alert],.admin-main p[role=status]{padding:12px 16px;border-radius:9px;background:#fff0ef;color:#993335;overflow-wrap:anywhere}
+.admin-main p[role=status]{background:var(--soft);color:#23489f}
+.extract-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.extract-form label{display:grid;min-width:0}
+.extract-form :is(input,select){width:100%}
+.extract-form:has(label:nth-of-type(2):last-of-type){align-items:end}
+.admin-main .extract-form input[type=file]{
+ border:1px dashed #a5bde3;padding:14px;background:#f7faff;color:var(--muted);cursor:pointer;text-overflow:ellipsis
+}
+.extract-form input::file-selector-button{
+ background:white;border:1px solid #bfd0ef;border-radius:7px;font:inherit;font-weight:600;
+ color:#2850c6;padding:7px 14px;margin-right:12px;cursor:pointer
+}
+.extract-form input[type=file]:hover::file-selector-button{background:var(--soft)}
+.upload-foot{grid-column:1/-1;justify-content:space-between;color:var(--muted);font-size:13px}
+.upload-foot button{padding:10px 26px;font-size:15px}
+.admin-main .job-panel{padding:0;overflow:hidden;margin-top:24px}
+.job-tools{padding:16px var(--space)}
+.job-tools h3{margin:0 auto 0 0;font-size:18px}
+.job-tools h3 small{color:var(--accent);margin-left:6px;font-size:14px}
+.job-tools input{width:270px}
+.job-list :is(.job-columns,button){
+ display:grid;align-items:center;grid-template-columns:100px minmax(0,1fr) 100px 18px;gap:14px;
+ width:100%;box-sizing:border-box;text-align:left;padding:12px var(--space);border:0;border-radius:0;border-top:1px solid #e7edf5
+}
+.job-list .job-columns{background:#f6f8fc;color:var(--muted);font-size:13px;font-weight:600;padding-block:10px}
+.job-list button{font-weight:400;overflow-wrap:anywhere;color:var(--ink)}
+.job-list button:focus-visible{outline-offset:-3px}
+.job-list button.active{background:var(--soft);box-shadow:inset 3px 0 var(--accent)}
+.job-list button i{font:22px/1 Arial;color:#7b90ad}
+.job-list strong{color:#36548b}
+.job-list small,.rd-head strong[data-state]{justify-self:start;border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700;background:#e3edff;color:#244dbb}
+:is(.job-list,.rd-head) [data-state=REVIEW_REQUIRED]{background:#fff1d3;color:#85510c}
+:is(.job-list,.rd-head) [data-state=APPROVED]{background:#dcf7eb;color:#08664f}
+:is(.job-list,.rd-head) [data-state=FAILED]{background:#ffe9eb;color:#ab253d}
+.job-list p{text-align:center;padding:24px;color:var(--muted)}
+.job-panel>.section-title{justify-content:center;border-top:1px solid var(--line);padding:14px}
+.job-panel>.section-title:not(:has(button:enabled)){display:none}
+.job-back{margin-bottom:14px}
+.rd{scroll-margin-top:16px}
+@media(max-width:900px){
+ .extract-form{grid-template-columns:minmax(0,1fr)}
+ .job-tools h3,.job-tools input{flex-basis:100%}
+ .job-list .job-columns{display:none}
+ .job-list button{grid-template-columns:1fr auto;gap:6px}
+ .job-list button span{grid-row:2;grid-column:1/-1}
+ .job-list button i{display:none}
+ .job-tools select,.upload-foot button{flex:1}
+ .admin-main .manual-grid{grid-template-columns:minmax(0,1fr)}
+}

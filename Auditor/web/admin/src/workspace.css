@@ -1,0 +1,63 @@
+body{margin:0;background:#f5f7fb;color:#172741;font:14px/1.55 "Segoe UI","Malgun Gothic",sans-serif;word-break:keep-all}
+button,input,select,textarea{font:inherit;accent-color:#345ada}
+button{border:1px solid #d7dfec;border-radius:8px;padding:8px 14px;background:white;color:#304360;font-weight:600;cursor:pointer}
+button:hover:enabled{background:#eff4ff;color:#244dc7}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #74a5ff;outline-offset:2px}
+.admin-header,.identity,.tools,.tools label,.qrow,.qrow label{display:flex;align-items:center}
+.admin-header{background:white;border-bottom:1px solid #dee5ef;justify-content:space-between;flex-wrap:wrap;padding:13px 26px}
+.identity{gap:11px}
+.identity b{background:#345ada;color:white;border-radius:11px;font:bold 23px/36px Arial;text-align:center;width:36px}
+.identity h1{font-size:19px;letter-spacing:-.6px;margin:0}
+.identity span{color:#345ada}
+.identity small{border-left:1px solid #dde3ef;padding-left:12px}
+.identity small,.account,.hint{color:#566781}
+.admin-layout{grid-template-columns:236px minmax(0,1fr);min-height:calc(100vh - 67px)}
+.admin-layout nav{background:#152442;padding:20px 14px;gap:3px;position:sticky;top:0;height:100dvh;overflow:auto;box-sizing:border-box}
+.admin-layout nav :is(button,a){border:0;background:transparent;color:#dce5f7;font-size:14px;padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:500}
+.admin-layout nav :is(button,a):hover{background:#23395e;color:white}
+.admin-layout nav button[aria-current=page]{background:#365fe2;color:white;font-weight:700}
+.admin-layout nav .nav-label{font-size:12px;color:#9dafcd;margin:14px 14px 3px;padding:0;font-weight:700}
+.admin-layout nav a{margin-top:16px;border-top:1px solid #354565}
+.admin-layout nav a:after{content:" ↗"}
+main.admin-main{box-sizing:border-box;max-width:1540px;min-width:0;padding:30px clamp(18px,3vw,56px)}
+.admin-main h2{font-size:25px;letter-spacing:-.8px;margin:0 0 6px}
+.hint{margin:0 0 20px}
+.query,.results,#knowledge-editor{background:white;border:1px solid #dfe5ef;border-radius:14px;box-shadow:0 3px 9px #23376606}
+.query,#knowledge-editor{padding:18px 22px;margin:16px 0}
+.query label{font-weight:600;gap:7px}
+.query label:first-child{max-width:190px}
+.query input{font-weight:400;height:40px;box-sizing:border-box}
+.query button,.tools .generate,.admin-form button[type=submit]{background:#345ada;color:white;border-color:transparent;min-width:90px}
+.query button:hover:enabled,.tools .generate:hover:enabled{background:#2544b6;color:white}
+.tools{position:sticky;top:0;z-index:3;gap:10px;padding:13px 18px;background:white;border-radius:14px 14px 0 0;flex-wrap:wrap;box-shadow:0 1px #dfe5ef}
+.tools span{margin-right:auto;color:#546681}
+.tools label,.qrow label{cursor:pointer;gap:10px;font-weight:600}
+.results input{width:17px;height:17px;margin:0;cursor:pointer}
+.results p{text-align:center;padding:32px}
+.qrow{border-top:1px solid #e6ebf3}
+.qrow:last-child{border-radius:0 0 14px 14px}
+.qrow:hover{background:#f7f9fe}
+.qrow:has(:checked){background:#eef4ff;box-shadow:inset 3px 0 #345ada}
+.qrow label{padding:22px 18px}
+.qrow button,.qrow button:hover:enabled{flex:1;display:grid;grid-template-columns:auto 1fr auto;gap:5px 12px;align-items:center;min-width:0;text-align:left;background:transparent;border:none;padding:15px 18px 15px 0;font-weight:400;overflow-wrap:anywhere}
+.qrow strong{color:#3155bc}
+.qrow button>span:first-of-type{color:#52637c;font-size:13px}
+.preview{grid-column:1/-1;font-size:15px;color:#24344c}
+.qrow small{background:#edf1f6;color:#51617a;font-weight:600;padding:3px 10px;border-radius:16px}
+.qrow [data-state=APPROVED]{background:#dcf7eb;color:#08664f}
+.qrow [data-state=REVIEW_REQUIRED]{background:#fff1d3;color:#945707}
+.qrow :is([data-state=FAILED],em){background:#ffe9eb;color:#ab253d}
+.qrow :is([data-state=RUNNING],[data-state=QUEUED]){background:#e3edff;color:#244dbb}
+@media(max-width:900px){
+ .admin-layout{display:block}
+ .admin-layout nav{position:static;height:auto;flex-direction:row;white-space:nowrap;padding:8px}
+ .admin-layout nav .nav-label,.identity small{display:none}
+ .admin-layout nav a{margin:0}
+ .admin-header,main.admin-main,.query,.tools{padding:12px}
+ .tools{font-size:12px;gap:7px}
+ .tools button{padding:7px}
+ .qrow label{padding:16px 12px}
+ .qrow button{gap:6px;font-size:12px}
+ .preview{font-size:14px}
+}

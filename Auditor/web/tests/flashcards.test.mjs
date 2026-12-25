@@ -1,0 +1,12 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {selectCards,updateRecord,parseRecords,tally,move} from '../src/flashcards/engine.ts';
+const cards=[{id:'AUDITOR-a',year:2026,category:'A'},{id:'AUDITOR-b',year:2026,category:'B'},{id:'AUDITOR-c',year:2025,category:'A'}];
+test('year and subject filtering',()=>assert.deepEqual(selectCards(cards,{},'A','all').map(c=>c.id),['AUDITOR-a']));
+test('new cards only',()=>assert.deepEqual(selectCards(cards,{'AUDITOR-a':{rating:'easy'}},'전체 과목','new').map(c=>c.id),['AUDITOR-b']));
+test('hard and favorites independent',()=>{const r={'AUDITOR-a':{rating:'hard'},'AUDITOR-b':{rating:'easy',favorite:true}};assert.deepEqual(selectCards(cards,r,'전체 과목','hard').map(c=>c.id),['AUDITOR-a']);assert.deepEqual(selectCards(cards,r,'전체 과목','favorite').map(c=>c.id),['AUDITOR-b'])});
+test('rating preserves favorite and other cards',()=>{const r={'AUDITOR-a':{favorite:true},'AUDITOR-b':{rating:'easy'}};assert.deepEqual(updateRecord(r,'AUDITOR-a',{rating:'hard'}),{'AUDITOR-a':{favorite:true,rating:'hard'},'AUDITOR-b':{rating:'easy'}});assert.equal(r['AUDITOR-a'].rating,undefined)});
+test('favorite preserves rating',()=>assert.deepEqual(updateRecord({'AUDITOR-a':{rating:'normal'}},'AUDITOR-a',{favorite:true})['AUDITOR-a'],{rating:'normal',favorite:true}));
+test('invalid persistence is safe',()=>{for(const s of [null,'bad','[]','null','42'])assert.deepEqual(parseRecords(s),{});assert.deepEqual(parseRecords('{"AUDITOR-a":{"rating":"bad","favorite":"yes"}}'),{'AUDITOR-a':{favorite:false}})});
+test('persisted valid ratings',()=>assert.deepEqual(parseRecords('{"AUDITOR-a":{"rating":"hard","favorite":true}}'),{'AUDITOR-a':{rating:'hard',favorite:true}}));
+test('summary separates unreviewed and ratings',()=>assert.deepEqual(tally(cards,{'AUDITOR-a':{rating:'easy',favorite:true},'AUDITOR-b':{rating:'hard'}}),{total:3,hard:1,normal:0,easy:1,new:1,favorite:1}));
+test('navigation bounds including empty',()=>{assert.equal(move(0,-1,3),0);assert.equal(move(2,1,3),2);assert.equal(move(1,-1,3),0);assert.equal(move(0,1,0),0)});

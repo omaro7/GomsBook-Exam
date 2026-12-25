@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "minItems": 1,
+  "maxItems": 2000,
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "questionId": {
+        "maxLength": 64,
+        "title": "Questionid",
+        "type": "string"
+      },
+      "year": {
+        "maximum": 2100,
+        "minimum": 1900,
+        "title": "Year",
+        "type": "integer"
+      },
+      "examType": {
+        "const": "A",
+        "title": "Examtype",
+        "type": "string"
+      },
+      "category": {
+        "maxLength": 255,
+        "minLength": 1,
+        "title": "Category",
+        "type": "string"
+      },
+      "questionNo": {
+        "maximum": 9999,
+        "minimum": 1,
+        "title": "Questionno",
+        "type": "integer"
+      },
+      "question": {
+        "maxLength": 50000,
+        "minLength": 1,
+        "title": "Question",
+        "type": "string"
+      },
+      "options": {
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 10,
+        "minItems": 2,
+        "title": "Options",
+        "type": "array"
+      },
+      "answer": {
+        "maximum": 10,
+        "minimum": 1,
+        "title": "Answer",
+        "type": "integer"
+      },
+      "answerStatus": {
+        "enum": [
+          "PROVISIONAL",
+          "FINAL"
+        ],
+        "title": "Answerstatus",
+        "type": "string"
+      },
+      "sourcePage": {
+        "maximum": 250,
+        "minimum": 1,
+        "title": "Sourcepage",
+        "type": "integer"
+      },
+      "assets": {
+        "items": {
+          "$ref": "#/$defs/Asset"
+        },
+        "maxItems": 20,
+        "title": "Assets",
+        "type": "array"
+      }
+    },
+    "required": [
+      "questionId",
+      "year",
+      "examType",
+      "category",
+      "questionNo",
+      "question",
+      "options",
+      "answer",
+      "answerStatus",
+      "sourcePage",
+      "assets"
+    ],
+    "title": "Canonical",
+    "type": "object"
+  },
+  "$defs": {
+    "Asset": {
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "enum": [
+            "SOURCE_PREVIEW",
+            "OPTION_IMAGE",
+            "QUESTION_IMAGE"
+          ],
+          "title": "Type",
+          "type": "string"
+        },
+        "path": {
+          "maxLength": 180,
+          "pattern": "^assets/[A-Za-z0-9_-]+\\.png$",
+          "title": "Path",
+          "type": "string"
+        },
+        "sourcePage": {
+          "maximum": 250,
+          "minimum": 1,
+          "title": "Sourcepage",
+          "type": "integer"
+        },
+        "optionNo": {
+          "anyOf": [
+            {
+              "maximum": 10,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Optionno"
+        },
+        "adminOnly": {
+          "title": "Adminonly",
+          "type": "boolean"
+        },
+        "containsAnswerMark": {
+          "title": "Containsanswermark",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "type",
+        "path",
+        "sourcePage",
+        "adminOnly",
+        "containsAnswerMark"
+      ],
+      "title": "Asset",
+      "type": "object"
+    }
+  }
+}

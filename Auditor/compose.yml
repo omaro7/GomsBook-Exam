@@ -1,0 +1,81 @@
+name: gomsbook-auditor
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: auditor
+      MYSQL_USER: auditor
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Run scripts/Initialize-Auditor.ps1}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Run scripts/Initialize-Auditor.ps1}
+      TZ: Asia/Seoul
+    volumes:
+      - db-data:/var/lib/mysql
+      - ./deploy/mysql/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysql --protocol=TCP -h 127.0.0.1 -u auditor -p\"$$MYSQL_PASSWORD\" auditor -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    restart: unless-stopped
+  api:
+    build: ./api
+    volumes:
+      - ./output/restored:/restored:ro
+      - ./output/learning:/learning:ro
+    environment:
+      ADMIN_COOKIE_SECURE: ${ADMIN_COOKIE_SECURE:-false}
+      LEARNER_COOKIE_SECURE: ${LEARNER_COOKIE_SECURE:-false}
+      DB_HOST: db
+      DB_NAME: auditor
+      DB_USER: auditor
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Missing password}
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  worker:
+    build: ./worker
+    environment:
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      DB_HOST: db
+      DB_NAME: auditor
+      DB_USER: auditor
+      DB_PASSWORD: ${MYSQL_PASSWORD:?Missing password}
+    volumes:
+      - ./source:/workspace/source:ro
+      - ./content:/workspace/content
+      - ./output:/workspace/output
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import time,pathlib; assert time.time()-pathlib.Path('/tmp/worker-heartbeat').stat().st_mtime < 45"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    ports:
+      - "127.0.0.1:${WEB_PORT:-18080}:80"
+      - "${PRACTICE_BIND:-127.0.0.1}:18081:8081"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/auditor/"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+volumes:
+  db-data:

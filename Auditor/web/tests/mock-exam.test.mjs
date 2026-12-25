@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {secondsLeft,summarize,recordAnswer,clockText} from '../src/exam/engine.ts';
+const questions=[{questionId:'a',category:'A',answer:2,options:['1','2','3','4']},{questionId:'b',category:'A',answer:1,options:['1','2','3','4']},{questionId:'c',category:'B',answer:4,options:['1','2','3','4']}];
+test('deadline is absolute and rounds remaining seconds up',()=>{assert.equal(secondsLeft(10000,0),10);assert.equal(secondsLeft(10000,9999),1);assert.equal(secondsLeft(10000,10001),0)});
+test('clock formats minute and second',()=>assert.equal(clockText(605),'10:05'));
+test('answers can be changed before deadline; other answers retained',()=>assert.deepEqual(recordAnswer({a:1,b:2},questions[0],2,10000,9999,false),{a:2,b:2}));
+test('cannot record after deadline or submission',()=>{const a={a:1};assert.equal(recordAnswer(a,questions[0],2,10000,10000,false),a);assert.equal(recordAnswer(a,questions[0],2,10000,5000,true),a)});
+test('invalid choice is rejected',()=>{const a={};for(const n of [0,5,1.5,NaN])assert.equal(recordAnswer(a,questions[0],n,10000,5000,false),a)});
+test('grading separates wrong and unanswered and uses total denominator',()=>{const r=summarize(questions,{a:2,b:2});assert.deepEqual([r.correct,r.wrong,r.unanswered,r.score],[1,1,1,33.3]);assert.deepEqual(r.bySubject.A,{total:2,correct:1,wrong:1,unanswered:0});assert.deepEqual(r.bySubject.B,{total:1,correct:0,wrong:0,unanswered:1})});
+test('all unanswered and empty exam safe',()=>{assert.equal(summarize(questions,{}).unanswered,3);assert.equal(summarize([],{}).score,0)});
+test('invalid stored answers count as unanswered',()=>assert.equal(summarize(questions,{a:0,b:9,c:1.5}).unanswered,3));

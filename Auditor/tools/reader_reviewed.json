@@ -1,0 +1,620 @@
+{
+  "2026-3": {
+    "sig": "3f8e4ac7fabb0bfd77b6814c85681a65cf1166948d1bb663fe2e577b498dc1ba",
+    "image": false,
+    "cards": true,
+    "text": "「정보시스템 감리 수행가이드(한국지능정보사회진흥원)」에서 정한 ‘부적합’판정에 해당하는 평가 기준은 모두 몇 개인가?",
+    "options": [
+      "3개",
+      "4개",
+      "5개",
+      "6개"
+    ],
+    "style": "passage",
+    "material": "1. 시스템 동작 중단 결함\n2. 원인이 규명되지 않은 결함\n3. 중요 과업 요건이 구현되지 않은 경우\n4. 다른 기능 수행에 영향을 미치는 결함\n5. 검사기준서의 요건을 충족하지 못한 결함\n6. 감리 기간 내 보완되지 않은 기타 결함"
+  },
+  "2026-12": {
+    "sig": "3529f2842c6ad9b4863c869669934527e20f980b02eabd9a2e30d2ba3651d612",
+    "image": false,
+    "cards": true,
+    "text": "다음 중 현재의 ‘원가성과지수(CPI)가 앞으로도 계속 적용될 것으로 예상될 때’ 완료시점산정치 (EAC)를 계산하는 방법으로 가장 적절한 것은?",
+    "options": [
+      "EAC = AC + [(BAC - EV)/(CPI x SPI)]",
+      "EAC = AC + (BAC - EV)",
+      "EAC = BAC/CPI",
+      "EAC = AC + Bottom-up ETC"
+    ],
+    "style": "passage",
+    "material": "[BAC : 완료시점예산, EV : 획득가치, AC : 실제 원가, CPI : 원가성과지수, SPI :일정성과지수, ETC : 잔여분산정치]",
+    "styles": [
+      "formula",
+      "formula",
+      "formula",
+      "formula"
+    ]
+  },
+  "2026-26": {
+    "sig": "6f232ccb8c0004eaf862cf01df0507cdbb8898980b8fe16fb530feb07058ba09",
+    "image": false,
+    "cards": true,
+    "text": "공공기관 A에서 민원관리 정보시스템을 새로 개발하면서 기능점수(function point) 분석을 수행하고 있다. 시스템 분석 과정에서 아래와 같은 요구사항들이 파악되었다. 아래 민원관리 시스템 기능점수의 Internal Logical File(ILF)과 External Interface File(EIF)의 개수로 가장 적합한 것은?",
+    "options": [
+      "ILF 1개, EIF 1개",
+      "ILF 1개, EIF 2개",
+      "ILF 1개, EIF 3개",
+      "ILF 2개, EIF 1개"
+    ],
+    "style": "passage",
+    "material": "- 민원관리 시스템에서는 민원 신청 정보를 저장하고 민원 처리 상태를 갱신하며 필요시 기존 민원 정보를 수정할 수 있다.\n- 민원 처리 과정에서 기존 인사시스템에 저장된 직원 정보와 기존 회계시스템의 예산 데이터를 조회하여 활용한다."
+  },
+  "2026-28": {
+    "sig": "76b6cf900296f6e307a121596d0e55c5a5eab264f150ba33a097ebdba6959db1",
+    "image": false,
+    "cards": true,
+    "text": "다음은 Proxy 패턴을 Java로 구현한 것이다. 보기의 클래스 다이어그램 중 다음 코드에 나타난 부분을 UML 표기법으로 가장 적절하게 표현한 것은?",
+    "options": [
+      "UML 도식 1",
+      "UML 도식 2",
+      "UML 도식 3",
+      "UML 도식 4"
+    ],
+    "style": "program",
+    "material": "public interface Subject {\nvoid Request();\n}\npublic class RealSubject implements Subject {\n@Override\npublic void Request() { ... }\n...\n}\npublic class Proxy implements Subject {\nprivate RealSubject realSubject;\n@Override\npublic void Request() { ... }\n...\n}\npublic class Client { ... }",
+    "choiceBoxes": [
+      [
+        65,
+        615,
+        383,
+        798
+      ],
+      [
+        65,
+        806,
+        383,
+        993
+      ],
+      [
+        65,
+        1000,
+        383,
+        1186
+      ],
+      [
+        65,
+        1195,
+        383,
+        1380
+      ]
+    ]
+  },
+  "2026-32": {
+    "sig": "a0fc91ca3dc07c423a5b5da400ca881b5274cc722d7696ca28cbe5f18cd5434d",
+    "image": false,
+    "cards": true,
+    "text": "시스템의 유지보수성과 확장성을 향상시키기 위해 아래와 같은 방향으로 설계를 개선하려고 한다.\n모듈 간 의존관계를 최소화하고 각 모듈이 하나의 기능 중심으로 구성되도록 한다. 그리고 모듈 내부 구현 정보는 외부에 노출하지 않도록 한다.\n다음 중 위 설계 개선에 적용할 수 있는 소프트웨어 설계 기법의 조합으로 가장 적합한 것은?",
+    "options": [
+      "응집도 감소 – 결합도 증가 – 정보은닉 강화",
+      "응집도 증가 – 결합도 감소 – 정보은닉 강화",
+      "결합도 증가 – 추상화 강화 – 모듈화 강화",
+      "모듈화 강화 – 응집도 감소 – 추상화 강화"
+    ]
+  },
+  "2026-34": {
+    "sig": "2283aa110bd2c02150537a82ffb144d47cccaa7cc128f6fb20010699e779ad89",
+    "image": false,
+    "cards": true,
+    "text": "다음 UML State Machine 다이어그램에 대해, 초기상태에서 E1 이벤트와 E2 이벤트가 연달아 발생하여 최종적으로 전이된 상태에서의 x 값으로 올바른 것은?",
+    "options": [
+      "3",
+      "5",
+      "8",
+      "10"
+    ],
+    "box": [
+      0,
+      128,
+      512,
+      282
+    ]
+  },
+  "2026-39": {
+    "sig": "cde6142db1d7cb4dadf12fc19e5b2faf043f992b86f3d4c02c1d5dc459ca45fd",
+    "image": false,
+    "cards": true,
+    "text": "아래 설명에 해당하는 테스트 기법으로 가장 적합한 것은?",
+    "options": [
+      "Regression Testing",
+      "Stress Testing",
+      "Concolic Testing",
+      "Random Testing"
+    ],
+    "style": "passage",
+    "material": "이 테스트 기법은 프로그램을 실제 입력값으로 실행하면서 동시에 기호실행(symbolic execution)을 수행하여 프로그램의 조건식을 분석하고 새로운 입력값을 자동으로 생성하여 테스트를 실행할 수 있다."
+  },
+  "2026-44": {
+    "sig": "cfc5ec97aaf8b7281965f56ffd72339186fb30f0a94b0c42060aa0cbf604305e",
+    "image": false,
+    "cards": true,
+    "text": "다음 상황에 가장 적합한 아키텍처 스타일은?",
+    "options": [
+      "Microservices Architecture",
+      "Repository Architecture",
+      "Layered Architecture",
+      "Monolithic Architecture"
+    ],
+    "style": "passage",
+    "material": "대규모 전자상거래 시스템을 개발하고자 한다. 상품 검색, 주문 및 결제, 재고 관리, 배송 추적 기능이 서로 독립적으로 배포되고 확장될 수 있어야 하며, 특정 기능에 문제가 발생해도 전체 시스템이 중단되지 않아야 한다. 또한 각 서비스는 서로 다른 기술 스택으로 개발될 수 있다."
+  },
+  "2026-45": {
+    "sig": "f1e038a652f70256e0eee3940a7526877b7c5ff29f30621a615920d434611b97",
+    "image": false,
+    "cards": true,
+    "text": "AOP 프로그램 개발에서 다음 설명이 의미하는 것으로 가장 적절한 것은?",
+    "options": [
+      "조인 포인트(Joinpoint)",
+      "포인트 컷(Point-cut)",
+      "어드바이스(Advice)",
+      "위빙 포인트(Weaving Point)"
+    ],
+    "style": "passage",
+    "material": "횡단 관심 모듈의 기능이 삽입되어 동작할 수 있는 실행 가능한 특정 위치를 의미한다. 메서드 호출 부분, 예외 처리 시작 시점 등이 여기에 해당될 수 있다."
+  },
+  "2026-46": {
+    "sig": "509479384e34a76ea4903c2da3b36e6a604f7536433574967c39db65e3cabbcc",
+    "image": false,
+    "cards": true,
+    "text": "다음은 게임 소프트웨어의 출시 가능한 버전을 스크럼 방식으로 만드는 과정이다. (가)~(라)에 해당하는 가장 적절한 것은?",
+    "options": [
+      "(가) 제품 백로그 (나) 스프린트 백로그\n(다) 일일 스크럼 (라) 스프린트",
+      "(가) 제품 백로그 (나) 스프린트 백로그\n(다) 일일 스프린트 (라) 스크럼",
+      "(가) 스프린트 백로그 (나) 제품 백로그\n(다) 일일 스크럼 (라) 스프린트",
+      "(가) 제품 백로그 (나) 스프린트 백로그\n(다) 일일 스프린트 (라) 스크럼"
+    ],
+    "box": [
+      25,
+      110,
+      494,
+      398
+    ]
+  },
+  "2026-55": {
+    "sig": "b4caf98dc80856c6c8682330b85003e76256edde282249a4a8edbc4c6ca8b72f",
+    "image": false,
+    "cards": true,
+    "text": "다음 두 릴레이션에 대해 SQL 연산 R(A) EXCEPT ALL S(A)를 적용한 결과 릴레이션 T는?",
+    "options": [
+      "T(A)  ·  a1, a2, a3, a4, a5",
+      "T(A)  ·  a1, a2",
+      "T(A)  ·  a2, a3",
+      "T(A)  ·  a3"
+    ],
+    "box": [
+      123,
+      72,
+      324,
+      231
+    ]
+  },
+  "2026-57": {
+    "sig": "6aa8d5c24fca50f39977805571151a96ca4645b1e0ac7476b698a940e8cee176",
+    "image": false,
+    "cards": true,
+    "text": "다음 중 소속부서는 같으면서, 부서대표전화번호가 다른 행을 출력하는 SQL문은? 단, 테이블 Emp (empid, empname, email, deptcode, deptphone)는 사원(사원번호, 이름, 이메일, 소속부서, 부서대표전화번호)을 의미한다.",
+    "options": [
+      "SELECT E1.deptcode, E1.deptphone\nFROM Emp AS E1\nWHERE E1.deptcode IN\n(SELECT E2.deptcode\nFROM Emp AS E2\nWHERE E1.deptcode = E2.deptcode\nAND E1.deptphone <> E2.deptphone);",
+      "SELECT E1.deptcode, E1.deptphone\nFROM Emp AS E1, Emp AS E2\nWHERE E1.deptcode = E2.deptcode\nAND E1.deptcode IN\n(SELECT E2.deptcode\nFROM Emp AS E2\nWHERE E2.deptphone <> E2.deptphone);",
+      "SELECT Emp.deptcode, Emp.deptphone\nFROM Emp\nWHERE Emp.deptcode IN\n(SELECT Emp.deptcode\nFROM Emp\nWHERE Emp.deptphone <> Emp.deptphone);",
+      "SELECT E1.deptcode, E1.deptphone\nFROM Emp AS E1\nWHERE NOT EXISTS\n(SELECT E2.deptcode\nFROM Emp AS E2\nWHERE E1.deptcode = E2.deptcode\nAND E1.deptphone <> E2.deptphone);"
+    ],
+    "styles": [
+      "sql",
+      "sql",
+      "sql",
+      "sql"
+    ]
+  },
+  "2026-58": {
+    "sig": "74f0cbe747e270c1010c0c2b430285b85a0ce84f177ef9a2e7de11dbe75a37e3",
+    "image": false,
+    "cards": true,
+    "text": "다음은 DBMS의 기능과 SQL 문의 관계에 대한 설명이다. <보기>에서 옳은 것을 모두 나열한 것은?",
+    "options": [
+      "가, 나",
+      "가, 다",
+      "가, 나, 다",
+      "나, 다, 라"
+    ],
+    "style": "passage",
+    "material": "가. 데이터 정의 기능은 데이터베이스의 스키마를 정의하며 SQL의 CREATE, ALTER, DROP 문을 이용하여 수행된다.\n나. 데이터 조작 기능은 데이터의 검색, 삽입, 수정, 삭제를 수행하며 SQL의 SELECT, INSERT, UPDATE, TRUNCATE 문이 포함된다.\n다. 데이터 제어 기능은 사용자 권한을 관리하고 접근 권한을 부여하거나 취소하며 SQL의 GRANT, REVOKE 문이 포함된다\n라. 데이터 조작 기능은 데이터베이스의 저장 구조를 정의하는 기능이며 SQL의 CREATE TABLE 문으로 수행된다."
+  },
+  "2026-59": {
+    "sig": "01e692f36f234382a19c18a70eb0319ba66c6e1bee7f84857c2f312e4f6af627",
+    "image": false,
+    "cards": true,
+    "text": "다음은 인터넷서점의 관계 데이터베이스 테이블의 상태를 나타낸다. 다음 SQL 문의 실행 결과로 가장 적절한 것은?",
+    "options": [
+      "알고리즘, 인공지능",
+      "운영체제, 알고리즘",
+      "알고리즘, 컴퓨터구조, 인공지능",
+      "컴퓨터구조, 인공지능"
+    ],
+    "style": "sql",
+    "material": "SELECT D.도서명\nFROM 도서 D\nWHERE D.가격 > (\nSELECT AVG(가격)\nFROM 도서\nWHERE 출판사 = D.출판사\n)\nAND D.가격 >= ALL (\nSELECT 주문액\nFROM 주문내역\nWHERE 회원번호 = ‘M1’\n);",
+    "box": [
+      23,
+      68,
+      499,
+      370
+    ]
+  },
+  "2026-60": {
+    "sig": "39f3a07c3b9e70b85e54ae0c9c4b802b5cc041282f366d79b0149d138b8e165b",
+    "image": false,
+    "cards": true,
+    "text": "Emp 테이블에 deptno=10인 직원이 5명, deptno=20인 직원이 3명 존재할 경우에, 다음 SQL 표준 트리거 (trigger) 정의문에서 실제로 트리거 액션이 실행되는 행(row)의 수는?",
+    "options": [
+      "8건",
+      "5건",
+      "3건",
+      "0건"
+    ],
+    "style": "sql",
+    "material": "CREATE TRIGGER trg_sal_audit\nAFTER UPDATE OF sal ON Emp\nREFERENCING OLD ROW AS O, NEW ROW AS N\nFOR EACH ROW\nWHEN (N.sal > O.sal AND N.deptno = 10)\nINSERT INTO sal_audit\nVALUES (N.empno, O.sal, N.sal, CURRENT_TIMESTAMP);\nUPDATE Emp\nSET sal = sal * 1.1\nWHERE deptno IN (10, 20);"
+  },
+  "2026-61": {
+    "sig": "2913ddda1a9499504505f1b7cbb9b44d0ad7fc6cbf2f6c814bda4d84675ab3ee",
+    "image": false,
+    "cards": true,
+    "text": "다음 두 테이블에 대해 주어진 SQL 문을 적용한 결과로 옳은 것은?",
+    "options": [
+      "B  ·  a, b",
+      "B  ·  a, x",
+      "B  ·  b, c",
+      "B  ·  c, x"
+    ],
+    "style": "sql",
+    "material": "SELECT B\nFROM R\nWHERE NOT EXISTS\n      (SELECT *\n       FROM S\n       WHERE A = R.A\n       AND C = ‘c3’);",
+    "box": [
+      78,
+      71,
+      380,
+      340
+    ]
+  },
+  "2026-64": {
+    "sig": "c18d3ec36b7212dab3ccf975ecf93d0b137e3ae8ba0da08d6a857a2d575f5def",
+    "image": false,
+    "cards": true,
+    "text": "두 개의 릴레이션 R(A, B, C, D)과 S(D, E, F)에 대한 다음 관계 대수식 보기 중에서 동등하지 않은 관계 대수식은?",
+    "options": [
+      "σA=3 AND F=9 (R ⋈R.D=S.D S)",
+      "σA=3 OR F=9 (R ⋈R.D=S.D S)",
+      "(σA=3 R) ⋈R.D=S.D (σF=9 S)",
+      "σA=3 (σF=9 (R ⋈R.D=S.D S))"
+    ],
+    "styles": [
+      "formula",
+      "formula",
+      "formula",
+      "formula"
+    ]
+  },
+  "2026-66": {
+    "sig": "32d327eb3723a561f54d8368621a0b28179b462347245fa92101ea36b6886a4c",
+    "image": false,
+    "cards": true,
+    "text": "다음은 관계 데이터베이스의 조인 수행 원리에 대한 설명이다. <보기> 중 옳은 것을 모두 고른 것은?",
+    "options": [
+      "(가), (나)",
+      "(다), (라)",
+      "(가), (다)",
+      "(나), (다), (라)"
+    ],
+    "style": "passage",
+    "material": "가. Sort-Merge Join은 선행 테이블(driving table)의 조건을 만족하는 행별로 후행 테이블을 반복 탐색하며, 후행 테이블의 조인 컬럼에 인덱스가 구성되어 있지 않을 경우 Table Full Scan이 반복 발생하여 성능이 저하된다.\n나. Nested Loop Join은 조인 컬럼에 적절한 인덱스가 없거나 조인 조건이 부등호(>, <)인 경우에도 사용할 수 있으며, 양쪽 테이블이 조인 컬럼 순으로 이미 정렬되어 있다면 정렬 단계를 생략할 수 있다.\n다. Hash Join은 동등 조인(equi-join)에만 사용 가능하며, 대량의 데이터를 처리할 때 일반적으로 Nested Loop Join이나 Sort-Merge Join보다 효율적이다.\n라. Hash Join은 조인을 위해 해쉬테이블을 메모리에 생성하여야 하며, 생성된 해쉬테이블의 크기가 메모리에 적재할 수 있는 크기보다 더 커지면 임시영역(디스크)에 해쉬테이블의 일부를 저장한다."
+  },
+  "2026-70": {
+    "sig": "1b9eeff77d7e9d7b5c67ee1b2b1b5e4a494377225d49c40e60d16c814158603a",
+    "image": false,
+    "cards": true,
+    "text": "다음은 데이터베이스 보안을 위한 접근제어 (access control) 모델 및 정책에 대한 설명이다. <보기> 중 옳은 것을 모두 고른 것은?",
+    "options": [
+      "(가), (나)",
+      "(다), (라)",
+      "(가), (다), (라)",
+      "(나), (다), (라)"
+    ],
+    "style": "passage",
+    "material": "가. 강제적 접근제어(MAC) 기반의 레이블 보안 (label-based security)은 객체의 보안 등급과 사용자의 허가 등급을 비교하여 통제하며, 관리자나 소유자가 임의로 접근 권한을 변경할 수 없는 중앙 집중적 정책을 따른다.\n나. 역할기반 접근제어(RBAC)는 권한을 개별 사용자에게 직접 할당하지 않고 객체 소유자가 자신의 판단에 따라 다른 사용자에게 자유롭게 권한을 위임(grant)하는 것을 원칙으로 한다.\n다. 행 수준 보안(row level security, RLS)은 WHERE 절 등 특정 조건에 따라 사용자별로 조회 가능한 레코드를 제한하는 미세 단위 접근제어(FGAC) 기법으로, 더 미세한 크기의 데이터 보안을 제공한다.\n라. 임의적 접근제어(DAC)는 데이터 객체의 소유자가 접근 통제권한을 가지며, SQL의 GRANT와 REVOKE 문을 통해 구현된다. 이는 사용자 신분(identity)에 기반하여 유연한 권한 관리가 가능하다는 장점이 있다."
+  },
+  "2026-72": {
+    "sig": "5d621d0bebdbd12bf6d5833002df1ca7305ed9b8f7de99d034d65501439fd51a",
+    "image": false,
+    "cards": true,
+    "text": "데이터 마이닝을 통해 획득 가능한 정보의 유형으로 연관성, 순차, 분류, 군집, 예보 등을 들 수 있다. 다음 보기의 예시 중 군집(cluster)에 해당하는 것은?",
+    "options": [
+      "집을 구매한 사람들을 살펴보니 65%가 2주 이내에 새로운 냉장고를 구매하였다.",
+      "슈퍼마켓 구매 패턴을 연구한 결과, 콘칩을 구매한 고객의 65%가 콜라도 같이 구매한 것으로 나타났다.",
+      "신용카드 회사에서는 고객 이탈을 우려하여, 관리자에게 이탈 가능성이 높은 고객을 찾을 수 있는 모델을 제시해 준다.",
+      "은행 카드 사용자로부터 유사 그룹들을 찾는다거나, 하나의 데이터베이스를 고객의 인구통계학적 정보와 개인 투자 유형을 기반으로 나누었다."
+    ]
+  },
+  "2026-73": {
+    "sig": "c4e8f729624a6f42a781b6b2eb635e81a7931ac57405b51835238cd6ee23d4e8",
+    "image": false,
+    "cards": true,
+    "text": "CAP 정리는 모든 분산 데이터 저장소가 네트워크 분할 또는 장애발생시 일관성(Consistency), 가용성 (Availability), 분할 감내(Partition Tolerance) 등 세 개의 특성 중 두 개만 동시에 보장할 수 있다는 것이다. 네트워크가 두 개의 파티션으로 분할된 후 각 파티션에 한 개씩의 노드가 있다고 가정할 때, 다음 설명에 들어가는 ㉠, ㉡의 내용으로 옳은 것은?",
+    "options": [
+      "㉠ 가용성 + 분할감내\n㉡ 일관성 + 분할감내",
+      "㉠ 가용성 + 분할감내\n㉡ 일관성 + 가용성",
+      "㉠ 일관성 + 가용성\n㉡ 일관성 + 분할감내",
+      "㉠ 일관성 + 가용성\n㉡ 가용성 + 분할감내"
+    ],
+    "style": "passage",
+    "material": "- ㉠을 보장하려면 네트워크가 분할된 후에도 시스템이 예상대로 계속 작동해야 하므로 각 파티션에 속한 두 노드는 서로 다른 값을 읽을 수 있게 된다.\n- ㉡을 보장하려면 두 개의 파티션 중에서 한 파티션은 사용할 수 없는 것처럼 작동해야 한다."
+  },
+  "2026-74": {
+    "sig": "2fd5f59055dae402465a9bb5613bd37541992e781dbb63c4b545e31caf6f79f5",
+    "image": false,
+    "cards": true,
+    "text": "다음은 MapReduce 방식으로 어떤 기능을 구현하는 방법을 설명한 것이다. 이 설명에 해당하는 기능은?",
+    "options": [
+      "분산 grep (distributed grep)",
+      "웹-링크 그래프 (Web-Link graph)",
+      "단어 빈도수 (word count)",
+      "역 인덱스 (inverted index)"
+    ],
+    "style": "passage",
+    "material": "- Map 함수는 각 문서를 파싱하여 (단어, 문서번호) 쌍의 시퀀스를 출력한다.\n- Reduce 함수는 주어진 단어에 대한 모든 쌍을 받아들여 문서번호에 의해 정렬하고 (단어, 리스트(문서번호)) 쌍을 출력한다."
+  },
+  "2026-75": {
+    "sig": "65e0c1a2f13a5df795d8a539470a4d078975b3da3dbbb3cc8c9c2e2075807adb",
+    "image": false,
+    "cards": true,
+    "text": "다음과 같은 ER 스키마를 관계 모델의 릴레이션으로 사상할 때 가장 적절한 것은?",
+    "options": [
+      "릴레이션 도식 1",
+      "릴레이션 도식 2",
+      "릴레이션 도식 3",
+      "릴레이션 도식 4"
+    ],
+    "box": [
+      26,
+      74,
+      490,
+      222
+    ],
+    "choiceBoxes": [
+      [
+        55,
+        232,
+        301,
+        322
+      ],
+      [
+        55,
+        327,
+        317,
+        415
+      ],
+      [
+        55,
+        420,
+        370,
+        508
+      ],
+      [
+        55,
+        514,
+        444,
+        605
+      ]
+    ]
+  },
+  "2026-84": {
+    "sig": "4626f1946d4eb60ef8f6726a5f3af946cb2a809d74d7a1b8cfa45a215fbfc5d3",
+    "image": false,
+    "cards": true,
+    "text": "Y = A + AB′ + A′B의 논리식을 간략화하였을 때, 가장 적절한 논리식은?",
+    "options": [
+      "Y = AB′",
+      "Y = AB",
+      "Y = A′ + B",
+      "Y = A + B"
+    ],
+    "styles": [
+      "formula",
+      "formula",
+      "formula",
+      "formula"
+    ]
+  },
+  "2026-91": {
+    "sig": "303d4e3fbf2445e8d29786a99e9e81ca404781953a55edb4bc32e34a1ec05416",
+    "image": false,
+    "cards": true,
+    "text": "다음 보기는 무선 LAN 환경에서 매체 접근을 제어하기 위한 특정 메커니즘을 설명하고 있다. 가장 적절한 것은?",
+    "options": [
+      "CSMA/CD",
+      "CSMA/CA",
+      "Token Ring",
+      "FDDI"
+    ],
+    "style": "passage",
+    "material": "• 데이터를 전송하기 전에 매체가 사용 중인지 확인한다.\n• 매체가 비어 있더라도 충돌을 회피하기 위해 무작위 시간(Random Backoff Time)만큼 대기한 후 데이터를 전송한다.\n• 데이터 전송 후 수신 측으로부터 ACK 프레임을 받아야 전송이 성공한 것으로 간주한다."
+  },
+  "2026-94": {
+    "sig": "efb509551aad7c316bc908d7a9e8b4fd4adfd27c5afc4c1c8c678d55060dc280",
+    "image": false,
+    "cards": true,
+    "text": "다음 보기에서 설명하고 있는 동적 라우팅 프로토콜로 가장 적절한 것은?",
+    "options": [
+      "RIP",
+      "ARP",
+      "BGP",
+      "OSPF"
+    ],
+    "style": "passage",
+    "material": "• 다익스트라(Dijkstra) 알고리즘을 기반으로 하는 링크 상태 라우팅 프로토콜이다.\n• AS(Autonomous System) 내부에서 사용되는 내부 게이트웨이 프로토콜에 해당한다.\n• 네트워크의 변화가 있을 때만 라우팅 정보를 멀티캐스트로 전송하여 네트워크 대역폭 효율성이 높다."
+  },
+  "2026-95": {
+    "sig": "7b54d862e0c0d612d131ea050cbaa1c1e02fb3edc100df3b6c6d052bb7c4a045",
+    "image": false,
+    "cards": true,
+    "text": "다음 보기에서 설명하고 있는 응용 계층 프로토콜로 가장 적절한 것은?",
+    "options": [
+      "FTP",
+      "SNMP",
+      "DHCP",
+      "NAT"
+    ],
+    "style": "passage",
+    "material": "• 네트워크 관리자가 클라이언트에게 수동으로 IP 주소를 할당하는 번거로움을 해결하기 위해 사용된다.\n• 클라이언트가 네트워크에 접속할 때 IP 주소, 서브넷 마스크, 기본 게이트웨이 주소 등을 동적으로 임대해 준다.\n• Discover, Offer, Request, Ack 등의 메시지 교환 과정을 거친다."
+  },
+  "2026-96": {
+    "sig": "1f7906c219b3b9a11a5079f798687290403510032de9f8cc887171f4d5e5c647",
+    "image": false,
+    "cards": true,
+    "text": "다음 보기에서 설명하고 있는 TCP 혼잡 제어 알고리즘의 특정 단계로 가장 적절한 것은?",
+    "options": [
+      "Fast Retransmission",
+      "Congestion Avoidance",
+      "Slow Start",
+      "Fast Recovery"
+    ],
+    "style": "passage",
+    "material": "• 연결 초기화 또는 타임아웃이 발생한 후 혼잡 윈도우 크기를 1로 설정하여 데이터 전송을 시작한다.\n• 확인 응답(ACK)을 수신할 때마다 혼잡 윈도우 크기를 1씩 증가시킨다.\n• 혼잡 윈도우 크기가 임계값에 도달할 때까지 이 방식을 유지한다."
+  },
+  "2026-98": {
+    "sig": "b2e569a73ae6da79f3a199244b8f1f155936a98be77cc9af450301bf256e4ab3",
+    "image": false,
+    "cards": true,
+    "text": "대역폭이 3000Hz인 통신 채널에서 신호 대 잡음비가 31일 때 섀넌(Shannon)의 정리에 따른 이 채널의 이론적인 최대 전송률로 가장 적절한 것은?",
+    "options": [
+      "15000 bps",
+      "30000 bps",
+      "45000 bps",
+      "93000 bps"
+    ],
+    "style": "passage",
+    "material": "(단, 채널은 백색 잡음 환경을 가정하며, 주어진 신호 대 잡음비는 dB이 아닌 순수 비율 값이다.)"
+  },
+  "2026-101": {
+    "sig": "63cc287ec230e88327ca356f8831fe5e0b5672c206cced48f07f37d8d2494d09",
+    "image": false,
+    "cards": true,
+    "text": "다음은 SQL Injection 공격을 예방하기 위한 시큐어 코딩 기법에 대한 설명이다. SQL Injection 공격을 예방하기 위해 권장되는 방법을 모두 고른 것으로 가장 적절한 것은?",
+    "options": [
+      "ㄱ, ㄴ",
+      "ㄱ, ㄴ, ㄹ",
+      "ㄱ, ㄷ",
+      "ㄱ, ㄴ, ㄷ, ㄹ"
+    ],
+    "style": "passage",
+    "material": "ㄱ. Parameterized Query는 SQL 질의문과 사용자 입력 데이터를 분리하여 처리함으로써 사용자 입력이 SQL 구문으로 해석되는 것을 방지하는 방법이다.\nㄴ. Stored Procedure는 데이터베이스 내부에 정의된 프로시저를 사용하여 SQL 문을 실행하는 방식으로, 입력값을 파라미터로 처리하면 SQL Injection 공격을 줄일 수 있다.\nㄷ. Dynamic SQL은 프로그램에서 SQL 문을 문자열 형태로 조합하여 실행하는 방식으로 SQL Injection 공격을 예방하는 대표적인 방법이다.\nㄹ. 입력값 검증(Input Validation)은 사용자 입력값의 형식, 길이, 범위 등을 검사하여 악성 입력이 시스템에 전달되는 것을 차단하는 보안 기법이다."
+  },
+  "2026-102": {
+    "sig": "74be8d4bd62bb242df69d6457513ce53d32b760f4d0b3ff4a8025adf13c1ded5",
+    "image": false,
+    "cards": true,
+    "text": "웹 서비스에서 이미지 업로드 기능을 제공하면서, 확장자 검사와 함께 MIME 타입을 확인하도록 구현하였으나 여전히 서버 측 스크립트 실행 위험이 존재한다. 다음 중 가장 적절한 보완 방안은?",
+    "options": [
+      "업로드된 파일의 파일명을 무작위로 변경하여 공격자가 경로를 예측하지 못하도록 한다.",
+      "업로드 파일 크기를 제한하여 대용량 공격을 방지 한다.",
+      "이미지 파일은 안전하다고 가정하고 별도의 처리 없이 웹 루트에 저장한다.",
+      "업로드 파일을 실행 불가능한 별도 저장소에 두고, 서버에서 직접 해석되지 않도록 분리한다."
+    ]
+  },
+  "2026-103": {
+    "sig": "6e687d7d251fdf355db3784794c497ae11606cedbc863cd8f56b06ebecb8816e",
+    "image": false,
+    "cards": true,
+    "text": "소스코드 취약점 유형 중에서 다음과 같은 Java 코드에 존재하는 취약점으로 가장 적절한 것은?",
+    "options": [
+      "SQL Injection 여부",
+      "입력값 검증 및 범위 체크",
+      "위험한 형식의 파일 업로드 취약점",
+      "디렉토리 경로 조작"
+    ],
+    "style": "program",
+    "material": "String price = request.getRawParameter(\"price\");\nint p = Integer.parseInt(price);\ntotal = total + p;"
+  },
+  "2026-104": {
+    "sig": "7d10fb4ef2b825cf0e25f9956f660fcd3d2e417888cf556aa2bb52f68519d6c2",
+    "image": false,
+    "cards": true,
+    "text": "다음은 API 보안 취약점에 대한 설명이다. 각 설명에 해당하는 취약점으로 가장 올바르게 짝지은 것은?",
+    "options": [
+      "A-ㄱ, B-ㄴ",
+      "A-ㄴ, B-ㄱ",
+      "A-ㄱ, B-ㄷ",
+      "A-ㄹ, B-ㄴ"
+    ],
+    "style": "passage",
+    "material": "A. API에서 요청 대상이 되는 리소스 식별자(resource identifier)를 변경하거나 조작하여 권한이 없는 다른 사용자의 데이터나 리소스에 접근할 수 있는 취약점이다. 이 취약점은 API 서버가 요청된 리소스에 대해 사용자의 접근 권한을 충분히 검증하지 않을 때 발생한다.\nB. API 요청 처리 과정에서 인증 또는 권한 검증 절차가 미흡하여, 공격자가 관리자 기능 또는 민감한 API 기능을 실행할 수 있는 취약점이다. API에서 인증 정보(예: 토큰, 세션, API Key)의 검증 또는 관리가 부적절하여 공격자가 정상 사용자의 인증 상태를 위조하거나 우회하여 API 기능에 접근할 수 있는 취약점이다.\nㄱ. Broken Object Level Authorization\nㄴ. Broken Authentication\nㄷ. Unrestricted Resource Consumption\nㄹ. Security Misconfiguration"
+  },
+  "2026-105": {
+    "sig": "14ca7f7fdd00bc4a819c328cbaa63dd55ab80cbfeec2268a2f4bcb513b6fb222",
+    "image": false,
+    "cards": true,
+    "text": "다음 중 개인정보보호법에 대한 설명으로 적절한 것을 모두 고른 것은?",
+    "options": [
+      "ㄱ, ㄴ",
+      "ㄱ, ㄷ",
+      "ㄴ, ㄷ, ㄹ",
+      "ㄱ, ㄴ, ㄹ"
+    ],
+    "style": "passage",
+    "material": "ㄱ. 개인정보처리자가 개인정보의 분실·도난·유출 사실을 알게 된 경우에는, 유출된 개인정보의 항목, 유출 시점과 경위, 피해 최소화 방법, 개인정보처리자의 대응조치 및 구제절차 등을 지체 없이 정보주체에게 통지하여야 한다.\nㄴ. 개인정보처리자가 개인정보 처리 업무를 제3자에게 위탁하는 경우에는, 수탁자가 개인정보를 안전하게 처리하도록 위탁계약에 보호조치 사항 등을 반영 하고, 수탁자의 처리 실태를 관리·감독하여야 한다.\nㄷ. 개인정보 영향평가(PIA)는 개인정보파일 운영과 관련된 법정 보유기간이 경과한 개인정보 처리 기록을 삭제·파기하기 위하여 사후적으로 실시하는 절차이다.\nㄹ. 개인정보처리자가 개인정보 처리 업무를 위탁하는 경우에는 위탁하는 업무의 내용과 수탁자의 성명 (명칭)을 정보주체가 언제든지 쉽게 확인할 수 있도록 공개하여야 한다."
+  },
+  "2026-111": {
+    "sig": "bd87856fcda4bb48f6313c6435fdcf2cac19e48b5a0aecdbd950afa518d9b855",
+    "image": false,
+    "cards": true,
+    "text": "금융기관의 배포 보안 강화를 위해 다음과 같은 통제 요건을 설계하고자 한다. 이에 가장 부합하는 접근 제어 방식은?",
+    "options": [
+      "역할 기반 접근 제어(RBAC)를 적용해 운영자와 배포 승인자를 분리하고, 서비스 계정은 고정 비밀번호를 공유하되 변경 이력만 관리한다.",
+      "속성 기반 접근 제어(ABAC)를 적용해 시간, 승인 상태, 장애 여부 같은 조건에 따라 권한을 판단 하고, 서비스 계정은 비밀관리 시스템에서 단기 자격증명으로 발급받아 사용한다.",
+      "임의 접근 제어(DAC)로 저장소 소유자가 권한을 위임할 수 있게 하고, 긴급 상황에서는 운영자가 필요한 권한을 직접 추가한다.",
+      "강제 접근 제어(MAC)로 모든 사용자의 접근 등급을 통합 관리하고, 배포 승인과 운영 권한은 시스템 관리자가 수동으로 일괄 승인한다."
+    ],
+    "style": "passage",
+    "material": "• 소스코드 저장소 접근권한과 배포 승인권한의 분리\n• 운영자의 비밀번호 인지 없이 수행되는 야간 자동배포\n• 장애 시 한시적 권한 상향 및 사후 감사 추적성 확보"
+  },
+  "2026-115": {
+    "sig": "c0082d81f55ce08ed5710e95ee824db3e6e6d3fb13f3539ab802c061fae5f6a7",
+    "image": false,
+    "cards": true,
+    "text": "다음은 인공지능(AI) 및 머신러닝 모델에 대한 보안 공격 유형에 관한 설명이다. 각 설명에 해당하는 공격 유형으로 가장 올바르게 짝지어진 것은?",
+    "options": [
+      "A-ㄹ, B-ㄴ",
+      "A-ㄴ, B-ㄱ",
+      "A-ㄱ, B-ㄷ",
+      "A-ㄷ, B-ㄹ"
+    ],
+    "style": "passage",
+    "material": "A. 머신러닝 모델의 학습 단계(training phase)에서 공격자가 의도적으로 조작된 데이터 또는 잘못된 라벨이 포함된 데이터를 학습 데이터셋에 삽입하여 모델이 잘못된 패턴을 학습하도록 만드는 공격이다. 이 공격은 모델의 학습 과정 자체를 왜곡하여 특정 입력에 대해 오분류가 발생하도록 유도하거나 모델 전체의 예측 성능을 저하시킬 수 있다.\nB. 이미 학습이 완료된 머신러닝 모델의 추론 단계 (inference phase)에서 입력 데이터에 사람이 인식 하기 어려운 수준의 미세한 변형(perturbation)을 적용하여 모델의 분류 경계를 교란하고 잘못된 예측 결과를 출력하도록 만드는 공격이다.\nㄱ. Model Extraction Attack\nㄴ. Model Inversion Attack\nㄷ. Data Poisoning Attack\nㄹ. Adversarial Attack"
+  },
+  "2026-116": {
+    "sig": "656f6bade97ec04c682af1e6a41ba2d346d2015275f8f4584ab0f223c6b83e3b",
+    "image": false,
+    "cards": true,
+    "text": "다음 설명이 지칭하는 공격기법으로 가장 적절한 것은?",
+    "options": [
+      "루트킷",
+      "웜",
+      "바이러스",
+      "봇넷"
+    ],
+    "style": "passage",
+    "material": "공격대상 시스템에 설치되어 지속적으로 외부에서 접근이 가능한 상태를 만들고, 보이지 않는 공격자의 진입점을 구성하여 권한 있는 명령을 실행할 수 있도록 한다."
+  },
+  "2014-119": {
+    "sig": "32844639c98178174b6c87e2a966fa1b39d28eefd5c5ec7b960e84f8af200ddf",
+    "image": false,
+    "cards": true,
+    "text": "다음은 개인정보 보호법 시행령 제35조에서 명시하고 있는 개인정보 영향평가 대상에 대한 조항의 일부이다. (가), (나), (다)에 들어갈 내용으로 가장 적절한 것은?",
+    "material": "1. 구축ㆍ운용 또는 변경하려는 개인정보파일로서 (가) 이상의 정보주체에 관한 법 제23조에 따른 민감정보 또는 고유식별정보의 처리가 수반되는 개인정보파일\n2. 구축ㆍ운용하고 있는 개인정보파일을 해당 공공기관 내부 또는 외부에서 구축ㆍ운용하고 있는 다른 개인정보파일과 연계하려는 경우로서 연계 결과 (나) 이상의 정보주체에 관한 개인정보가 포함되는 개인정보파일\n3. 구축ㆍ운용 또는 변경하려는 개인정보파일로서 (다) 이상의 정보주체에 관한 개인정보파일",
+    "style": "passage"
+  }
+}

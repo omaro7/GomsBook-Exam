@@ -1,0 +1,21 @@
+{
+  "name": "GomsBook 정보시스템감리사",
+  "short_name": "감리사 학습",
+  "start_url": "/auditor/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#123c74",
+  "background_color": "#eef4fa",
+  "icons": [
+    {
+      "src": "/auditor/book-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/auditor/book-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

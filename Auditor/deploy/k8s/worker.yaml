@@ -1,0 +1,99 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: worker
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: worker
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: worker
+        image: gomsbook-auditor-worker:0.4.0
+        imagePullPolicy: Never
+        env:
+        - name: OLLAMA_URL
+          valueFrom:
+            configMapKeyRef:
+              name: db-config
+              key: OLLAMA_URL
+        - name: OLLAMA_MODEL
+          valueFrom:
+            configMapKeyRef:
+              name: db-config
+              key: OLLAMA_MODEL
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: db-config
+              key: DB_HOST
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: db-config
+              key: DB_NAME
+        - name: DB_USER
+          valueFrom:
+            configMapKeyRef:
+              name: db-config
+              key: DB_USER
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-secret
+              key: MYSQL_PASSWORD
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: '1'
+            memory: 512Mi
+        startupProbe:
+          exec: &id001
+            command:
+            - python
+            - -c
+            - import time,pathlib; assert time.time()-pathlib.Path('/tmp/worker-heartbeat').stat().st_mtime
+              < 45
+          periodSeconds: 5
+          failureThreshold: 100
+          timeoutSeconds: 5
+        readinessProbe:
+          exec: *id001
+          periodSeconds: 10
+          failureThreshold: 3
+          timeoutSeconds: 5
+        livenessProbe:
+          exec: *id001
+          periodSeconds: 10
+          failureThreshold: 6
+          timeoutSeconds: 5
+        volumeMounts:
+        - name: source
+          mountPath: /workspace/source
+          readOnly: true
+        - name: content
+          mountPath: /workspace/content
+        - name: output
+          mountPath: /workspace/output
+      securityContext:
+        fsGroup: 1000
+      volumes:
+      - name: source
+        persistentVolumeClaim:
+          claimName: worker-source
+      - name: content
+        persistentVolumeClaim:
+          claimName: worker-content
+      - name: output
+        persistentVolumeClaim:
+          claimName: worker-output

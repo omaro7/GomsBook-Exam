@@ -1,0 +1,1038 @@
+{
+  "source_file": "2026년+감리사+자격검정+필기시험+문제+및+가답안（A형）(1).pdf",
+  "source_sha256": "c0b620fb752466295bfdf7050fb29565e1ea2820a15f9705130fdee1e6f2d513",
+  "year": 2026,
+  "form": "A",
+  "answer_status": "PROVISIONAL",
+  "profile": "AUDITOR_2026_A_BOLD",
+  "question_count": 120,
+  "detected_answers": 120,
+  "independent_stroke_check_matches": 120,
+  "visual_review_numbers": [
+    10,
+    27,
+    28,
+    31,
+    33,
+    34,
+    38,
+    41,
+    42,
+    46,
+    47,
+    49,
+    50,
+    53,
+    54,
+    55,
+    56,
+    57,
+    59,
+    60,
+    61,
+    64,
+    69,
+    71,
+    75,
+    84,
+    92,
+    101,
+    103,
+    105
+  ],
+  "warnings": [
+    "Q10: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q27: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q28: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q31: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q33: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q34: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q38: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q41: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q42: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q46: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q47: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q49: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q50: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q53: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q54: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q55: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q56: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q57: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q59: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q60: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q61: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q64: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q69: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q71: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q75: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q84: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q92: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q101: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q103: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q105: 표·그림·수식 또는 선택지 원본 대조 필요",
+    "Q118: 원본 선택지 ④는 \"생략\"으로 표시됨; 임의 복원 금지"
+  ],
+  "answers": [
+    {
+      "number": 1,
+      "subject": "감리 및 사업관리",
+      "page": 2,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 2,
+      "subject": "감리 및 사업관리",
+      "page": 2,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 3,
+      "subject": "감리 및 사업관리",
+      "page": 2,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 4,
+      "subject": "감리 및 사업관리",
+      "page": 2,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 5,
+      "subject": "감리 및 사업관리",
+      "page": 2,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 6,
+      "subject": "감리 및 사업관리",
+      "page": 2,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 7,
+      "subject": "감리 및 사업관리",
+      "page": 2,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 8,
+      "subject": "감리 및 사업관리",
+      "page": 2,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 9,
+      "subject": "감리 및 사업관리",
+      "page": 3,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 10,
+      "subject": "감리 및 사업관리",
+      "page": 3,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 11,
+      "subject": "감리 및 사업관리",
+      "page": 3,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 12,
+      "subject": "감리 및 사업관리",
+      "page": 3,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 13,
+      "subject": "감리 및 사업관리",
+      "page": 3,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 14,
+      "subject": "감리 및 사업관리",
+      "page": 3,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 15,
+      "subject": "감리 및 사업관리",
+      "page": 3,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 16,
+      "subject": "감리 및 사업관리",
+      "page": 4,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 17,
+      "subject": "감리 및 사업관리",
+      "page": 4,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 18,
+      "subject": "감리 및 사업관리",
+      "page": 4,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 19,
+      "subject": "감리 및 사업관리",
+      "page": 4,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 20,
+      "subject": "감리 및 사업관리",
+      "page": 4,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 21,
+      "subject": "감리 및 사업관리",
+      "page": 4,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 22,
+      "subject": "감리 및 사업관리",
+      "page": 4,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 23,
+      "subject": "감리 및 사업관리",
+      "page": 5,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 24,
+      "subject": "감리 및 사업관리",
+      "page": 5,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 25,
+      "subject": "감리 및 사업관리",
+      "page": 5,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 26,
+      "subject": "소프트웨어 공학",
+      "page": 6,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 27,
+      "subject": "소프트웨어 공학",
+      "page": 6,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 28,
+      "subject": "소프트웨어 공학",
+      "page": 6,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 29,
+      "subject": "소프트웨어 공학",
+      "page": 7,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 30,
+      "subject": "소프트웨어 공학",
+      "page": 7,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 31,
+      "subject": "소프트웨어 공학",
+      "page": 7,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 32,
+      "subject": "소프트웨어 공학",
+      "page": 7,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 33,
+      "subject": "소프트웨어 공학",
+      "page": 7,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 34,
+      "subject": "소프트웨어 공학",
+      "page": 7,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 35,
+      "subject": "소프트웨어 공학",
+      "page": 8,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 36,
+      "subject": "소프트웨어 공학",
+      "page": 8,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 37,
+      "subject": "소프트웨어 공학",
+      "page": 8,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 38,
+      "subject": "소프트웨어 공학",
+      "page": 8,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 39,
+      "subject": "소프트웨어 공학",
+      "page": 8,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 40,
+      "subject": "소프트웨어 공학",
+      "page": 9,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 41,
+      "subject": "소프트웨어 공학",
+      "page": 9,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 42,
+      "subject": "소프트웨어 공학",
+      "page": 9,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 43,
+      "subject": "소프트웨어 공학",
+      "page": 9,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 44,
+      "subject": "소프트웨어 공학",
+      "page": 9,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 45,
+      "subject": "소프트웨어 공학",
+      "page": 9,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 46,
+      "subject": "소프트웨어 공학",
+      "page": 10,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 47,
+      "subject": "소프트웨어 공학",
+      "page": 10,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 48,
+      "subject": "소프트웨어 공학",
+      "page": 10,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 49,
+      "subject": "소프트웨어 공학",
+      "page": 10,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 50,
+      "subject": "소프트웨어 공학",
+      "page": 11,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 51,
+      "subject": "데이터베이스",
+      "page": 12,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 52,
+      "subject": "데이터베이스",
+      "page": 12,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 53,
+      "subject": "데이터베이스",
+      "page": 12,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 54,
+      "subject": "데이터베이스",
+      "page": 12,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 55,
+      "subject": "데이터베이스",
+      "page": 12,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 56,
+      "subject": "데이터베이스",
+      "page": 13,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 57,
+      "subject": "데이터베이스",
+      "page": 13,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 58,
+      "subject": "데이터베이스",
+      "page": 13,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 59,
+      "subject": "데이터베이스",
+      "page": 13,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 60,
+      "subject": "데이터베이스",
+      "page": 14,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 61,
+      "subject": "데이터베이스",
+      "page": 14,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 62,
+      "subject": "데이터베이스",
+      "page": 14,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 63,
+      "subject": "데이터베이스",
+      "page": 14,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 64,
+      "subject": "데이터베이스",
+      "page": 14,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 65,
+      "subject": "데이터베이스",
+      "page": 15,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 66,
+      "subject": "데이터베이스",
+      "page": 15,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 67,
+      "subject": "데이터베이스",
+      "page": 15,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 68,
+      "subject": "데이터베이스",
+      "page": 15,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 69,
+      "subject": "데이터베이스",
+      "page": 15,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 70,
+      "subject": "데이터베이스",
+      "page": 16,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 71,
+      "subject": "데이터베이스",
+      "page": 16,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 72,
+      "subject": "데이터베이스",
+      "page": 16,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 73,
+      "subject": "데이터베이스",
+      "page": 16,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 74,
+      "subject": "데이터베이스",
+      "page": 17,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 75,
+      "subject": "데이터베이스",
+      "page": 17,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 76,
+      "subject": "시스템 구조",
+      "page": 18,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 77,
+      "subject": "시스템 구조",
+      "page": 18,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 78,
+      "subject": "시스템 구조",
+      "page": 18,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 79,
+      "subject": "시스템 구조",
+      "page": 18,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 80,
+      "subject": "시스템 구조",
+      "page": 18,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 81,
+      "subject": "시스템 구조",
+      "page": 18,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 82,
+      "subject": "시스템 구조",
+      "page": 18,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 83,
+      "subject": "시스템 구조",
+      "page": 18,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 84,
+      "subject": "시스템 구조",
+      "page": 18,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 85,
+      "subject": "시스템 구조",
+      "page": 18,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 86,
+      "subject": "시스템 구조",
+      "page": 19,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 87,
+      "subject": "시스템 구조",
+      "page": 19,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 88,
+      "subject": "시스템 구조",
+      "page": 19,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 89,
+      "subject": "시스템 구조",
+      "page": 19,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 90,
+      "subject": "시스템 구조",
+      "page": 19,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 91,
+      "subject": "시스템 구조",
+      "page": 19,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 92,
+      "subject": "시스템 구조",
+      "page": 19,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 93,
+      "subject": "시스템 구조",
+      "page": 19,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 94,
+      "subject": "시스템 구조",
+      "page": 20,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 95,
+      "subject": "시스템 구조",
+      "page": 20,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 96,
+      "subject": "시스템 구조",
+      "page": 20,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 97,
+      "subject": "시스템 구조",
+      "page": 20,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 98,
+      "subject": "시스템 구조",
+      "page": 20,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 99,
+      "subject": "시스템 구조",
+      "page": 20,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 100,
+      "subject": "시스템 구조",
+      "page": 20,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 101,
+      "subject": "보안",
+      "page": 21,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 102,
+      "subject": "보안",
+      "page": 21,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 103,
+      "subject": "보안",
+      "page": 21,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 104,
+      "subject": "보안",
+      "page": 21,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 105,
+      "subject": "보안",
+      "page": 22,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 106,
+      "subject": "보안",
+      "page": 22,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 107,
+      "subject": "보안",
+      "page": 22,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 108,
+      "subject": "보안",
+      "page": 22,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 109,
+      "subject": "보안",
+      "page": 22,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 110,
+      "subject": "보안",
+      "page": 23,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 111,
+      "subject": "보안",
+      "page": 23,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 112,
+      "subject": "보안",
+      "page": 23,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 113,
+      "subject": "보안",
+      "page": 23,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 114,
+      "subject": "보안",
+      "page": 23,
+      "answer": [
+        2
+      ]
+    },
+    {
+      "number": 115,
+      "subject": "보안",
+      "page": 24,
+      "answer": [
+        4
+      ]
+    },
+    {
+      "number": 116,
+      "subject": "보안",
+      "page": 24,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 117,
+      "subject": "보안",
+      "page": 24,
+      "answer": [
+        1
+      ]
+    },
+    {
+      "number": 118,
+      "subject": "보안",
+      "page": 24,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 119,
+      "subject": "보안",
+      "page": 25,
+      "answer": [
+        3
+      ]
+    },
+    {
+      "number": 120,
+      "subject": "보안",
+      "page": 25,
+      "answer": [
+        2
+      ]
+    }
+  ]
+}

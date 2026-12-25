@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: db-config
+data:
+  DB_HOST: db
+  DB_NAME: auditor
+  DB_USER: auditor
+  OLLAMA_URL: http://host.docker.internal:11434
+  OLLAMA_MODEL: ""
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: db-init
+data:
+  001-init.sql: "CREATE TABLE IF NOT EXISTS schema_metadata (\n    name VARCHAR(80)\
+    \ PRIMARY KEY,\n    version VARCHAR(32) NOT NULL,\n    installed_at TIMESTAMP\
+    \ NOT NULL DEFAULT CURRENT_TIMESTAMP\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4\
+    \ COLLATE=utf8mb4_0900_ai_ci;\nINSERT INTO schema_metadata (name, version) VALUES\
+    \ ('auditor', '0.1.0')\nON DUPLICATE KEY UPDATE name = 'auditor';\nCREATE TABLE\
+    \ IF NOT EXISTS worker_heartbeat (\n    worker_id VARCHAR(80) PRIMARY KEY,\n \
+    \   last_seen DATETIME(6) NOT NULL\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;\n"

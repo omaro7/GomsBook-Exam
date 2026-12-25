@@ -1,0 +1,19 @@
+# Stage 06. Spaced Repetition Learning Engine — v0.7.0
+
+## Install
+Back up `D:\08.GomsBook-Exam\Auditor`; extract the ZIP into its parent. Preserve `.env`, database volumes, Kubernetes secrets and PVCs. Run `scripts/Start-Auditor.ps1` (Compose) or `scripts/Start-Auditor-K8s.ps1` followed by `scripts/Open-Auditor-K8s.ps1` (K8s). The existing API lifespan creates the two new tables and upgrades schema metadata from 0.6.0 to 0.7.0. Do not delete volumes. Use the existing `Test-Auditor*.ps1` checks.
+
+## Schedule policy
+- Adapted SM-2, not canonical SM-2: difficulty ratings hard/normal/easy map to quality 2/4/5; initial ease 2.50, bounds 1.30–3.50. Hard reduces ease by 0.32, resets successful repetitions, increments lapse count, schedules tomorrow. Normal first success 1 day, easy first success 3 days; second success 6 days; subsequent success rounds prior interval × prior ease, capped at 3650 days. Easy increases ease by 0.10; normal unchanged.
+- Early normal/easy evaluations update latest rating and append history but do not advance the schedule. A hard evaluation can shorten the schedule; consecutive hard on same day after reset does not repeatedly penalize. `applied` distinguishes scheduling changes from practice. Dates are calendar dates in Asia/Seoul (UTC+09), calculated by server, not client. New cards have no due date. Revision change resets the schedule on next rating and shows card as new until then. Existing pre-0.7.0 ratings remain, without fabricated review history or dates. Favorites-only changes do not create a review.
+- Schedule changes, review history, latest rating and learner activity are transactional under the existing per-user row lock. Existing compatibility clients may omit card revision; v0.7.0 UI sends current revision. This is not a prediction of individual memory retention.
+
+## Learner UI / API
+Home → 오늘의 복습: due/overdue cards (oldest due first), new cards, latest study wrong answers (oldest update first). Click each queue to launch the existing card/study screen. Only current published/valid cards appear; only eligible current-version wrong questions appear. Upcoming 30 calendar days display scheduled future cards; due/overdue cards are separately counted. Click 새로 조회 for updated server date and queue. Rating updates the schedule and next date on the card screen. The server stores schedule and review history in `learner_card_schedule` and `learner_card_review_history`.
+- GET `/auditor/api/v1/learner/repetition`: today, items, wrong_ids.
+- GET `/auditor/api/v1/learner/repetition/history?limit=100`: current account only, latest 1–500 review rows; no dedicated history screen yet.
+- PUT `/auditor/api/v1/learner/cards/{id}/record`: existing patch API, now optional revision and schedule response on rating. Authentication and X-Learner-Request unchanged.
+- Existing study mode 4 buttons, mock exam preview and administrator remain intact. No notification scheduler or question-specific spaced intervals in this release. Today's plan is refreshed on sign-in, rating/grade/favorite refresh, or explicit refresh; no background push. User-specific schedule time zone fixed to Korea; analytics remains browser-local as before.
+
+## Verification
+`AUDITOR_2026_PACKAGE` points to the existing JSON/image ZIP; `AUDITOR_2026_CANDIDATES` points to the extracted candidate PNG folder. Python `python -m unittest discover -s tests -q`: 57 total, 53 passed, 4 skipped (original 2026 PDF unavailable). With no package environment the package test is skipped too. `cd web; node --experimental-strip-types --test tests/*.test.mjs`: 58 passed. TypeScript 29 source files transpile syntax checked; repetition engine strict TypeScript check passed. SQLite API tests and MySQL DDL compilation, not live MySQL. No complete React build, browser or real Docker/K8s run. No full 120-question publication or real user learning history created.

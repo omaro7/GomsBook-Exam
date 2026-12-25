@@ -1,0 +1,106 @@
+:root{--ink:#142e48;--blue:#164ec3;--sky:#e9f0ff;--mint:#007764;--edge:#dce5ef;--paper:#f3f6fb;--radius:16px;--font:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
+button,select,input,textarea{font-family:inherit;letter-spacing:inherit}
+button,a,select{touch-action:manipulation}
+:focus-visible{outline:3px solid #4082ff;outline-offset:3px}
+.mark{background:var(--blue);border-radius:11px;color:white;font-weight:900}
+@media(prefers-reduced-motion:no-preference){button,a{transition:background .15s,box-shadow .15s,transform .15s}button:active,a:active{transform:translateY(1px)}}
+
+/* Shared display preferences */
+:root{--surface:#fff;--secondary:#54687e;--action:#1453b9;--soft:#edf3fb;--scale:1}
+:root[data-size=large]{--scale:1.13}
+:root[data-size=larger]{--scale:1.26}
+.displayTools{display:flex;gap:4px;justify-self:end}
+body button.displayBtn{display:inline-flex;align-items:baseline;justify-content:center;background:var(--surface);color:var(--ink);border:1px solid var(--edge);width:46px;min-height:44px;padding:8px 2px;font-size:13px;border-radius:12px;cursor:pointer}
+.displayBtn span{font-size:17px;font-weight:750}
+.topbar .displayBtn{margin-left:auto;margin-right:8px}
+#displayDialog{width:min(420px,94vw);box-sizing:border-box;border:1px solid var(--edge);background:var(--surface);color:var(--ink);border-radius:21px;padding:20px;max-height:92dvh;overflow:auto;font:16px/1.55 var(--font)}
+#displayDialog::backdrop{background:#081929aa}
+#displayDialog h2{font-size:22px;margin:0 0 14px}
+#displayDialog fieldset{display:flex;border:0;min-width:0;padding:0;margin:0 0 14px;gap:5px}
+#displayDialog legend{margin-bottom:6px;font-weight:bold;font-size:14px}
+#displayDialog fieldset label{flex:1;position:relative}
+#displayDialog input[type=radio]{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+#displayDialog fieldset span{display:block;text-align:center;font-size:14px;background:var(--soft);border-radius:10px;line-height:44px;cursor:pointer}
+#displayDialog input:checked+span,#displayDialog button[type=submit]{background:var(--action);color:white;font-weight:bold}
+#displayDialog input:focus-visible+span{outline:3px solid #398cff}
+#displayDialog .toggle{display:flex;align-items:center;justify-content:space-between;min-height:46px;cursor:pointer}
+.toggle input{width:22px;height:22px;min-height:22px;accent-color:var(--action)}
+#displayDialog .demo{background:var(--soft);padding:12px;border-radius:12px;font-size:calc(16px * var(--scale));font-weight:700}
+#displayDialog :is(small,p){font-size:13px;color:var(--secondary);font-weight:400}
+#displayDialog p{margin:10px 0}
+.displayActions{display:flex;gap:8px}
+#displayDialog button{flex:1;background:var(--soft);border:none;border-radius:12px;min-height:46px;color:var(--ink);font-size:16px}
+html:has(#displayDialog[open]){overflow:hidden}
+html[data-size] body :is(#learn,#memoText,#result,#data .entry p,#data>div,#data .chart,#data details summary,#config p,#checkText,#drillScore,#displayDialog .demo){font-size:calc(16px * var(--scale))}
+html[data-size] body :is(#title,#choices button){font-size:calc(16px * var(--scale))}
+html[data-size] .personal :is(.rates,.today p,.tiles span,.links a,.links button,.focusLinks a),html[data-size] body :is(#result span,#data .sub,#data .course p,#data .entry small,#memo summary){font-size:calc(14px * var(--scale))}
+html[data-size] body :is(#note,#hint,.personal>small){font-size:calc(12px * var(--scale))}
+html[data-size] body :is(#data nav a,#toolnav button,.sidebar nav button){font-size:calc(14px * var(--scale))}
+html[data-size] body .bottom-nav button{font-size:calc(11px * var(--scale))}
+html[data-size] body #data nav a{display:grid;place-content:center}
+@media(max-width:410px){
+html[data-size=larger] .personal .tiles a{grid-template-columns:22px auto}
+html[data-size=larger] .personal .tiles strong{grid-column:1/-1;text-align:left}
+html[data-size] .personal .rates div{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 54px}
+}
+@media(max-width:370px){
+body main>header{grid-template-columns:auto 1fr auto}
+body main>header h1{text-align:center;font-size:14px}
+body #home{font-size:12px}
+body #menu{font-size:12px;padding:5px}
+body .displayTools{gap:2px}
+}
+html[data-theme=dark]{color-scheme:dark;--paper:#0d1725;--surface:#162539;--soft:#203652;--edge:#35506c;--ink:#eef5ff;--secondary:#becde0;--navy:#e6efff;--muted:#a9bed8;--sky:#18365b;--line:#35506c;--blue:#93bfff;--action:#235cc1;--mint:#6ce3c4;background:var(--paper);color:var(--ink)}
+html[data-theme=dark] body{background:var(--paper);color:var(--ink)}
+html[data-theme=dark] body :is(.topbar,.sidebar,.bottom-nav,.sheet,.account-panel,.tiles a,.links a,.links button,.rates,article,footer,dialog,#toolnav,#data,#config,#paper,#marks,#numbers){background:var(--surface);border-color:var(--edge);color:var(--ink)}
+html[data-theme=dark] body :is(button:not(.chosen),select,input,textarea,#learn,#data .course,#data .entry,#data details,#data nav a:not(.current),#data>.chart:not(:first-of-type),#choices button:not(.chosen),#memoText){background:var(--soft);border-color:var(--edge);color:var(--ink)}
+html[data-theme=dark] body :is(.sidebar nav .active,.bottom-nav .active,.personal .focusLinks a,.personal .tiles strong,.groupHead a,.an-link,.admin-link,#home,#expand,#progress,#learn b,#paper summary,#data .chart span,#data .entry button:first-child,#save){color:#a3caff}
+html[data-theme=dark] body :is(.personal .focusLinks a,.sidebar nav .active,.bottom-nav .active){background:#1a3858}
+html[data-theme=dark] body :is(.tiles a svg){color:#80d9ca}
+html[data-theme=dark] body :is(#hint,#note,.sheet p,.personal>small,#data .sub,#data small,#data .course p,#config p,#saved,#drillScore,.account-panel p,#length){color:var(--secondary)}
+html[data-theme=dark] body :is(#start,#submit,#next,#data nav a.current,#data button.chosen,#choices button.chosen,button.chosen,.study-primary,.sheet-close){background:var(--action);color:white}
+html[data-theme=dark] body :is(#data>.chart:first-of-type span,#data>.chart:first-of-type small,#timer,.banner){color:white}
+html[data-theme=dark] body :is(#drill,#result.pass,#choices button.right,#numbers button.answered){background:#103f3a;color:#9df2de;border-color:#268d7a}
+html[data-theme=dark] body :is(#result.miss,#choices button.bad){background:#552935;color:#ffd3cf;border-color:#c46461}
+html[data-theme=dark] body :is(#memo,#memo summary,.concept,#data .entry p,#flag[aria-pressed=true],#data .tag){background:#42351e;color:#ffe1a0;border-color:#7a6031}
+html[data-theme=dark] body :is(#pan,#viewer){background:#101a29}
+html[data-theme=dark] body #pic{background:white;border-radius:8px}
+html[data-theme=dark] body #displayDialog button[type=submit]{background:var(--action);color:white}
+html[data-theme=dark] body #msg{color:#ffafa6}
+html[data-theme=dark] body .personal .today a{color:#143f8f;background:#fff}
+html[data-theme=dark] body .personal .today{background:linear-gradient(120deg,#183962,#1a488e)}
+html[data-theme=dark] body #data>.chart:first-of-type :is(span,small){color:white}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html[data-motion=off] *,html[data-motion=off] *::before,html[data-motion=off] *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(prefers-reduced-motion:no-preference){
+html[data-motion=on] :is(.personal,#data:not([hidden]),#displayDialog[open],#result.pass,#result.miss){animation:appear .18s ease-out}
+}
+@keyframes appear{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+html[data-theme=dark] body .mark{background:#235cc1;color:white}
+html[data-theme=dark] body #data b{color:#eff5ff}
+html[data-theme=dark] body #paper details{background:var(--surface);color:var(--ink)}
+html[data-theme=dark] body #paper details small{color:var(--secondary)}
+html[data-theme=dark] body #paper button#flag[aria-pressed=true]{background:#49361c;color:#ffe7ac}
+html[data-theme=dark] body #displayDialog form button[type=submit],
+html[data-theme=dark] body #paper #submit,html[data-theme=dark] body #config #start,
+html[data-theme=dark] body main footer button#next,
+html[data-theme=dark] body #displayDialog input:checked+span{background:var(--action);color:#fff}
+html[data-theme=dark] body #data .entry button:first-child{background:var(--surface);color:#bed6ff}
+html[data-theme=dark] body #data>div{border-color:var(--edge)}
+html[data-theme=dark] body #drill b,html[data-theme=dark] body #drill #drillScore{color:#aff6df}
+html[data-theme=dark] body #timer{color:white}
+html[data-theme=dark] body #checkText,html[data-theme=dark] body #picker b{color:var(--ink)}
+html[data-theme=dark] body #data .entry .tag{color:#ffe7ac}
+html[data-theme=dark] body #displayDialog .demo{background:#243950}
+html[data-theme=dark] body :is(.topbar,.sidebar) .mark{background:#235cc1;color:#fff}
+html[data-theme=dark] body .account-panel :is(h1,h2,label){color:var(--ink)}
+html[data-theme=dark] body .account-panel a{color:var(--blue)}
+html[data-theme=dark] body .account-panel button.study-primary{color:white;background:var(--action)}
+html[data-theme=dark] body .bottom-nav button{background:transparent;color:#c2d0e2}
+html[data-theme=dark] body .bottom-nav button.active{background:#203652;color:#b5d2ff}
+html[data-theme=dark] body .sidebar nav button{background:transparent;color:#c2d0e2}
+html[data-theme=dark] body .sidebar nav button.active{background:#203652;color:#b5d2ff}
+html[data-theme=dark] body #msg{color:#ffbcad}
+html[data-size] body #data .entry b{font-size:calc(15px * var(--scale))}

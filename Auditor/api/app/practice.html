@@ -1,0 +1,1153 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="/auditor/app.webmanifest"><link rel="apple-touch-icon" href="/auditor/book-192.png"><meta name="theme-color" content="#123c74"><script defer src="/auditor/install.js"></script><script src="/auditor/display.js"></script><title>감리사 기출 연습 | GomsBook</title>
+<link rel="stylesheet" href="/auditor/theme.css"><style>
+body{background:#eef4fa;color:#142d49;font:16px/1.6 system-ui;margin:0}main{max-width:920px;margin:auto;padding:18px}header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header,footer{justify-content:space-between}b,a{color:#145bb6}h1{font-size:25px;margin:12px 0}button,select{background:white;border:1px solid #bdcee2;color:inherit;font:inherit;border-radius:10px;padding:9px 13px;cursor:pointer;max-width:100%}button:disabled{opacity:.55;cursor:default}#next,.chosen{background:#145bb6;color:white}article{background:white;border-radius:16px;margin:16px 0;padding:16px}img{display:block;width:100%;margin:14px auto}small{color:#52657b}#result{font-weight:bold;min-height:28px;margin:12px 0}footer{position:sticky;bottom:0;background:#eef4fa;padding:10px 0}
+
+[hidden]{display:none!important}button,select,input{font-size:16px;min-height:44px;box-sizing:border-box}button{touch-action:manipulation}nav{margin:10px 0}#tools,#paper,details{background:white;padding:12px;border-radius:14px;margin-bottom:12px}#timer{position:sticky;top:0;background:#142d49;color:white;padding:10px;border-radius:10px;z-index:2}#msg{color:#993720}#choices button{flex:1}#data div{border-bottom:1px solid #dde6ee;padding:8px 0}#subject{flex:1;min-width:100px}#save{color:#14654a}#star{float:right}summary{cursor:pointer}#marks{max-height:35vh;overflow:auto}#marks button{min-width:48px}#marks button[aria-current=true]{outline:3px solid #e89f1c}footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}@media(max-width:560px){main{padding:10px}article{padding:10px}button,select{padding:8px}h1{font-size:21px}#pic{width:100%}}
+#learn{background:#eff7ff;border-radius:14px;padding:14px;overflow-wrap:anywhere;white-space:pre-line}#learn p{margin:8px 0 16px}#memoText{width:100%;box-sizing:border-box;min-height:106px;padding:10px;font:16px system-ui;margin:10px 0}#memo summary{color:#13559e;font-weight:bold}#data{max-height:48vh;overflow:auto;overflow-wrap:anywhere}#empty{padding:15px}#save{overflow-wrap:anywhere}#drill{background:#daf5ee;color:#07564b;padding:12px;border-radius:14px;margin-bottom:12px}#drillScore{margin:4px 0}#data button{margin:4px 2px}#data{white-space:pre-line}#data button.chosen{background:#125499;color:white}
+*{box-sizing:border-box}
+body{background:var(--paper);font-family:var(--font);color:var(--ink)}
+main{max-width:860px;padding:0 16px 86px}
+header{height:58px;display:grid;grid-template-columns:1fr auto 1fr;gap:4px}
+header h1{font-size:18px;margin:0}header button{justify-self:end}
+#home{font-size:14px;text-decoration:none;color:var(--blue);font-weight:700;padding:10px 0}
+button,select{font-size:15px;color:var(--ink);border-color:var(--edge);font-weight:600}
+#tools{padding:0;background:transparent;margin:0}
+#toolnav,#config,#data{padding:14px;background:white;border:1px solid var(--edge);border-radius:var(--radius);margin:8px 0}
+#data{max-height:none;overflow:visible}
+#data>button:first-child{display:block;margin-left:auto}
+main:has(#tools:not([hidden]) #data:not([hidden])) :is(#filters,article,footer,#empty),main:has(#config:not([hidden])) :is(article,footer,#empty){display:none}
+#filters{display:grid;grid-template-columns:1fr 2fr 1fr;margin:4px 0 10px}
+#filters select{width:100%;min-width:0}
+article{margin:0;padding:20px;border:1px solid var(--edge);box-shadow:0 5px 24px #17447909;overflow:hidden}
+#meter{display:block;width:100%;height:5px;appearance:none;border:none;margin:0 0 13px;background:#e9eff8}
+#meter::-webkit-progress-bar{background:#e9eff8}#meter::-webkit-progress-value{background:var(--blue)}
+#title{font-size:17px}#note{font-size:12px}
+#zoom{display:block;cursor:zoom-in;clear:both}
+#pic{max-width:680px;width:100%;margin:12px auto 4px}
+#expand{display:block;margin:0 auto 6px;border:none;background:transparent;color:var(--blue);font-size:14px}
+#choices{flex-wrap:wrap;margin:6px 0}
+#choices button{background:#f1f5fd;border:1px solid #cddcf4;font-size:17px;min-height:48px;color:#193f83;flex:1 0 44px;padding:5px}
+#choices .chosen,#next{background:var(--blue);color:white;opacity:1}
+#next:disabled{opacity:.48}#result:empty{display:none}#result{color:var(--ink);margin:10px 0}
+#memo{padding:12px 0 6px;border-top:1px solid var(--edge)}
+footer{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:828px;background:white;border:1px solid var(--edge);border-radius:16px 16px 0 0;padding:9px 12px max(9px,env(safe-area-inset-bottom));box-shadow:0 -6px 25px #1739670a;z-index:3;gap:4px}
+#progress{border:none;color:var(--blue);font-size:14px;padding:5px}
+dialog{border:none;border-radius:18px;width:min(540px,94vw);color:var(--ink)}
+dialog::backdrop{background:#071938bb}body:has(dialog[open]){overflow:hidden}
+#viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer nav{justify-content:center;padding:8px;margin:0;background:var(--ink)}
+#pan{flex:1;min-height:0;overflow:auto;touch-action:none;cursor:grab;overscroll-behavior:contain}
+#big{margin:0;max-width:none;user-select:none}
+#numbers button{min-width:46px;padding:5px}#numbers .answered{background:#d6f3ed;color:#065b50}
+@media(max-width:600px){
+main{padding:0 8px 90px}
+header{height:52px}header h1{font-size:16px}
+button,select{font-size:14px;padding:6px}
+#filters{grid-template-columns:80px minmax(0,1fr) 73px;gap:5px}
+article{padding:10px 8px}#title{font-size:15px}#star{font-size:13px}
+#pic{margin:10px 0 0}#choices{gap:4px}
+#choices button{font-size:16px;flex-basis:40px}
+#note{font-size:11px}footer{padding-inline:8px}#progress{font-size:13px}
+}
+#viewer button{min-width:46px}#viewer nav{gap:6px}.chosen{color:white}#pan{background:#f3f6fb}#big{background:white}#viewer #big{max-width:none}
+#data,#config{padding:clamp(12px,3vw,26px);box-shadow:0 6px 22px #102e6008}
+#data>button:first-child{float:right;font-size:14px;background:var(--paper)}
+#data h2,#config h2{font-size:23px;line-height:44px;margin:0}
+#data .sub,.course p,#config p{color:#526a82;font-size:14px;margin:6px 0 16px}
+#data nav{gap:6px;display:flex;flex-wrap:nowrap}
+#data nav a,#data nav select,#data nav button{flex:1;min-width:0;margin:0}
+#data nav a{border-radius:10px;background:#eef3fa;color:#405a73;text-decoration:none;text-align:center;font-weight:700;padding:11px 2px;font-size:14px}
+#data nav .current,#start,#submit,#data .chosen{background:var(--blue);color:white}
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:10px}
+.entry,.course,#data details{border:1px solid var(--edge);border-radius:14px;padding:14px;min-width:0;background:#fafcff;margin:8px 0}
+.entry b,.entry small{display:block;margin:4px 0}
+#data .entry button:first-child{background:var(--sky);color:var(--blue);font-weight:bold;width:100%;text-align:left;margin:0;border:none}
+.entry p,.concept{white-space:pre-wrap;background:#fff5d9;color:#654b12;border-radius:10px;padding:12px;font-size:15px}
+.chart{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:13px 0}
+.chart span{color:#13559e;font-weight:800;text-align:right}
+.chart progress{width:100%;accent-color:#008875;height:14px}
+#data>.chart,.banner{background:linear-gradient(110deg,#102f60,#1653bc);border-radius:16px;color:white;padding:18px;margin:12px 0;font-weight:bold}
+#data>.chart span,#data>.chart small{color:white}
+#data>.chart span{font-size:26px}
+#data details summary{font-weight:650;font-size:14px}
+#data .course .chosen,#data>.chosen{width:100%;margin:4px 0}
+.tag,#flag[aria-pressed=true]{color:#744300;background:#fff1c7;padding:7px;border-radius:9px;font-weight:bold}
+#result.pass,#result.miss{padding:14px 16px;border-radius:14px;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;scroll-margin-bottom:100px}
+#result.pass,#choices button.right{color:#00664f;background:#d9f6e9;border-color:#67c5ac;opacity:1}
+#result.miss,#choices button.bad{color:#a33020;background:#ffede9;border-color:#f5a69a;opacity:1}
+#result span{font-size:14px}
+#learn{line-height:1.75;background:#f4f7fc;border:1px solid var(--edge);padding:16px;margin-bottom:12px}
+#learn b{color:#154a99}#learn button{width:100%;font-weight:700;color:var(--blue)}
+#memo{background:#fffaf0;border:1px solid #f5e6c3;padding:14px}
+#memo summary{color:#78500d}
+#memoText{border-radius:10px;border:1px solid #cebd9a}
+#timer{font-weight:700;font-variant-numeric:tabular-nums;text-align:center;margin-bottom:6px}
+#timer.urgent{background:#a73322}
+#paper nav:first-child button{flex:1;padding:8px 2px}
+#paper details{margin:0;padding:4px}
+#paper summary{color:var(--blue);font-weight:bold}
+#marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));padding:4px;gap:6px}
+#marks button{min-width:0;padding:2px;font-size:14px}
+#checkText{white-space:pre-line}
+#confirmExam button{flex:1}
+#config label{display:block;margin-bottom:12px}
+#start{width:100%;font-weight:bold}
+main:has(#config:not([hidden])) #filters :is(#subject,#num){display:none}
+main:has(#config:not([hidden])) #filters{grid-template-columns:1fr 2fr}
+main:has(#config:not([hidden])) #filters:before{content:'응시 연도';text-align:center;font-weight:bold}
+main:has(#paper:not([hidden])) #filters{display:none}
+@media(max-width:440px){#timer{font-size:14px}#data h2{font-size:19px}#paper{padding:6px}#data nav a{font-size:13px}#data>.chart span{font-size:22px}.chart{font-size:14px}}
+#data>.chart b,#result b{color:inherit}
+#data>.chart:not(:first-of-type){background:#f1f5fc;color:var(--ink)}
+#data>.chart:not(:first-of-type) span,#data>.chart:not(:first-of-type) small{color:#164677}
+#data .entry button:first-child{font-size:16px}
+#config #minutes{border:1px solid #b8c9dc;border-radius:10px;padding:6px}
+#data>button:first-child{margin-bottom:12px}
+@media(min-width:700px){#data:has(.course){display:flow-root}#data .course{display:inline-block;vertical-align:top;width:calc(50% - 10px);margin:6px 5px}}
+article,#zoom,#pic{touch-action:pan-y pinch-zoom}#pic{-webkit-user-drag:none}
+#choices button,#prev,#next,#progress{min-height:46px}
+@media(max-width:420px){#progress{padding:3px}#choices{gap:6px}}
+
+/* Text reader and source facsimile */
+main{max-width:820px;padding-bottom:110px}
+main>header{height:56px}
+article{padding:0 24px 18px;overflow:visible}
+.courseBar{display:flex;position:relative;align-items:center;justify-content:space-between;background:#14283f;color:white;margin:0 -24px 18px;padding:3px 17px 6px;border-radius:15px 15px 0 0}
+.courseBar #progress{order:2;font-size:15px;font-weight:bold;background:transparent;color:white;border:0;min-height:40px}
+#modeName{font-size:14px;font-weight:bold;color:#d7e7ff}
+#meter{position:absolute;bottom:0;left:0;width:100%;margin:0;height:4px}
+#meter::-webkit-progress-bar{background:#334963}
+#meter::-webkit-progress-value{background:#7aaaff}
+html[data-size] #title{display:inline-block;background:#ecf3ff;color:#20488b;padding:6px 10px;border-radius:8px;font-size:calc(14px * var(--scale));margin:4px 0 12px}
+#star{min-height:40px;font-size:14px;color:#866006;padding:6px 10px}
+#stem{clear:both;font-size:calc(21px * var(--scale));font-weight:730;line-height:1.67;margin:8px 0 20px;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.035em}
+#original,#raw{border:0;background:transparent;padding:0;margin:0;clear:both;font-size:14px;border-radius:0}
+#original:not(.primaryImage){margin-top:12px}
+#original summary,#raw summary{padding:11px 0;color:var(--secondary);font-weight:600}
+#original.primaryImage summary{font-size:13px;padding:4px 0}
+#originalText{font:calc(15px * var(--scale))/1.7 var(--font);white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);padding:12px;border-radius:10px}
+#originalText.codeText{font-family:Consolas,monospace;white-space:pre;overflow:auto;tab-size:4}
+#choices.vertical{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+html[data-size] #choices.vertical button{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;min-height:54px;padding:13px 14px;font-size:calc(17px * var(--scale));font-weight:550;line-height:1.6;background:var(--surface);color:var(--ink);border:1px solid var(--edge);border-radius:12px}
+#choices .numberChip{display:grid;place-items:center;min-width:28px;height:28px;background:var(--soft);border-radius:50%;font-size:15px;font-weight:750}
+.choiceLabel{flex:1;min-width:0;overflow-wrap:anywhere}
+html[data-size] #choices.vertical button.chosen{background:var(--sky);border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+#choices.vertical button.chosen .numberChip{background:var(--action);color:white}
+html[data-size] #choices.vertical button:disabled{opacity:1}
+html[data-size] #choices.vertical button.right{border-color:#119477;background:#def8f1;color:#055949}
+html[data-size] #choices.vertical button.bad{border-color:#d66c5b;background:#ffede8;color:#932719}
+html[data-size] #choices.vertical button.right .numberChip{background:#04795e;color:white}
+html[data-size] #choices.vertical button.bad .numberChip{background:#b23d30;color:white}
+#result,#learn{scroll-margin-bottom:100px;scroll-margin-top:18px}
+#terms{font-size:calc(16px * var(--scale));margin:18px 0}
+#terms p{margin:8px 0}
+#note{display:block;padding-top:14px;border-top:1px solid var(--edge);margin-top:16px}
+#hint{display:block;color:var(--secondary);margin:10px 0 0}
+footer{max-width:788px;gap:8px;padding-inline:10px}
+footer button{flex:1 1 0;min-width:0;padding:10px 2px;font-size:15px;font-weight:700}
+footer #grade:enabled{color:white;background:var(--action);border-color:var(--action)}
+footer #explain:enabled{border-color:var(--blue);color:var(--blue)}
+footer #next{background:var(--surface);color:var(--ink)}
+footer #next:only-child{background:var(--blue)}
+#memo{margin-top:12px}
+html[data-theme=dark] #title{background:#213f60;color:#c4ddff}
+html[data-theme=dark] body #choices.vertical button.right{color:#acffe4;background:#0d423b}
+html[data-theme=dark] body #choices.vertical button.bad{color:#ffd3ca;background:#522d30}
+html[data-theme=dark] body #choices.vertical button.chosen:not(.bad):not(.right){background:#214472;border-color:#9bc8ff}
+html[data-theme=dark] body .courseBar #progress{background:transparent;color:white}
+html[data-theme=dark] body #star{color:#ffda73}
+html[data-theme=dark] body main footer button#next{background:var(--soft);color:var(--ink)}
+html[data-theme=dark] body main footer button#grade:enabled{background:var(--action);color:white}
+@media(max-width:600px){
+article{padding:0 13px 14px}.courseBar{margin:0 -13px 12px}
+#stem{font-size:calc(18px * var(--scale));line-height:1.65;margin:5px 0 15px}
+html[data-size] #choices.vertical button{font-size:calc(16px * var(--scale));gap:10px;padding:11px 10px;min-height:50px}
+html[data-size] #title{font-size:13px;padding:7px}
+#star{font-size:13px;padding:5px}
+footer{gap:4px;padding-inline:6px}
+footer button{font-size:13px;min-height:48px;padding:8px 1px}
+}
+@media(max-width:350px){footer button{font-size:12px}}
+#inlineFigure{display:block;padding:8px;width:100%;background:white;color:#365384;border:1px solid #d9e1ef;border-radius:12px;font-size:13px;margin:12px auto;cursor:zoom-in}
+#diagram{display:block;height:auto;max-width:100%;margin:0 auto 6px}
+#material{margin:14px 0;padding:14px;border-radius:12px;border:1px solid #869abe60;background:#829bc410;min-width:0}
+#material b,.formatTag{display:block;font:700 12px/1.6 system-ui;color:inherit;opacity:.8;letter-spacing:.04em;margin-bottom:6px}
+#materialBody,.choiceLabel.technical{white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;text-align:left;tab-size:4;font:500 calc(15px * var(--scale))/1.65 Consolas,monospace;font-variant-ligatures:none}
+#materialBody.list{font-family:inherit;font-size:calc(16px * var(--scale))}
+#materialBody.list div+div{border-top:1px solid #869abe50;padding-top:9px;margin-top:9px}
+.choiceLabel.technical.formula{font-family:'Cambria Math',serif;font-size:calc(17px * var(--scale))}
+#issue,#dictionary{margin:14px 0;padding:12px;border:1px solid #91a6c855;border-radius:12px;overflow-wrap:anywhere}
+#issue summary,#dictionary summary{cursor:pointer;font-weight:650;line-height:2}
+#issue textarea,#termSearch{width:100%;padding:10px;margin:9px 0;font-size:16px;box-sizing:border-box;border:1px solid #9baac6;border-radius:9px}
+#issueHistory,.optionReview{white-space:pre-wrap;overflow-wrap:anywhere}
+#termItems{max-height:42vh;overflow:auto}
+.optionReview{margin:10px 0;padding:12px;border-radius:9px;border-inline-start:4px solid #98a8bd;background:#849ac113}
+.optionReview[data-mark=answer]{border-color:#149371;background:#14937111}
+.optionReview[data-mark=wrong]{border-color:#de6844;background:#de684411}
+.optionReview p{margin:6px 0}
+</style><style>
+.indexFilters,.memoryActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.indexFilters input{grid-column:1/-1;padding:10px;border:1px solid var(--edge);border-radius:10px}
+.indexFilters>*,.deckSelect{width:100%;min-width:0}
+.topicBox{padding:12px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+.topicBox summary{cursor:pointer;line-height:1.65}
+.topicBox summary strong{float:right;color:#3467ca}
+.topicBox progress{display:block;width:100%;height:7px;accent-color:#255bd4;margin-top:7px}
+.topicLinks{max-height:45vh;overflow:auto}
+#data .studyLink{display:block;text-align:left;width:100%;white-space:normal;overflow-wrap:anywhere;margin:10px 0;padding:12px;line-height:1.55}
+.studyLink span{display:block;font-weight:400;margin-top:4px}
+#data .memoryFace{width:100%;display:flex;min-height:240px;flex-direction:column;gap:18px;justify-content:center;align-items:center;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px 16px;border-radius:18px;border:1px solid #6287cb66;background:#edf4ff;color:#15365b;line-height:1.55}
+#data .memoryFace[aria-pressed=true]{background:#ebf8f4;color:#14493e}
+.memoryFace strong{font-size:calc(20px * var(--scale))}
+.memoryFace span{text-align:left;font-weight:500}
+#data .memoryFace small{color:inherit;opacity:.8}
+.memoryActions{margin:12px 0}
+#data .memoryActions button:last-child{background:#2456cd;color:white}
+#moreLike{margin:10px 0;width:100%}
+#material.passage{background:transparent;border:0;padding:0;margin:0 0 16px}
+#materialBody.passage{font:inherit;font-size:calc(16px * var(--scale));line-height:1.75;white-space:pre-wrap}
+#materialBody.passage div{padding-left:1.3em;text-indent:-1.3em}
+#choices .choiceLabel{white-space:pre-line}
+#choices .choiceDiagram{display:block;max-width:100%;height:auto;margin:auto;border-radius:5px;background:white}
+#stem{white-space:pre-line}
+#solutionPage{position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:var(--bg);overflow:auto;overscroll-behavior:contain;box-shadow:none}
+#solutionPage::backdrop{background:var(--bg)}body:has(#solutionPage[open]){overflow:hidden}
+#solutionPage .sol-hud{position:sticky;top:0;z-index:2;background:var(--navy);color:white;padding:8px 12px;display:flex;align-items:center;gap:10px;justify-content:space-between}
+#solutionPage .sol-hud button{min-height:42px;flex:none}#solutionPage .sol-hud strong{font-size:15px}#solutionPage .sol-main{max-width:880px;margin:auto;padding:10px 12px calc(24px + env(safe-area-inset-bottom));line-height:1.6}
+#solutionPage h2{font-size:21px;white-space:normal;margin:0 0 8px}#solutionPage h3{font-size:17px;margin:0 0 8px}#solutionPage p{margin:7px 0;word-break:keep-all;overflow-wrap:anywhere}#solutionPage .card{padding:14px;margin:10px 0}#solutionPage .sol-answer{border-left:4px solid var(--green)}#solutionPage .sol-answer strong{font-size:25px;color:var(--green)}
+#solutionPage table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}#solutionPage th,#solutionPage td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line)}#solutionPage th{background:#f3f6fb;font-size:12px}#solutionPage td:last-child{text-align:right}#solutionPage .critical{color:var(--red);font-weight:750}#solutionPage .sol-diagram{width:100%;height:auto;max-height:215px;display:block;margin:8px auto}#solutionPage .sol-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}#solutionPage .sol-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+#solutionPage .sol-step{font-size:12px;font-weight:750;letter-spacing:.4px;color:var(--blue);margin-bottom:5px}#solutionPage .sol-formula{background:#f1f5fb;border-radius:8px;padding:10px;font-weight:650;font-size:15px}#solutionPage .sol-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#solutionPage .sol-range{margin:12px 0}#solutionPage .sol-range label{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:650}#solutionPage input[type=range]{width:100%;height:32px;accent-color:var(--blue);margin:0}#solutionPage .sol-track{height:12px;background:#e5ebf3;border-radius:6px;overflow:hidden}#solutionPage .sol-track i{display:block;height:100%;background:#8493a7;border-radius:6px}#solutionPage .sol-track i.critical-bar{background:#b33a3a}#solutionPage .sol-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}#solutionPage .sol-metrics div{background:#f2f5fa;padding:9px;border-radius:8px}#solutionPage .sol-metrics strong{display:block;font-size:22px}#solutionPage .sol-metrics small{font-size:12px;color:var(--muted)}#solutionPage .sol-feedback{font-weight:650;font-size:14px}#solutionPage .sol-note{font-size:12px;color:var(--muted)}
+#termBody,#explanation>div{white-space:pre-line}
+.gantt50{margin:16px 0;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink)}.gantt50 svg{display:block;width:100%;height:auto}.gantt50 label{display:block;font-weight:700;margin:12px 0 4px}.gantt50 input{width:100%;accent-color:var(--blue)}.gantt50 .gantt-result{font-size:14px;padding:8px;background:var(--bg);border-radius:8px}.gantt50 .gantt-note{font-size:13px;color:var(--muted);margin:6px 0}#explanation>div{white-space:pre-line}
+
+.join53{margin-top:16px;padding:12px;background:white;border:1px solid var(--line);border-radius:10px}.join53 select{width:100%;padding:8px;border:1px solid var(--line);border-radius:6px;background:white;color:var(--ink)}.join53summary{font-weight:700;color:var(--green);margin:10px 0}.join53scroll{overflow-x:auto}.join53 table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}.join53 th,.join53 td{border:1px solid var(--line);padding:6px 4px;text-align:center}.join53 th{background:#edf3ff}.join53null{color:var(--red);font-weight:700;background:#fff1f1}
+.raid78{margin-top:16px;padding:12px;border:1px solid var(--line);border-radius:10px}.raid78 h4{margin:14px 0 5px}.raid-grid{display:grid;gap:4px;text-align:center;font-size:13px}.raid-grid span{padding:7px 3px;border-radius:4px}.raid-head{font-weight:700}.raid-data{background:#dbeafe;color:#1e40af}.raid-parity{background:#fef3c7;color:#92400e}
+#solutionPage,.v17{--bg:#f3f6fb;--navy:#14243d;--ink:#19263b;--line:#dce3ee;--green:#16734d;--blue:#2759d7;--red:#b33a3a;--muted:#52617a;color:var(--ink);box-sizing:border-box}
+#solutionPage{border:none}
+#solutionPage .card,.v17{background:white;border-radius:12px;border:1px solid var(--line)}
+#solutionPage input[type=range]{width:100%}
+#solutionPage button{background:white;color:var(--navy)}
+#solutionPage button.primary,#openCrashing{background:#2557ca;color:white}
+#learn .v17{padding:12px;margin:14px 0;white-space:normal;overflow-wrap:anywhere}
+#learn .v17Text{white-space:pre-line;line-height:1.7}
+.v17>strong{color:#2453ac}
+.v17>section{margin-bottom:14px;overflow-x:auto}
+.v17 .term17{border-top:1px solid var(--line);margin:6px 0;padding:0;background:white;color:#172554}
+.v17 .term17 summary{padding:10px 0;cursor:pointer;font-weight:700;color:#2453ac}
+.v17 svg{max-width:100%;height:auto}
+#openCrashing{width:100%;white-space:normal}
+</style><main><header><a id="home" href="/auditor/">← 학습 홈</a><h1>공부 모드</h1><div class="displayTools"><button type="button" class="displayBtn" data-display aria-label="화면 설정">가<span>가</span></button><button id="menu" hidden aria-expanded="false" aria-controls="toolnav">☰ 메뉴</button></div></header>
+<div id="msg" role="alert"></div>
+<section id="tools" hidden><div id="toolnav" hidden><small id="save"></small><nav>
+<button id="resume">이어풀기</button><button id="fresh">미풀이</button><button id="notes">암기노트</button><button id="repeat">오답 반복</button><button id="weak">취약 과목</button><button id="wrong">오답노트</button><button id="stars">즐겨찾기</button><button id="stats">통계</button><button id="rank">빈출 키워드</button><button id="similar">유사 문제</button><button id="cards">암기 카드</button><button id="setup">모의고사</button></nav></div>
+<div id="data" hidden></div>
+<div id="config" hidden><h2>실전 모의고사</h2><p>선택한 연도의 전체 문항을 순서대로 풉니다. 미응답은 오답 처리하며 시간이 끝나면 자동 제출됩니다. 2024년 외에는 가답안 기준입니다.</p><label>제한 시간 <input id="minutes" type="number" min="1" max="300" value="120" style="width:75px">분</label> <button id="start">시험 시작</button></div></section>
+<section id="drill" hidden><b id="drillTitle"></b><p id="drillScore"></p><button id="exitDrill">목록으로</button></section><div id="timer" hidden></div><section id="paper" hidden><nav><button id="flag">☆ 검토</button><button id="blank">미완료</button><button id="submit">시험 제출</button></nav><details><summary>답안지 보기</summary><small>파랑은 작성 완료 · ★는 다시 볼 문제</small><nav id="marks"></nav></details></section>
+<nav id="filters"><select id="year" aria-label="연도"></select><select id="subject" aria-label="과목"></select><select id="num" aria-label="문항"></select></nav>
+<div id="empty" hidden>이 조건에 남은 미풀이 문제가 없습니다. 다른 연도나 과목을 선택하세요.</div><article hidden><div class="courseBar"><button id="progress" aria-label="문제 목록"></button><span id="modeName">공부 모드</span><progress id="meter" aria-label="현재 문제 위치"></progress></div><button id="star" hidden>☆</button><strong id="title"></strong><div id="stem"></div><section id="material" hidden><b id="materialName"></b><div id="materialBody"></div></section><button id="inlineFigure" type="button" hidden><img id="diagram" alt="문제 자료">그림·표 확대</button><details id="original"><summary>원본 문제 이미지 보기</summary><a id="zoom" target="_blank" rel="noopener"><img id="pic" alt="문제와 선택지 이미지 · 클릭하여 확대"></a><button id="expand">⤢ 문제 확대</button></details>
+<nav id="choices"></nav><div role="status" id="result"></div><section id="learn" hidden></section><section id="terms" hidden></section><button id="moreLike" hidden>다른 연도 유사 문제 보기</button><details id="dictionary" hidden><summary>시험 용어 사전</summary><input type="search" id="termSearch" placeholder="용어·약어·뜻 검색" aria-label="시험 용어 검색"><div id="termItems"></div></details>
+<details id="issue" hidden><summary>문항 오류 신고 · 처리 내역</summary>
+<select id="issueType" aria-label="신고 분류"><option>본문</option><option>선택지</option><option>정답</option><option>이미지</option><option>해설·용어</option><option>기타</option></select>
+<textarea id="issueBody" aria-label="신고 내용" placeholder="오류 위치와 내용을 입력하세요." maxlength="800" rows="3"></textarea>
+<button type="button" id="issueSend">신고하기</button><p id="issueStatus" role="status"></p><div id="issueHistory"></div></details><small id="note"></small><details id="raw"><summary>추출 원문 텍스트 보기</summary><pre id="originalText"></pre></details><details id="memo" hidden><summary>내 암기노트</summary><textarea id="memoText" maxlength="2000" placeholder="헷갈린 개념과 기억할 내용을 적으세요"></textarea><small id="length"></small> <button id="memoSave" class="chosen">노트 저장</button> <span id="saved"></span></details><small id="hint">이미지 자동 복원본입니다. 잘림이나 오탈자가 있을 수 있습니다. 선택하면 바로 채점됩니다.</small></article>
+<footer hidden><button id="prev">이전 문제</button><button id="grade" disabled>정답 확인</button><button id="explain" disabled>해설 확인</button><button id="next">다음 문제</button></footer></main>
+<template id="crashingTemplate"><dialog id="solutionPage" aria-labelledby="solutionTitle"><div class="sol-hud"><strong id="solutionTitle">10번 상세 풀이 · 공정압축법</strong><button id="closeSolution" type="button">← 문제로</button></div><div class="sol-main">
+<section class="card sol-answer"><div class="sol-step">정답 · 감리 및 사업관리</div><h2>공정압축법 (Crashing)</h2><strong>② 300만원</strong><p>B를 1일 단축하고 A를 1일 단축하면 프로젝트 완료 기간이 8일에서 6일로 줄어든다.</p><p class="sol-note">제공된 A형 가답안 기준. 최종 확정답안은 별도 확인.</p></section>
+<section class="card"><div class="sol-step">STEP 01 · 선행관계</div><h3>왜 주공정이 A → B → D인가?</h3><table><thead><tr><th>활동</th><th>기간</th><th>선행활동</th><th>단축비용/일</th></tr></thead><tbody><tr><td>A</td><td>2일</td><td>없음</td><td>200만원</td></tr><tr><td>B</td><td>4일</td><td>A</td><td>100만원</td></tr><tr><td>C</td><td>3일</td><td>A</td><td>200만원</td></tr><tr><td>D</td><td>2일</td><td>B, C</td><td>300만원</td></tr></tbody></table><p>A가 완료되면 B와 C를 동시에 시작할 수 있다. D는 <b>B와 C가 모두 완료</b>되어야 시작할 수 있다.</p><svg class="sol-diagram" viewBox="0 0 340 172" role="img" aria-label="A 이후 B와 C 병렬 진행, 두 활동이 완료되면 D 시작"><defs><marker id="solRstart" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b33a3a"/></marker><marker id="solGstart" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#8493a7"/></marker></defs><path d="M76 77L134 36" fill="none" stroke="#b33a3a" stroke-width="2.4" marker-end="url(#solRstart)"/><path d="M206 36L264 77" fill="none" stroke="#b33a3a" stroke-width="2.4" marker-end="url(#solRstart)"/><path d="M76 95L134 136" fill="none" stroke="#8493a7" stroke-width="2.4" marker-end="url(#solGstart)"/><path d="M206 136L264 95" fill="none" stroke="#8493a7" stroke-width="2.4" marker-end="url(#solGstart)"/><rect x="6" y="61" width="70" height="56" rx="8" fill="#b33a3a" fill-opacity=".08" stroke="#b33a3a" stroke-width="1.5"/><text x="41" y="84" font-size="16" font-weight="bold" text-anchor="middle" fill="#19263b">A</text><text x="41" y="104" font-size="13" text-anchor="middle" fill="#19263b">2일</text><rect x="135" y="8" width="70" height="56" rx="8" fill="#b33a3a" fill-opacity=".08" stroke="#b33a3a" stroke-width="1.5"/><text x="170" y="31" font-size="16" font-weight="bold" text-anchor="middle" fill="#19263b">B</text><text x="170" y="51" font-size="13" text-anchor="middle" fill="#19263b">4일</text><rect x="135" y="108" width="70" height="56" rx="8" fill="#8493a7" fill-opacity=".08" stroke="#8493a7" stroke-width="1.5"/><text x="170" y="131" font-size="16" font-weight="bold" text-anchor="middle" fill="#19263b">C</text><text x="170" y="151" font-size="13" text-anchor="middle" fill="#19263b">3일</text><rect x="265" y="61" width="70" height="56" rx="8" fill="#b33a3a" fill-opacity=".08" stroke="#b33a3a" stroke-width="1.5"/><text x="300" y="84" font-size="16" font-weight="bold" text-anchor="middle" fill="#19263b">D</text><text x="300" y="104" font-size="13" text-anchor="middle" fill="#19263b">2일</text></svg><div class="sol-legend"><span><i style="background:#b33a3a"></i>주공정</span><span><i style="background:#8493a7"></i>비주공정</span></div><table><tbody><tr class="critical"><td>A → B → D</td><td>2 + 4 + 2 = 8일</td></tr><tr><td>A → C → D</td><td>2 + 3 + 2 = 7일</td></tr></tbody></table><p>프로젝트 완료 기간 = 2 + max(4, 3) + 2 = <b>8일</b>. 최장 경로인 A-B-D가 주공정이다.</p></section>
+<section class="card"><div class="sol-step">STEP 02 · 간트 차트</div><h3>C가 먼저 끝나도 D를 시작할 수 없는 이유</h3><svg class="sol-diagram" viewBox="0 0 340 206" role="img" aria-label="A 0~2일, B 2~6일, C 2~5일, D 6~8일. C 완료 후 1일 대기."><line x1="36" x2="36" y1="26" y2="179" stroke="#dce3ee"/><text x="36" y="17" text-anchor="middle" font-size="10" fill="#65748b">0일</text><line x1="72" x2="72" y1="26" y2="179" stroke="#dce3ee"/><text x="72" y="17" text-anchor="middle" font-size="10" fill="#65748b">1일</text><line x1="108" x2="108" y1="26" y2="179" stroke="#dce3ee"/><text x="108" y="17" text-anchor="middle" font-size="10" fill="#65748b">2일</text><line x1="144" x2="144" y1="26" y2="179" stroke="#dce3ee"/><text x="144" y="17" text-anchor="middle" font-size="10" fill="#65748b">3일</text><line x1="180" x2="180" y1="26" y2="179" stroke="#dce3ee"/><text x="180" y="17" text-anchor="middle" font-size="10" fill="#65748b">4일</text><line x1="216" x2="216" y1="26" y2="179" stroke="#dce3ee"/><text x="216" y="17" text-anchor="middle" font-size="10" fill="#65748b">5일</text><line x1="252" x2="252" y1="26" y2="179" stroke="#dce3ee"/><text x="252" y="17" text-anchor="middle" font-size="10" fill="#65748b">6일</text><line x1="288" x2="288" y1="26" y2="179" stroke="#dce3ee"/><text x="288" y="17" text-anchor="middle" font-size="10" fill="#65748b">7일</text><line x1="324" x2="324" y1="26" y2="179" stroke="#dce3ee"/><text x="324" y="17" text-anchor="middle" font-size="10" fill="#65748b">8일</text><text x="15" y="49" font-size="14" font-weight="bold" fill="#19263b">A</text><rect x="36" y="32" width="72" height="26" rx="4" fill="#b33a3a"/><text x="72.0" y="49" text-anchor="middle" font-size="12" fill="white">2일</text><text x="15" y="85" font-size="14" font-weight="bold" fill="#19263b">B</text><rect x="108" y="68" width="144" height="26" rx="4" fill="#b33a3a"/><text x="180.0" y="85" text-anchor="middle" font-size="12" fill="white">4일</text><text x="15" y="121" font-size="14" font-weight="bold" fill="#19263b">C</text><rect x="108" y="104" width="108" height="26" rx="4" fill="#8493a7"/><text x="162.0" y="121" text-anchor="middle" font-size="12" fill="white">3일</text><text x="15" y="157" font-size="14" font-weight="bold" fill="#19263b">D</text><rect x="252" y="140" width="72" height="26" rx="4" fill="#b33a3a"/><text x="288.0" y="157" text-anchor="middle" font-size="12" fill="white">2일</text><rect x="216" y="104" width="36" height="26" rx="3" fill="#fff8e7" stroke="#b28a28" stroke-dasharray="3 2"/><text x="234" y="121" text-anchor="middle" font-size="10" fill="#725619">대기</text><line x1="252" x2="252" y1="26" y2="179" stroke="#b33a3a" stroke-dasharray="4 3"/><text x="252" y="195" text-anchor="middle" font-size="11" fill="#b33a3a">D 시작</text></svg><p>C는 5일 시점에 종료되고 B는 6일 시점에 종료된다. 따라서 D는 6일 시점부터 시작한다. C에는 1일의 총여유시간(Float)이 있지만 A, B, D에는 없다.</p></section>
+<section class="card"><div class="sol-step">STEP 03 · 첫 번째 1일 단축</div><h3>주공정에서 가장 저렴한 B 선택</h3><p>주공정 A-B-D의 비용은 A 200만원, B 100만원, D 300만원이다. B를 4일 → 3일로 줄인다.</p><div class="sol-formula">A-B-D = 2 + 3 + 2 = 7일<br>A-C-D = 2 + 3 + 2 = 7일</div><p>두 경로가 모두 7일이 되어 복수 주공정이 발생한다. 누적비용은 100만원.</p></section>
+<section class="card"><div class="sol-step">STEP 04 · 두 번째 1일 단축</div><h3>두 주공정을 동시에 단축</h3><table><thead><tr><th>방법</th><th>비용</th><th>전체 단축</th></tr></thead><tbody><tr><td><b>A만 단축</b></td><td><b>200만원</b></td><td>1일</td></tr><tr><td>D만 단축</td><td>300만원</td><td>1일</td></tr><tr><td>B와 C 동시 단축</td><td>300만원</td><td>1일</td></tr><tr><td>B만 단축</td><td>100만원</td><td>0일</td></tr><tr><td>C만 단축</td><td>200만원</td><td>0일</td></tr></tbody></table><p>공통 활동 A를 2일 → 1일로 줄이는 방법이 가장 저렴하다.</p><svg class="sol-diagram" viewBox="0 0 340 172" role="img" aria-label="A 이후 B와 C 병렬 진행, 두 활동이 완료되면 D 시작"><defs><marker id="solRend" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#b33a3a"/></marker><marker id="solGend" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#8493a7"/></marker></defs><path d="M76 77L134 36" fill="none" stroke="#b33a3a" stroke-width="2.4" marker-end="url(#solRend)"/><path d="M206 36L264 77" fill="none" stroke="#b33a3a" stroke-width="2.4" marker-end="url(#solRend)"/><path d="M76 95L134 136" fill="none" stroke="#b33a3a" stroke-width="2.4" marker-end="url(#solRend)"/><path d="M206 136L264 95" fill="none" stroke="#b33a3a" stroke-width="2.4" marker-end="url(#solRend)"/><rect x="6" y="61" width="70" height="56" rx="8" fill="#b33a3a" fill-opacity=".08" stroke="#b33a3a" stroke-width="1.5"/><text x="41" y="84" font-size="16" font-weight="bold" text-anchor="middle" fill="#19263b">A</text><text x="41" y="104" font-size="13" text-anchor="middle" fill="#19263b">1일</text><rect x="135" y="8" width="70" height="56" rx="8" fill="#b33a3a" fill-opacity=".08" stroke="#b33a3a" stroke-width="1.5"/><text x="170" y="31" font-size="16" font-weight="bold" text-anchor="middle" fill="#19263b">B</text><text x="170" y="51" font-size="13" text-anchor="middle" fill="#19263b">3일</text><rect x="135" y="108" width="70" height="56" rx="8" fill="#b33a3a" fill-opacity=".08" stroke="#b33a3a" stroke-width="1.5"/><text x="170" y="131" font-size="16" font-weight="bold" text-anchor="middle" fill="#19263b">C</text><text x="170" y="151" font-size="13" text-anchor="middle" fill="#19263b">3일</text><rect x="265" y="61" width="70" height="56" rx="8" fill="#b33a3a" fill-opacity=".08" stroke="#b33a3a" stroke-width="1.5"/><text x="300" y="84" font-size="16" font-weight="bold" text-anchor="middle" fill="#19263b">D</text><text x="300" y="104" font-size="13" text-anchor="middle" fill="#19263b">2일</text></svg><div class="sol-formula">A-B-D = 1 + 3 + 2 = 6일<br>A-C-D = 1 + 3 + 2 = 6일<br>총비용 = 100 + 200 = <b>300만원</b></div></section>
+<section class="card"><div class="sol-step">STEP 05 · 최소 비용 검증</div><h3>다른 선택지는 왜 정답이 아닌가?</h3><table><tbody><tr><td>① 200만원</td><td>1일만 단축 가능</td></tr><tr><td><b>② 300만원</b></td><td><b>2일 단축, 최소 비용</b></td></tr><tr><td>③ 400만원</td><td>B 2일 + C 1일 단축 가능하지만 비효율</td></tr><tr><td>④ 500만원</td><td>A 1일 + D 1일 단축 가능하지만 비효율</td></tr></tbody></table><p>200만원 이내에서는 B만 2일 단축해도 C 경로가 7일로 남는다. A나 C만 1일 단축하는 방법 역시 6일 목표를 충족하지 못한다.</p></section>
+<section class="card"><div class="sol-step">직접 실습 · 단축 시뮬레이터</div><h3>활동별 단축 일수를 조절하세요</h3><div class="sol-range"><label for="solRangeA"><span>A · 200만원/일</span><span id="solValA"></span></label><input id="solRangeA" type="range" min="0" max="1" step="1" value="0"></div><div class="sol-range"><label for="solRangeB"><span>B · 100만원/일</span><span id="solValB"></span></label><input id="solRangeB" type="range" min="0" max="3" step="1" value="0"></div><div class="sol-range"><label for="solRangeC"><span>C · 200만원/일</span><span id="solValC"></span></label><input id="solRangeC" type="range" min="0" max="2" step="1" value="0"></div><div class="sol-range"><label for="solRangeD"><span>D · 300만원/일</span><span id="solValD"></span></label><input id="solRangeD" type="range" min="0" max="1" step="1" value="0"></div><div class="row between"><b>A → B → D</b><span id="solPath1"></span></div><div class="sol-track"><i id="solBar1"></i></div><div class="row between" style="margin-top:10px"><b>A → C → D</b><span id="solPath2"></span></div><div class="sol-track"><i id="solBar2"></i></div><div class="sol-metrics"><div><small>전체 완료 기간</small><strong id="solDuration"></strong></div><div><small>누적 단축비용</small><strong id="solCost"></strong></div></div><p id="solFeedback" class="sol-feedback" aria-live="polite"></p><div class="sol-controls"><button id="solReset" type="button">초기화</button><button id="solOptimal" class="primary" type="button">최적 정답 적용</button></div><p class="sol-note">실습은 활동별 최소 1일을 가정한다. 원문에는 최대 단축 가능 기간이 별도로 제시되지 않았다.</p></section>
+<section class="card"><h3>핵심 용어 및 암기 포인트</h3><p><b>CPM:</b> 선행관계를 바탕으로 프로젝트 일정의 주공정을 파악하는 기법.</p><p><b>Critical Path:</b> 일반적인 CPM 기준 최장 경로이며 총여유시간이 0인 경로.</p><p><b>Float:</b> 프로젝트 완료를 지연시키지 않고 활동을 늦출 수 있는 여유시간(총여유시간 기준).</p><p><b>Crashing:</b> 추가 비용을 투입하여 일정 단축. <b>Fast Tracking:</b> 순차 작업의 일부를 병렬화하여 일정 단축.</p><div class="sol-formula">주공정 확인 → 최소비용 단축 → 주공정 재계산 → 목표 기간 확인</div><button id="solBackBottom" class="primary" style="width:100%;margin-top:12px" type="button">문제로 돌아가기</button></section></div></dialog></template>
+<dialog id="viewer" aria-label="문제 크게 보기"><nav><button id="smaller" aria-label="축소">−</button><button id="resetZoom">100%</button><button id="larger" aria-label="확대">＋</button><button id="closeZoom">닫기 ✕</button></nav><div id="pan"><img id="big" alt="확대된 문제 및 선택지" draggable="false"></div></dialog>
+<dialog id="confirmExam" aria-label="제출 확인"><h2>시험을 제출할까요?</h2><p id="checkText"></p><nav><button id="backExam">다시 확인</button><button id="finishExam" class="chosen">최종 제출</button></nav></dialog><dialog id="picker" aria-label="문제 목록"><header><b>문제 목록</b><button onclick="this.closest('dialog').close()">닫기 ✕</button></header><nav id="numbers"></nav></dialog>
+<script>
+const $=id=>document.getElementById(id), y=$('year'), s=$('subject'), n=$('num'), result=$('result')
+const base='/auditor/api/v1/learner'
+let drill=null,subjectsCache=null
+let fresh=false,user='',state={stars:{},latest:{},history:[]},all=[],list=[],index=0,busy=false,offset=0
+const current=()=>list[index],key=()=>y.value+'-'+current().number
+const count=q=>q.count||1
+const active=()=>state.active
+const wrong=()=>Object.keys(state.latest).filter(k=>!state.latest[k].correct)
+function menuOpen(show){
+ $('toolnav').hidden=!show
+ $('menu').setAttribute('aria-expanded',String(show))
+ $('menu').textContent=show?'닫기 ×':'☰ 메뉴'
+}
+$('menu').onclick=()=>{menuOpen($('toolnav').hidden);$('data').hidden=$('config').hidden=true}
+$('toolnav').addEventListener('click',event=>{if(event.target.closest('button'))menuOpen(false)})
+$('progress').onclick=()=>{
+ const buttons=list.map((q,i)=>{
+ const b=button(q.number,()=>{$('picker').close();show(i)})
+ if(i===index)b.className='chosen'
+ else if(active()?active().marks[q.number]?.length:state.latest[y.value+'-'+q.number]?.choices.length)b.className='answered'
+ return b
+ })
+ $('numbers').replaceChildren(...buttons)
+ $('picker').showModal()
+ buttons[index]?.scrollIntoView({block:'center'})
+}
+const viewer=$('viewer'),pan=$('pan'),big=$('big')
+let zoomLevel=1,origin,points=new Map()
+function zoomTo(value,x=pan.clientWidth/2,y=pan.clientHeight/2){
+ const next=Math.max(1,Math.min(5,value))
+ const ratio=next/zoomLevel
+ big.style.width=next*100+'%'
+ pan.scrollLeft=(pan.scrollLeft+x)*ratio-x
+ pan.scrollTop=(pan.scrollTop+y)*ratio-y
+ zoomLevel=next
+ $('resetZoom').textContent=Math.round(next*100)+'%'
+}
+let suppressZoom=0
+$('zoom').onclick=event=>{
+ if(performance.now()<suppressZoom){event.preventDefault();return}
+ event.preventDefault()
+ big.src=event.currentTarget.id==='inlineFigure'?$('diagram').src:$('pic').src
+ viewer.showModal()
+ zoomTo(1)
+ pan.scrollTo(0,0)
+}
+$('inlineFigure').onclick=$('zoom').onclick
+$('expand').onclick=()=>$('zoom').click()
+$('closeZoom').onclick=()=>viewer.close()
+viewer.onclose=()=>points.clear()
+$('larger').onclick=()=>zoomTo(zoomLevel+.5)
+$('smaller').onclick=()=>zoomTo(zoomLevel-.5)
+$('resetZoom').onclick=()=>zoomTo(1)
+pan.ondblclick=()=>zoomTo(zoomLevel>1?1:2)
+function distance(){
+ const [a,b]=points.values()
+ return Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))
+}
+pan.onpointerdown=e=>{
+ pan.setPointerCapture(e.pointerId)
+ points.set(e.pointerId,e)
+ if(points.size===2)origin=distance()/zoomLevel
+}
+pan.onpointermove=e=>{
+ const last=points.get(e.pointerId)
+ if(!last)return
+ points.set(e.pointerId,e)
+ if(points.size===1)pan.scrollBy(last.clientX-e.clientX,last.clientY-e.clientY)
+ if(points.size===2){
+ const [a,b]=points.values(),rect=pan.getBoundingClientRect()
+ zoomTo(distance()/origin,(a.clientX+b.clientX)/2-rect.left,(a.clientY+b.clientY)/2-rect.top)
+ }
+}
+pan.onpointerup=pan.onpointercancel=pan.onlostpointercapture=e=>points.delete(e.pointerId)
+function pending(q){
+ const r=state.latest[y.value+'-'+q.number]
+ return q.options.length&&!(r?.attempted??r?.choices.length>0)
+}
+const stars=()=>Object.keys(state.stars)
+const date=t=>new Date(t*1000).toLocaleString('ko-KR')
+const button=(text,fn)=>{let b=document.createElement('button');b.textContent=text;b.onclick=()=>run(fn);return b}
+function line(text){let d=document.createElement('div');d.textContent=text;$('data').append(d)}
+let studyYears=[]
+async function get(path,opts={}){
+ const r=await fetch(path,{cache:'no-store',...opts})
+ if(!r.ok){let d=await r.json().catch(()=>({}));throw Error(r.status===401?'로그인이 만료되었습니다. 다시 로그인하세요.':typeof d.detail==='string'?d.detail:'저장 또는 조회 실패 · 새로고침 후 확인하세요.')}
+ return r.json()
+}
+async function run(fn){
+ if(busy)return
+ busy=true
+ $('msg').textContent=''
+ const main=document.querySelector('main')
+ main.inert=true
+ try{await fn()}catch(e){$('msg').textContent=e.message;window.scrollTo(0,0)}
+ finally{busy=false;main.inert=false}
+}
+async function send(action,extra={}){
+ const prior=active()
+ state=await get(base+'/practice',{method:'POST',headers:{'Content-Type':'application/json','X-Learner-Request':'1','X-Learner-Account':user},body:JSON.stringify({action,year:+y.value,number:current()?.number||1,exam:prior?.id||'',...extra})})
+ offset=Date.now()-state.now*1000
+ if(action==='sync')window.dispatchEvent(new CustomEvent('display-profile',{detail:state.display||{}}))
+ if(prior&&!active()){await finished();return false}
+ return true
+}
+function controls(){
+ const x=active()
+ $('menu').hidden=$('tools').hidden=!user||!!x||!!drill
+ $('paper').hidden=$('timer').hidden=!x
+ y.disabled=!!x
+ s.hidden=!!x
+ $('star').hidden=!user||!!x
+ const left=all.filter(q=>(!s.value||s.value===q.subject)&&pending(q)).length
+ $('fresh').textContent=fresh?'전체로 돌아가기 · 남은 '+left:'미풀이 '+left
+ $('fresh').classList.toggle('chosen',fresh)
+ $('resume').disabled=!state.last
+ $('repeat').textContent='오답 반복 '+due().length
+ $('wrong').textContent='오답노트 '+wrong().length
+ $('stars').textContent='즐겨찾기 '+stars().length
+ $('save').textContent=user+' · 계정에 자동 저장'
+ $('start').disabled=!all.length
+ $('start').textContent=y.value+'년 '+all.length+'문항 시작'
+ if(current())$('star').textContent=state.stars[key()]?'★ 즐겨찾기':'☆ 즐겨찾기'
+ document.querySelector('h1').textContent=x?'모의고사':drill?'집중학습':'기출문제'
+ if(!x)return
+ let filled=0
+ $('marks').replaceChildren(...list.map((q,i)=>{
+ const chosen=x.marks[q.number]||[]
+ const b=button((x.flags?.[q.number]?'★':'')+q.number,()=>{$('marks').parentElement.open=false;show(i)})
+ b.title='선택 '+(chosen.join(', ')||'없음')
+ if(chosen.length===count(q)){filled++;b.className='chosen'}
+ b.setAttribute('aria-current',String(i===index))
+ return b
+ }))
+ $('flag').textContent=x.flags?.[current().number]?'★ 검토 중':'☆ 검토'
+ $('flag').setAttribute('aria-pressed',String(!!x.flags?.[current().number]))
+ $('timer').dataset.progress=filled+' / '+list.length
+ tick()
+}
+function tick(){
+ if(!active())return
+ const left=Math.max(0,active().deadline-Math.floor((Date.now()-offset)/1000))
+ $('timer').classList.toggle('urgent',left<=300)
+ $('timer').textContent='남은 시간 '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+' · 답안 저장 '+$('timer').dataset.progress
+ if(!left&&!busy)run(()=>send('sync'))
+}
+setInterval(tick,1000)
+window.addEventListener('pageshow',e=>{if(e.persisted&&user&&!busy)run(async()=>{const before=active()?.id;await send('sync');if(active()?.id&&before!==active().id)location.reload();else controls()})})
+async function load(number=1){
+ all=await get(y.value)
+ s.replaceChildren(new Option('전체 과목',''))
+ for(const name of new Set(all.map(q=>q.subject)))s.add(new Option(name,name))
+ filter(number)
+}
+function filter(number){
+ list=all.filter(q=>(!s.value||s.value===q.subject)&&(!fresh||pending(q)))
+ $('empty').hidden=!!list.length
+ if(!list.length){
+ index=0;n.replaceChildren()
+ document.querySelector('article').hidden=document.querySelector('footer').hidden=true
+ controls()
+ return
+ }
+ n.replaceChildren(...list.map((q,i)=>new Option(q.number+'번',i)))
+ show(Math.max(0,list.findIndex(q=>q.number===number)))
+}
+function show(i){
+ if(!list[i])return
+ const direction=i<index?-1:1
+ const article=document.querySelector('article')
+ if(i!==index&&document.documentElement.dataset.motion==='on'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   article.getAnimations().forEach(a=>a.cancel())
+   article.animate([{transform:'translateX('+direction*6+'px)',opacity:.55},{transform:'translateX(0)',opacity:1}],{duration:170,easing:'ease-out'})
+ }
+ index=i
+ $('learn').hidden=true
+ $('learn').replaceChildren()
+ $('moreLike').hidden=!user||!!active()||!!drill
+ $('dictionary').hidden=$('issue').hidden=!user||!!active()
+ $('dictionary').open=$('issue').open=false
+ $('termSearch').value=$('issueBody').value=$('issueStatus').textContent=''
+ $('issueType').selectedIndex=0
+ $('issueHistory').replaceChildren()
+ $('memo').hidden=!user||!!active()
+ result.className=''
+ $('memoText').value=state.notes?.[key()]||''
+ $('memoText').oninput()
+ $('memo').open=!!$('memoText').value
+ $('saved').textContent=''
+ const q=current(),path=y.value+'/'+q.number+'/',x=active()
+ n.value=i
+ document.querySelector('article').hidden=document.querySelector('footer').hidden=false
+ $('title').textContent=q.number+'번 · '+q.subject
+ $('modeName').textContent=x?y.value+'년 답안 작성':drill?'복습 진행률':fresh?'미풀이':'공부 모드'
+ $('terms').hidden=true
+ $('terms').replaceChildren()
+ if(q.imageFirst)$('stem').after($('original'))
+ else $('note').after($('original'))
+ $('original').open=q.imageFirst
+ $('original').classList.toggle('primaryImage',q.imageFirst)
+ $('original').querySelector('summary').textContent=q.imageFirst?'문제 및 선택지 이미지':'원본 문제 이미지 보기'
+ $('stem').hidden=q.imageFirst
+ const formats={sql:'SQL',program:'코드',formula:'수식',list:'보기'}
+ $('material').hidden=!q.material
+ $('material').classList.toggle('passage',q.materialType==='passage')
+ $('materialName').hidden=q.materialType==='passage'
+ if(q.figure&&q.material)$('stem').after($('inlineFigure'),$('material'))
+ else if(q.imageFirst)$('original').after($('material'),$('inlineFigure'))
+ else $('stem').after($('material'),$('inlineFigure'))
+ $('materialName').textContent=formats[q.materialType]||''
+ const body=$('materialBody')
+ body.className=q.materialType||''
+ body.textContent=q.material||''
+ if(q.materialType==='passage'&&/^1\. /.test(q.material))body.replaceChildren(...q.material.split('\n').map(v=>node('div',v)))
+ if(q.materialType==='list')body.replaceChildren(...q.material.split('\n').map(v=>node('div',v)))
+ $('inlineFigure').hidden=!q.figure
+ function recoverImage(){
+   if(current()===q){
+     $('inlineFigure').hidden=true
+     $('original').open=true
+     $('stem').after($('original'))
+   }
+ }
+ $('diagram').onerror=q.figure?recoverImage:null
+ if(q.figure)$('diagram').src=path+'figure'
+ $('stem').textContent=q.displayStem||q.stem.replace(/\s+/g,' ').trim()
+ $('raw').open=false
+ $('raw').hidden=!q.stem
+ $('originalText').classList.toggle('codeText',q.code)
+ $('originalText').textContent=[q.stem,...q.labels.map((label,j)=>q.options[j]+'. '+label)].join('\n\n')
+ $('grade').hidden=$('explain').hidden=!!x
+ $('grade').disabled=$('explain').disabled=true
+ $('explain').textContent='해설 확인'
+ $('grade').textContent='정답 확인'
+ $('note').textContent=(q.page?'원본 PDF '+q.page+'페이지 · ':'')+(!q.options.length?'정답 미확보 · 열람 전용':q.status==='FINAL'?'확정 정답':'가답안 기준')
+ $('zoom').href=$('pic').src=path+'image'
+ $('meter').max=drill?drill.keys.length:list.length
+ $('meter').value=drill?drill.pos+1:i+1
+ $('progress').disabled=!!drill
+ $('progress').textContent=(i+1)+' / '+list.length+'　▾'
+ $('next').textContent='다음 문제'
+ $('prev').disabled=i===0
+ $('next').disabled=i===list.length-1
+ result.textContent=count(q)>1?count(q)+'개를 선택하세요':''
+ $('hint').textContent=x?'답안을 선택하면 자동 저장됩니다.':q.imageFirst?'이미지에서 문제와 선택지를 확인하세요.':'추출된 내용이 이상하면 원본 이미지를 확인하세요.'
+ const picked=new Set(x?.marks[q.number]||[])
+ function paint(){
+   Array.from($('choices').children).forEach((b,j)=>{
+     const selected=picked.has(q.options[j])
+     b.classList.toggle('chosen',selected)
+     b.setAttribute('aria-pressed',String(selected))
+   })
+   $('grade').disabled=picked.size!==count(q)
+   if(count(q)>1)result.textContent='복수 선택 · '+picked.size+' / '+count(q)+'개 선택'
+ }
+ $('choices').classList.toggle('vertical',!!q.cards)
+ $('choices').replaceChildren(...q.options.map((c,j)=>{
+   const b=button('',async()=>{
+     const chosen=new Set(picked)
+     if(chosen.has(c))chosen.delete(c)
+     else if(count(q)===1){chosen.clear();chosen.add(c)}
+     else if(chosen.size<count(q))chosen.add(c)
+     else{result.textContent='선택한 답을 먼저 해제하세요.';return}
+     const choices=[...chosen]
+     if(x){if(await send('mark',{choices}))show(i);return}
+     picked.clear();for(const item of chosen)picked.add(item)
+     paint()
+   })
+   if(!q.cards)b.textContent=c+'번'
+   else {
+     const type=q.optionTypes?.[j],value=(q.displayLabels||q.labels)[j]
+     const label=node('span',type||q.displayLabels?value:value.replace(/\s+/g,' ').trim(),'choiceLabel')
+     if(q.choiceFigures){
+       const diagram=node('img','','choiceDiagram')
+       diagram.alt=value
+       diagram.onerror=recoverImage
+       diagram.src=path+'figure?choice='+(j+1)
+       label.replaceChildren(diagram)
+     }
+     if(type){
+       label.classList.add('technical',type)
+       label.prepend(node('span',formats[type],'formatTag'))
+     }
+     b.append(node('span',c,'numberChip'),label)
+   }
+   return b
+ }))
+ paint()
+ $('grade').onclick=()=>run(async()=>{
+ if(x||picked.size!==count(q)||$('grade').disabled)return
+ const choices=Array.from(picked).sort((a,b)=>a-b)
+ let a
+ if(user){if(!await send('grade',{choices}))return;a=state.result;learn(a.study);controls();if(fresh){$('prev').disabled=true;$('next').disabled=false;$('next').textContent='남은 문제 →'}$('data').hidden=true}
+ else a=await get(path+'answer?choice='+choices.join(','))
+ $('grade').disabled=true
+ $('grade').textContent='채점 완료'
+ if(!user){
+ $('learn').replaceChildren(node('b','등록 답안'),node('p',a.answers.map(c=>c+'번 '+((q.displayLabels||q.labels)[q.options.indexOf(c)]||'')).join('\n')),node('p','로그인하면 선택지별 비교와 개인 암기노트를 이용할 수 있습니다.'))
+ addSupplement($('learn'),a.supplement)
+ }
+ $('learn').hidden=true
+ $('explain').disabled=false
+ $('explain').onclick=()=>{
+   const area=$('learn')
+   area.hidden=!area.hidden
+   $('explain').textContent=area.hidden?'해설 확인':'해설 닫기'
+   if(!area.hidden)area.scrollIntoView({block:'start'})
+ }
+ for(const btn of $('choices').children)btn.disabled=true
+ result.className=a.correct?'pass':'miss'
+ result.replaceChildren(node('b',a.correct?'정답입니다':'오답입니다'),node('span','내 답 '+choices.join(', ')+'번　·　인정 답안 '+a.answers.join(', ')+'번'))
+ Array.from($('choices').children).forEach((item,j)=>{
+ if(a.answers.includes(q.options[j]))item.classList.add('right')
+ else if(choices.includes(q.options[j]))item.classList.add('bad')
+ })
+ result.scrollIntoView({block:'nearest'})
+ if(drill){
+ drill.correct+=Number(a.correct)
+ const r=state.reviews[key()]
+ $('drillScore').textContent='정답 '+drill.correct+' / '+(drill.pos+1)+' · '+(r?(r.step?'다음 복습 '+date(r.due):'다음 회차에 다시 풀기'):'복습 완료')
+ $('next').disabled=false
+ $('next').textContent=drill.pos+1===drill.keys.length?'결과 보기':'다음 →'
+ }
+ })
+ controls()
+ if(drill){
+ $('prev').hidden=true
+ $('next').disabled=true
+ $('next').textContent='다음 문제'
+ $('progress').textContent=(drill.pos+1)+' / '+drill.keys.length
+ $('title').textContent=y.value+'년 · '+$('title').textContent
+ }
+ window.scrollTo(0,0)
+}
+
+function panel(){
+ menuOpen(false)
+ $('data').scrollTop=0
+ $('config').hidden=true
+ $('data').hidden=false
+ $('data').replaceChildren(button('닫기 ×',()=>{$('data').hidden=true;history.replaceState(null,'','/practice/');window.scrollTo(0,0)}))
+ window.scrollTo(0,0)
+}
+async function jump(k){
+ fresh=false
+ $('data').hidden=$('config').hidden=true
+ const [year,num]=k.split('-')
+ y.value=year
+ await load(+num)
+}
+function node(tag,text='',cls=''){const e=document.createElement(tag);e.textContent=text;e.className=cls;return e}
+function head(title,desc){
+ panel()
+ $('data').append(node('h2',title),node('p',desc,'sub'))
+}
+function chart(parent,name,ok,total){
+ const row=node('section','','chart'),bar=node('progress')
+ bar.value=ok;bar.max=total||1;bar.setAttribute('aria-label',name)
+ row.append(node('b',name),node('span',total?(100*ok/total).toFixed(1)+'%':'기록 없음'),bar,node('small',ok+' / '+total+'문항'))
+ parent.append(row)
+}
+function review(keys,kind='wrong'){
+ history.replaceState(null,'','?mode='+kind)
+ const labels={wrong:'오답노트',stars:'즐겨찾기',notes:'암기노트'}
+ head(labels[kind],keys.length+'문항 · 문제를 선택하면 다시 풀 수 있습니다.')
+ const area=$('data'),tabs=node('nav'),filters=node('nav'),items=node('section','','entries')
+ for(const [mode,title] of Object.entries(labels)){
+ const a=node('a',title,kind===mode?'current':'')
+ a.href='?mode='+mode;tabs.append(a)
+ }
+ area.append(tabs,filters,items)
+ const subject=k=>state.latest[k]?.subject||state.stars[k]||'기타'
+ const year=node('select'),sub=node('select')
+ for(const [sel,label,values] of [[year,'전체 연도',keys.map(k=>k.split('-')[0]).sort().reverse()],[sub,'전체 과목',keys.map(subject)]]){
+ sel.setAttribute('aria-label',label)
+ sel.add(new Option(label,''))
+ for(const v of new Set(values))sel.add(new Option(v,v))
+ filters.append(sel);sel.onchange=render
+ }
+ function render(){
+ items.replaceChildren()
+ const match=keys.filter(k=>(!year.value||k.startsWith(year.value+'-'))&&(!sub.value||subject(k)===sub.value)).sort((a,b)=>(state.latest[b]?.at||0)-(state.latest[a]?.at||0))
+ if(!match.length)items.append(node('p','조건에 맞는 문항이 없습니다.'))
+ let offset=0
+ function more(){
+ for(const k of match.slice(offset,offset+20)){
+ const r=state.latest[k],card=node('section','','entry')
+ const open=button(k.replace('-','년 ')+'번　›',()=>{location.href='?question='+k})
+ card.append(open,node('b',subject(k)),node('small',r?.choices.length?(r.correct?'정답':'오답')+' · 내 답 '+r.choices.join(', ')+'번':r?'미응답':'미풀이'))
+ if(state.notes?.[k])card.append(node('p',state.notes[k]))
+ if(kind==='stars')card.append(button('★ 해제',async()=>{const [year,number]=k.split('-').map(Number);await send('star',{year,number,favorite:false});keys=stars();controls();render();area.querySelector('.sub').textContent=keys.length+'문항'}))
+ items.append(card)
+ }
+ offset+=20
+ if(offset<match.length){const next=button('더 보기 · 남은 '+(match.length-offset)+'문항',()=>{next.remove();more()});items.append(next)}
+ }
+ more()
+ }
+ render()
+}
+function stats(){
+ const records=Object.entries(state.latest)
+ head('학습 통계','문항별 최근 결과 기준 · 모의고사 미응답 포함')
+ const area=$('data'),ok=records.filter(([,r])=>r.correct).length
+ chart(area,'전체 정답률',ok,records.length)
+ const tabs=node('nav'),charts=node('section')
+ area.append(tabs,charts)
+ for(const group of ['과목','연도']){
+ const b=button(group+'별',()=>draw())
+ tabs.append(b)
+ function draw(){
+ for(const tab of tabs.children)tab.classList.toggle('chosen',tab===b)
+ charts.replaceChildren()
+ const totals=new Map()
+ for(const [k,r] of records){
+ const g=group==='연도'?k.split('-')[0]+'년':r.subject
+ const row=totals.get(g)||[0,0];row[0]+=Number(r.correct);row[1]++;totals.set(g,row)
+ }
+ for(const [name,[hit,total]] of [...totals].sort((a,b)=>group==='연도'?b[0].localeCompare(a[0]):a[1][0]/a[1][1]-b[1][0]/b[1][1]))chart(charts,name,hit,total)
+ }
+ if(group==='과목')draw()
+ }
+ area.append(node('h3','모의고사 이력'))
+ if(!state.history.length)line('아직 응시한 시험이 없습니다.')
+ for(const r of state.history){
+ const d=node('details');d.append(node('summary',summary(r)))
+ for(const [name,[hit,total]] of Object.entries(r.breakdown||{}))chart(d,name,hit,total)
+ area.append(d)
+ }
+ area.append(node('h3','최근 풀이'))
+ for(const [k,r] of records.sort((a,b)=>b[1].at-a[1].at).slice(0,10))line(date(r.at)+' · '+k+' · '+(r.correct?'정답':r.choices.length?'오답':'미응답'))
+}
+function summary(r){return date(r.at)+' · '+r.year+'년 '+(r.expired?'시간 종료':'제출')+' · '+r.score+'/'+r.total+' ('+(100*r.score/r.total).toFixed(1)+'%) · 미완료 '+r.blank}
+async function finished(){
+ await load()
+ $('confirmExam').close()
+ $('picker').close()
+ $('viewer').close()
+ head('모의고사 결과',summary(state.history[0]))
+ for(const [name,[hit,total]] of Object.entries(state.history[0].breakdown||{}))chart($('data'),name,hit,total)
+ $('data').append(button('오답노트 열기',()=>review(wrong())))
+}
+$('resume').onclick=()=>run(()=>jump(state.last))
+$('wrong').onclick=()=>review(wrong())
+$('stars').onclick=()=>review(stars(),'stars')
+$('stats').onclick=stats
+$('star').onclick=()=>run(async()=>{await send('star',{favorite:!state.stars[key()]});controls();$('data').hidden=true})
+$('setup').onclick=()=>{$('data').hidden=true;$('config').hidden=!$('config').hidden}
+$('start').onclick=()=>run(async()=>{
+ const minutes=+$('minutes').value
+ if(!Number.isInteger(minutes)||minutes<1||minutes>300)throw Error('1~300분 사이로 입력하세요.')
+ if(!confirm(y.value+'년 전체 '+all.length+'문항 · '+minutes+'분 시험을 시작할까요?'))return
+ await send('start',{minutes})
+ fresh=false
+ $('config').hidden=true
+ $('marks').parentElement.open=false
+ s.value=''
+ filter(1)
+})
+$('blank').onclick=()=>{
+ const i=Array.from(list,(_,j)=>(index+j+1)%list.length).find(j=>(active().marks[list[j].number]||[]).length<count(list[j]))
+ if(i>=0)show(i);else result.textContent='모든 답안을 작성했습니다.'
+}
+$('flag').onclick=()=>run(async()=>{
+ if(await send('flag',{flagged:!active().flags?.[current().number]}))controls()
+})
+$('submit').onclick=()=>{
+ const x=active()
+ const missing=list.filter(q=>(x.marks[q.number]||[]).length<count(q)).length
+ $('checkText').textContent='작성 완료 '+(list.length-missing)+' / '+list.length+'문항 · 검토 표시 '+Object.keys(x.flags||{}).length+'개\n미완료 '+missing+'문항은 오답으로 처리됩니다. 제출 후 수정할 수 없습니다.'
+ $('confirmExam').showModal()
+}
+$('backExam').onclick=()=>$('confirmExam').close()
+$('finishExam').onclick=()=>run(async()=>{$('confirmExam').close();await send('submit')})
+y.onchange=()=>run(()=>load())
+s.onchange=()=>filter(1)
+n.onchange=()=>show(+n.value)
+// Leave vertical scrolling, browser edge gestures and the full-screen viewer alone.
+const studyArticle=document.querySelector('article')
+let gesture=null
+studyArticle.addEventListener('touchstart',e=>{
+ gesture=null
+ if(document.documentElement.dataset.swipe==='off'||busy||e.touches.length!==1||
+    e.target.closest('button,textarea,input,summary,details,select,#learn,#result')||document.querySelector('dialog[open]'))return
+ const t=e.touches[0]
+ if(t.clientX<24||t.clientX>innerWidth-24)return
+ gesture={x:t.clientX,y:t.clientY,at:performance.now(),key:key()}
+},{passive:true})
+studyArticle.addEventListener('touchmove',e=>{
+ if(!gesture)return
+ if(e.touches.length!==1){gesture=null;return}
+ const t=e.touches[0],dx=Math.abs(t.clientX-gesture.x),dy=Math.abs(t.clientY-gesture.y)
+ if(dy>16&&dy>dx)gesture=null
+},{passive:true})
+studyArticle.addEventListener('touchcancel',()=>{gesture=null})
+studyArticle.addEventListener('touchend',e=>{
+ const g=gesture;gesture=null
+ if(!g||busy||e.touches.length||g.key!==key()||performance.now()-g.at>850)return
+ const t=e.changedTouches[0],dx=t.clientX-g.x,dy=t.clientY-g.y
+ if(Math.abs(dx)<Math.min(100,innerWidth*.19)||Math.abs(dx)<Math.abs(dy)*1.8)return
+ suppressZoom=performance.now()+450
+ if(e.cancelable)e.preventDefault()
+ const target=dx<0?$('next'):$('prev')
+ if(target.disabled||target.hidden||!target.getClientRects().length)return
+ if($('memoText').value!==(state.notes?.[key()]||'')&&!confirm('저장하지 않은 메모가 있습니다. 저장하지 않고 이동할까요?'))return
+ target.click()
+},{passive:false})
+$('prev').onclick=()=>show(index-1)
+$('next').onclick=()=>{if(drill)return run(advance);if(fresh&&!pending(current()))filter(1);else show(index+1)}
+$('fresh').onclick=()=>{fresh=!fresh;$('data').hidden=true;filter(1)}
+$('notes').onclick=()=>review(Object.keys(state.notes||{}),'notes')
+$('memoText').oninput=()=>{$('length').textContent=$('memoText').value.length+' / 2,000';$('saved').textContent=''}
+$('memoSave').onclick=()=>run(async()=>{
+ if(state.notes?.[key()]&&!$('memoText').value.trim()&&!confirm('이 암기노트를 삭제할까요?'))return
+ if(await send('note',{note:$('memoText').value})){
+ $('saved').textContent=state.notes?.[key()]?'저장 완료':'삭제 완료'
+ $('data').hidden=true
+ }
+})
+function due(){
+ return Object.entries(state.reviews||{}).filter(([,r])=>r.due<=state.now)
+ .sort((a,b)=>b[1].misses-a[1].misses||a[1].due-b[1].due).map(([k])=>k)
+}
+async function focus(mode){
+ if(!await send('sync'))return
+ if(active()){location.reload();return}
+ controls()
+ head(mode==='repeat'?'오답 반복학습':'취약 과목 집중학습','한 회차에 최대 10문항을 풉니다.')
+ const pairs=subjectsCache??=await get(base+'/practice/subjects')
+ const valid=new Set(pairs.map(([k])=>k))
+ const ready=due().filter(k=>valid.has(k))
+ const readySet=new Set(ready)
+ function offer(label,keys,target=$('data')){
+ const batch=keys.slice(0,10)
+ if(!batch.length)return
+ const b=button(label+' · '+batch.length+'문항 시작',async()=>{
+ drill={mode,keys:batch,pos:0,correct:0}
+ fresh=false
+ $('drillTitle').textContent=label
+ $('drillScore').textContent='한 문제씩 풀고 채점 후 이동하세요.'
+ $('drill').hidden=false
+ y.parentElement.hidden=true
+ await openDrill()
+ })
+ b.className='chosen'
+ target.append(b)
+ }
+ if(mode==='repeat'){
+ $('data').append(node('section','지금 복습할 오답 '+ready.length+'문항 · 자주 틀린 순','banner'))
+ offer('오답 반복',ready)
+ line('처음 맞힌 뒤 1일 후, 다시 맞히면 3일 후에 복습합니다. 세 번째 정답으로 완료됩니다. 틀리면 처음부터 다시 시작합니다.')
+ const later=Object.entries(state.reviews).filter(([k,r])=>valid.has(k)&&r.due>state.now).sort((a,b)=>a[1].due-b[1].due)
+ if(later.length)line('예약 '+later.length+'문항 · 다음 복습 '+date(later[0][1].due))
+ if(!ready.length)line('지금 풀 오답이 없습니다. 취약 과목에서 새 문제를 풀어 보세요.')
+ for(const k of ready.slice(0,10))line(k.replace('-','년 ')+'번 · '+state.latest[k].subject+' · 오답 '+state.reviews[k].misses+'회')
+ }else{
+ line('과목별 최근 정답률 · 미응답 제외. 5문항 이상 푼 과목 중 정답률이 낮은 순으로 추천합니다.')
+ const groups=new Map()
+ for(const [k,subject] of pairs){
+ if(!groups.has(subject))groups.set(subject,{subject,ok:0,total:0,review:[],unseen:[],again:[]})
+ const g=groups.get(subject),r=state.latest[k]
+ if(r?.choices.length){g.total++;g.ok+=Number(r.correct)}
+ if(readySet.has(k))g.review.push(k)
+ else if(!r?.choices.length)g.unseen.push(k)
+ else if(!state.reviews[k])g.again.push(k)
+ }
+ const ordered=[...groups.values()].sort((a,b)=>Number(b.total>=5)-Number(a.total>=5)||(a.total?a.ok/a.total:2)-(b.total?b.ok/b.total:2)||b.total-a.total)
+ for(const [i,g] of ordered.entries()){
+ const keys=[...g.review.sort((a,b)=>state.reviews[b].misses-state.reviews[a].misses),...g.unseen,...g.again.sort((a,b)=>state.latest[a].at-state.latest[b].at)]
+ const card=node('section','','course')
+ $('data').append(card)
+ if(!i&&g.total>=5)card.append(node('small','추천 과목','tag'))
+ chart(card,g.subject,g.ok,g.total)
+ card.append(node('p',(g.total<5?'진단 단계 · ':'')+'복습 '+g.review.length+' · 미풀이 '+g.unseen.length))
+ if(keys.length)offer(g.subject,keys,card)
+ else line('예약된 복습을 기다리고 있습니다.')
+ }
+ }
+}
+async function openDrill(){
+ $('data').hidden=true
+ const [year,num]=drill.keys[drill.pos].split('-')
+ y.value=year
+ await load(+num)
+ if(!current()||key()!==drill.keys[drill.pos]){location.href='/practice/';return}
+}
+async function advance(){
+ if(drill.pos+1<drill.keys.length){drill.pos++;await openDrill();return}
+ const d=drill
+ $('drillTitle').textContent='집중학습 완료 · '+d.correct+' / '+d.keys.length+' 정답'
+ $('drillScore').textContent='정답률 '+Math.round(100*d.correct/d.keys.length)+'% · 오답 '+(d.keys.length-d.correct)+'문항'
+ document.querySelector('article').hidden=document.querySelector('footer').hidden=true
+ window.scrollTo(0,0)
+}
+$('exitDrill').onclick=()=>{location.href='/practice/?mode='+drill.mode}
+$('repeat').onclick=()=>run(()=>focus('repeat'))
+$('weak').onclick=()=>run(()=>focus('weak'))
+// The index contains question titles and term links only.
+function studyLink(k,items){
+ const [year,num]=k.split('-')
+ const b=button('',async()=>{
+   if(current()&&$('memoText').value!==(state.notes?.[key()]||'')&&!confirm('저장하지 않은 메모를 두고 이동할까요?'))return
+   await jump(k)
+   history.replaceState(null,'','/practice/?question='+k)
+   window.scrollTo(0,0)
+ })
+ b.className='studyLink'
+ b.append(node('strong',year+'년 '+num+'번 · '+items[k][0]),node('span',items[k][1]))
+ return b
+}
+function termRank(d){
+ head('빈출 키워드','본문과 선택지에서 사전 용어를 찾았습니다. 같은 문항의 반복 언급은 1회로 세며, 이미지에만 있는 글자는 집계에서 빠질 수 있습니다.')
+ const host=$('data'),filters=node('div','','indexFilters'),yr=node('select'),sub=node('select'),search=node('input'),results=node('div')
+ yr.setAttribute('aria-label','빈도 연도');sub.setAttribute('aria-label','빈도 과목')
+ yr.add(new Option('전체 연도',''))
+ for(const v of studyYears)yr.add(new Option(v+'년',v))
+ sub.add(new Option('전체 과목',''))
+ for(const name of new Set(Object.values(d.items).map(v=>v[0])))sub.add(new Option(name,name))
+ search.type='search';search.placeholder='용어 또는 영문 약어 검색';search.setAttribute('aria-label','빈출 키워드 검색')
+ filters.append(yr,sub,search);host.append(filters,results)
+ function render(){
+   const pool=new Set(Object.keys(d.items).filter(k=>(!yr.value||k.startsWith(yr.value+'-'))&&(!sub.value||d.items[k][0]===sub.value)))
+   const matches=d.terms.map(t=>({...t,ids:(d.links[t.name]||[]).filter(k=>pool.has(k))}))
+   .filter(t=>t.ids.length&&[t.name,...t.aliases].some(s=>s.toLowerCase().includes(search.value.trim().toLowerCase())))
+   .sort((a,b)=>b.ids.length-a.ids.length||a.name.localeCompare(b.name,'ko'))
+   results.replaceChildren(node('p',pool.size.toLocaleString()+'문항 · '+matches.length+'개 키워드','sub'))
+   if(!matches.length)results.append(node('p','조건에 맞는 용어가 없습니다.'))
+   matches.forEach((t,i)=>{
+     const box=node('details','','topicBox'),line=node('summary'),meter=node('progress')
+     meter.max=matches[0].ids.length;meter.value=t.ids.length;meter.setAttribute('aria-label',t.name+' 상대 빈도')
+     line.append(node('span',(i+1)+'  '+t.name),node('strong',t.ids.length+'문항'),meter)
+     box.append(line)
+     box.ontoggle=()=>{
+       if(!box.open||box.children.length>1)return
+       const trend=new Map()
+       for(const k of t.ids)trend.set(k.slice(0,4),(trend.get(k.slice(0,4))||0)+1)
+       const links=node('div','','topicLinks')
+       box.append(node('p',t.definition),node('p',[...trend].map(([year,count])=>year+'년 '+count+'회').join(' · '),'sub'),button('이 용어 암기하기',()=>memoryCards(d,'term:'+t.name)),links)
+       for(const k of t.ids)links.append(studyLink(k,d.items))
+     }
+     results.append(box)
+   })
+ }
+ yr.onchange=sub.onchange=search.oninput=render;render()
+}
+function similarPanel(d,k){
+ head('연도별 유사 문제',k.replace('-','년 ')+'번 기준 · 다른 연도의 본문과 선택지를 비교합니다. 같은 용어만 나온 문항은 따로 표시합니다.')
+ const host=$('data')
+ host.append(node('p',d.items[k][1],'concept'))
+ if(!d.related.length)host.append(node('p','뚜렷한 유사 문항이 없습니다. 빈출 키워드에서 다른 문제를 찾아보세요.'))
+ for(const r of d.related){
+   const section=node('section','','topicBox')
+   section.append(node('b',r.kind+(r.common.length?' · '+r.common.slice(0,3).join(', '):'')),studyLink(r.key,d.items))
+   host.append(section)
+ }
+ host.append(button('빈출 키워드 보기',()=>termRank(d)))
+}
+function memoryCards(d,focusId=''){
+ head('핵심 암기 카드','카드를 눌러 뒤집고 기억 정도를 표시하세요. 기억한 카드는 1·3·7·14·30·60일 뒤에 다시 나옵니다.')
+ const host=$('data'),tabs=node('select'),wrap=node('div','','deckWrap')
+ const cards=d.terms.map(t=>({id:'term:'+t.name,front:t.name,back:t.definition,ids:d.links[t.name]||[]}))
+ for(const [k,v] of Object.entries(state.notes||{})){
+   if(d.items[k])cards.unshift({id:'note:'+k,front:d.items[k][1],back:v,ids:[k],note:true})
+ }
+ const due=t=>(state.memory?.[t.id]?.due||0)<=Math.floor((Date.now()-offset)/1000)
+ tabs.setAttribute('aria-label','카드 묶음')
+ tabs.className='deckSelect'
+ let queue,pos,review
+ function setup(){
+   const selected=tabs.value
+   const groups=[['due','오늘 복습',cards.filter(t=>due(t)&&state.memory?.[t.id])],['notes','내 암기노트',cards.filter(t=>t.note)],['new','새 카드',cards.filter(t=>!state.memory?.[t.id])],['all','전체 카드',cards]]
+   tabs.replaceChildren()
+   for(const [id,name,list] of groups)tabs.add(new Option(name+' · '+list.length+'장',id))
+   tabs.value=selected|| (focusId?'all':groups[0][2].length?'due':groups[1][2].length?'notes':'new')
+   queue=groups.find(g=>g[0]===tabs.value)[2].slice().sort((a,b)=>b.ids.length-a.ids.length)
+   if(focusId){queue=cards.filter(t=>t.id===focusId);focusId=''}
+   pos=0;review=[];render()
+ }
+ function render(){
+   wrap.replaceChildren()
+   const t=queue[pos]
+   if(!t){
+     wrap.append(node('h3',queue.length?'이번 묶음 완료':'이 묶음에 카드가 없습니다.'))
+     if(review.length)wrap.append(button('다시 볼 '+review.length+'장 복습',()=>{queue=review;review=[];pos=0;render()}))
+     wrap.append(button('카드 목록 새로고침',setup));return
+   }
+   const front=node('button','','memoryFace'),actions=node('div','','memoryActions')
+   let flipped=false
+   function turn(){
+     front.setAttribute('aria-pressed',String(flipped))
+     front.replaceChildren(node('small',t.note?t.ids[0].replace('-','년 ')+'번 · 내 노트':'용어 · '+t.ids.length+'문항'),node('strong',t.front))
+     if(flipped)front.append(node('span',t.back))
+     front.append(node('small',flipped?'앞면 보기':'눌러서 확인'))
+     actions.hidden=!flipped
+   }
+   front.onclick=()=>{flipped=!flipped;turn()}
+   async function mark(known){
+     const [year,number]=(t.ids[0]||Object.keys(d.items)[0]).split('-').map(Number)
+     await send('card',{year,number,card:t.id,known})
+     if(!known)review.push(t)
+     pos++;render()
+   }
+   actions.append(button('다시 보기',()=>mark(false)),button('기억했어요',()=>mark(true)))
+   turn()
+   wrap.append(node('p',(pos+1)+' / '+queue.length+'장 · 다시 보기 '+review.length+'장','sub'),front,actions)
+   if(state.memory?.[t.id])wrap.append(node('small','누적 '+state.memory[t.id].attempts+'회 · '+(due(t)?'복습할 차례':'다음 복습 '+new Date(state.memory[t.id].due*1000).toLocaleDateString('ko-KR'))))
+   if(t.ids.length){
+     const refs=node('details','','topicBox')
+     refs.append(node('summary','연결 문제 '+t.ids.length+'개'))
+     refs.ontoggle=()=>{if(refs.open&&refs.children.length===1)for(const k of t.ids)refs.append(studyLink(k,d.items))}
+     wrap.append(refs)
+   }
+ }
+ tabs.onchange=setup;host.append(tabs,wrap);setup()
+}
+async function openStudyIndex(mode){
+ const k=current()?key():studyYears[0]+'-1'
+ const d=await get(base+'/practice/insights/'+k.replace('-','/'),{headers:{'X-Learner-Account':user}})
+ if(mode==='rank')termRank(d)
+ else if(mode==='similar')similarPanel(d,k)
+ else memoryCards(d)
+}
+for(const id of ['rank','similar','cards'])$(id).onclick=()=>run(()=>openStudyIndex(id))
+$('moreLike').onclick=()=>run(()=>openStudyIndex('similar'))
+
+let glossaryData=[]
+function filterTerms(){
+ const norm=s=>s.toLowerCase().replace(/\s/g,'')
+ const query=norm($('termSearch').value)
+ const found=glossaryData.filter(t=>[t.name,...t.aliases,t.definition].some(v=>norm(v).includes(query)))
+ $('termItems').replaceChildren(node('small',found.length+'개 용어'),...found.map(t=>{
+   const d=node('details')
+   d.append(node('summary',t.name),node('p',t.definition))
+   return d
+ }))
+}
+$('termSearch').oninput=filterTerms
+$('dictionary').ontoggle=async()=>{
+ if(!$('dictionary').open)return
+ try{
+   if(!glossaryData.length)glossaryData=await get(base+'/practice/glossary')
+   filterTerms()
+ }catch(e){$('termItems').textContent=e.message}
+}
+function issuePath(){return base+'/practice/issues/'+key().replace('-','/')}
+async function issueHistory(){
+ const path=issuePath()
+ const history=await get(path)
+ if(path===issuePath())$('issueHistory').replaceChildren(...history.map(t=>node('p',t.category+' · '+t.status+'\n'+t.message+(t.reply?'\n답변 · '+t.reply:''),'concept')))
+}
+$('issue').ontoggle=async()=>{
+ if($('issue').open)try{await issueHistory()}catch(e){$('issueStatus').textContent=e.message}
+}
+$('issueSend').onclick=async()=>{
+ const path=issuePath(),message=$('issueBody').value.trim()
+ if(message.length<2){$('issueStatus').textContent='두 글자 이상 입력하세요.';return}
+ $('issueSend').disabled=true
+ try{
+   const res=await get(path,{method:'POST',headers:{'Content-Type':'application/json','X-Learner-Request':'1','X-Learner-Account':user},body:JSON.stringify({message,category:$('issueType').value})})
+   if(path!==issuePath())return
+   $('issueStatus').textContent=res.message
+   $('issueBody').value=''
+   await issueHistory()
+ }catch(e){if(path===issuePath())$('issueStatus').textContent=e.message}
+ finally{$('issueSend').disabled=false}
+}
+function renderTcp96(){const w=node('section');w.style.cssText='margin:16px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554';w.append(node('strong','TCP 혼잡 윈도우 변화 (고전적 Reno 예시)'));const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 340 226');svg.setAttribute('role','img');svg.setAttribute('aria-label','느린 시작 지수 증가 후 혼잡 회피 선형 증가, 손실 후 회복과 타임아웃 비교');svg.style.width='100%';function e(t,a,v){const x=document.createElementNS(ns,t);for(const [k,z] of Object.entries(a))x.setAttribute(k,z);if(v!=null)x.textContent=v;svg.append(x)}const X=t=>36+t*24,Y=n=>190-n*9;for(const n of [0,4,8,12,16]){e('line',{x1:36,x2:324,y1:Y(n),y2:Y(n),stroke:'#dbe3ec'});e('text',{x:29,y:Y(n)+4,'text-anchor':'end','font-size':10,fill:'#475569'},n)}e('path',{d:'M36 20 V190 H324',stroke:'#64748b',fill:'none'});e('text',{x:4,y:13,'font-size':10,fill:'#475569'},'cwnd (MSS)');e('text',{x:306,y:213,'font-size':10,fill:'#475569'},'RTT');for(let i=0;i<=12;i+=2)e('text',{x:X(i),y:203,'font-size':10,'text-anchor':'middle',fill:'#475569'},i);function line(points,color,dash){e('polyline',{points:points.map(([x,y])=>X(x)+','+Y(y)).join(' '),fill:'none',stroke:color,'stroke-width':2.5,'stroke-dasharray':dash||''})}line([[0,1],[1,2],[2,4],[3,8],[4,16]],'#2563eb');line([[4,16],[5,17],[6,18]],'#16a34a');line([[6,18],[6.6,12],[7.5,9],[8.5,10],[9.5,11]],'#d97706');line([[6,18],[6.6,1],[7.6,2],[8.6,4],[9.6,8]],'#dc2626','4 3');e('line',{x1:36,x2:X(6),y1:Y(16),y2:Y(16),stroke:'#64748b','stroke-dasharray':'3 3'});e('text',{x:38,y:Y(16)-5,'font-size':10,fill:'#475569'},'ssthresh=16');e('text',{x:X(6)+6,y:15,'font-size':10,fill:'#92400e'},'손실');w.append(svg);for(const [c,t] of [['#2563eb','Slow Start: 1→2→4→8→16'],['#16a34a','Congestion Avoidance: 16→17→18'],['#d97706','중복 ACK 3회: 빠른 재전송 / 회복 (18→12→9)'],['#dc2626','타임아웃: cwnd=1로 감소 후 재시작 (점선)']]){const l=node('div',t);l.style.cssText='font-size:13px;margin:6px 0;padding-left:8px;border-left:4px solid '+c;w.append(l)}w.append(node('p','예시: 손실 시 비행 중 데이터가 18 MSS라고 가정하여 새 ssthresh=9 MSS. 두 손실 대응 경로는 서로 다른 가상 시나리오이며 실제 시간 간격은 단순화했다.'));return w}
+function renderTcp92(){const w=node('section','','raid78');w.append(node('strong','TCP 누적 ACK 흐름'));const rows=[['클라이언트 → 서버','Seq=1000 · ACK=3000','정상 수신: 다음 기대 1500'],['클라이언트 → 서버','Seq=1500 · ACK=3000','손실 X: 1500~1999'],['클라이언트 → 서버','Seq=2000 · ACK=3000','도착하더라도 누락 구간 유지'],['서버 → 클라이언트','Seq=3000 · ACK=1500 (ⓐ)','누적 ACK는 1500에 정체'],['클라이언트 → 서버','Seq=1500 (ⓑ) · ACK=4000','손실 구간 재전송 (문제 가정)']];for(const [dir,num,desc] of rows){const b=node('div');b.style.cssText='border:1px solid #cbd5e1;border-radius:8px;padding:10px;margin:8px 0;background:#fff;color:#172554';b.append(node('div',dir),node('strong',num),node('div',desc));if(desc.includes('손실 X'))b.style.borderColor='#dc2626';w.append(b)}return w}
+function renderRaid78(){const wrap=node('section','','raid78');wrap.append(node('strong','RAID 저장 구조 비교'));const configs=[['RAID 0',[['A1','A2','A3'],['B1','B2','B3'],['C1','C2','C3']]],['RAID 1 (2개 미러)',[['A1','A1'],['B1','B1'],['C1','C1']]],['RAID 4',[['A1','A2','P(A)'],['B1','B2','P(B)'],['C1','C2','P(C)']]],['RAID 5',[['A1','A2','P(A)'],['B1','P(B)','B2'],['P(C)','C1','C2']]]];for(const [name,rows] of configs){wrap.append(node('h4',name));const grid=node('div','','raid-grid');grid.style.gridTemplateColumns=`repeat(${rows[0].length},minmax(0,1fr))`;for(let i=0;i<rows[0].length;i++)grid.append(node('span','디스크 '+(i+1),'raid-head'));for(const row of rows)for(const value of row)grid.append(node('span',value,value.startsWith('P(')?'raid-parity':'raid-data'));wrap.append(grid)}wrap.append(node('p','파랑: 데이터 블록 / 주황: 패리티. RAID 4는 패리티가 마지막 디스크에 고정되고 RAID 5는 분산된다.'));return wrap}
+function renderGantt50(){const wrap=node('section','','gantt50');wrap.append(node('strong','간트 차트 · T6 여유시간 시뮬레이션'));const ns='http://www.w3.org/2000/svg';const svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 344 274');svg.setAttribute('role','img');svg.setAttribute('aria-label','T1~T8 작업별 일정과 T6 여유시간');wrap.append(svg);const label=node('label','T6 지연: 0일');const range=document.createElement('input');range.type='range';range.min='0';range.max='20';range.step='1';range.value='0';range.id='gantt50Delay';label.htmlFor=range.id;wrap.append(label,range);const result=node('div','','gantt-result');result.setAttribute('aria-live','polite');wrap.append(result);wrap.append(node('div','빨강: 기존 주공정 · 파랑: 일반 작업 · 초록 점선: 남은 여유','gantt-note'));const reset=node('button','초기화');reset.type='button';reset.onclick=()=>{range.value='0';draw()};wrap.append(reset);function draw(){const delay=Number(range.value),t6=21+delay,t8=Math.max(34,t6),total=t8+6,scale=6.2,X=d=>40+d*scale;svg.replaceChildren();function el(tag,a,text){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);if(text!=null)e.textContent=text;svg.append(e);return e}for(let d=0;d<=45;d+=5){el('line',{x1:X(d),x2:X(d),y1:23,y2:244,stroke:'#e1e7ef'});el('text',{x:X(d),y:16,'font-size':10,'text-anchor':'middle',fill:'#536178'},d)}const rows=[['T1',0,4,1],['T2',4,11,0],['T3',4,13,1],['T4',11,17,0],['T5',13,24,1],['T6',13+delay,t6,0],['T7',24,34,1],['T8',t8,total,1]];rows.forEach(([name,a,b,critical],i)=>{const y=28+i*27;el('text',{x:5,y:y+14,'font-size':12,'font-weight':700,fill:'#19263b'},name);el('rect',{x:X(a),y,width:(b-a)*scale,height:18,rx:3,fill:critical?'#b33a3a':'#2759d7'});el('text',{x:X(a)+3,y:y+13,'font-size':10,fill:'white'},b-a);if(name==='T6'&&t6<34){el('rect',{x:X(t6),y,width:(34-t6)*scale,height:18,rx:2,fill:'#dcfce7',stroke:'#16734d','stroke-dasharray':'3 2'});if(34-t6>=4)el('text',{x:X(t6)+3,y:y+13,'font-size':10,fill:'#166534'},34-t6+'일')}});el('line',{x1:X(34),x2:X(34),y1:23,y2:244,stroke:'#16734d','stroke-dasharray':'4 3'});el('text',{x:X(34),y:259,'text-anchor':'middle','font-size':10,fill:'#166534'},'34일 기준');label.textContent='T6 지연: '+delay+'일';result.textContent='T6 종료 '+t6+'일 · T8 시작 '+t8+'일 · 전체 '+total+'일 · '+(delay<=13?'일정 지연 없음 / 남은 여유 '+(13-delay)+'일':'전체 일정 '+(delay-13)+'일 지연');}range.addEventListener('input',draw);draw();return wrap;}
+function renderJoin53(){const w=node('section','','join53');w.append(node('strong','조인 유형별 결과 비교'));const sel=document.createElement('select');sel.setAttribute('aria-label','조인 유형');for(const [v,t] of [['full','FULL OUTER JOIN'],['inner','INNER JOIN'],['left','LEFT OUTER JOIN'],['right','RIGHT OUTER JOIN']])sel.add(new Option(t,v));w.append(sel);const summary=node('div','','join53summary');summary.setAttribute('aria-live','polite');w.append(summary);const sc=node('div','','join53scroll'),table=document.createElement('table');sc.append(table);w.append(sc);const rows=[[1,'박지성',2,13000],[1,'박지성',4,13000],[2,'김연아',1,7000],[2,'김연아',3,8000],[3,'장미란',null,null],[4,'추신수',5,35000],[4,'추신수',7,22000],[5,null,6,22000]];function draw(){const visible=rows.filter(r=>sel.value==='full'||(sel.value==='inner'&&r[1]!=null&&r[2]!=null)||(sel.value==='left'&&r[1]!=null)||(sel.value==='right'&&r[2]!=null));table.replaceChildren();const head=table.createTHead().insertRow();for(const t of ['고객번호','이름','주문번호','판매가격'])head.append(node('th',t));const body=table.createTBody();for(const r of visible){const tr=body.insertRow();for(const v of r){const td=tr.insertCell();td.textContent=v===null?'NULL':typeof v==='number'?v.toLocaleString('ko-KR'):v;if(v===null)td.className='join53null'}}summary.textContent='차수 4 · 카디날리티 '+visible.length+' (공통 키 통합 기준)';}sel.addEventListener('change',draw);draw();return w;}
+function renderVm100(){const w=node('section');w.style.cssText='margin:16px 0;padding:12px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172554';w.append(node('strong','컨테이너와 가상 머신의 구조 비교'));const ns='http://www.w3.org/2000/svg',v=document.createElementNS(ns,'svg');v.setAttribute('viewBox','0 0 340 240');v.setAttribute('role','img');v.setAttribute('aria-label','컨테이너는 호스트 커널 공유, VM은 독립 게스트 커널');v.style.width='100%';function e(t,a,z){const x=document.createElementNS(ns,t);for(const [k,b] of Object.entries(a))x.setAttribute(k,b);if(z!=null)x.textContent=z;v.append(x)}function text(x,y,t){e('text',{x,y,'text-anchor':'middle','font-size':11,fill:'#172554'},t)}function box(x,y,a,h,t,c){e('rect',{x,y,width:a,height:h,rx:4,fill:c,stroke:'#94a3b8'});text(x+a/2,y+h/2+4,t)}text(82,16,'Docker 컨테이너');text(258,16,'가상 머신 (Type 1)');for(const x of [6,84]){box(x,38,72,34,'앱 + 라이브러리','#dbeafe');box(x,76,72,30,'컨테이너','#dbeafe')}box(6,111,150,28,'컨테이너 런타임','#e0e7ff');box(6,143,150,36,'호스트 OS / 공유 커널','#dcfce7');box(6,183,150,32,'물리 하드웨어','#e2e8f0');for(const x of [182,260]){box(x,38,72,34,'앱 + 라이브러리','#dbeafe');box(x,76,72,63,'게스트 OS','#fef3c7');text(x+36,126,'독립 커널')}box(182,143,150,36,'하이퍼바이저','#e0e7ff');box(182,183,150,32,'물리 하드웨어','#e2e8f0');text(82,232,'OS 수준 가상화');text(258,232,'하드웨어 가상화');w.append(v);const table=document.createElement('table');table.style.cssText='width:100%;font-size:13px;border-collapse:collapse';for(const row of [['구분','컨테이너','VM'],['커널','공유','독립'],['시작','일반적으로 빠름','게스트 OS 부팅'],['격리','프로세스 수준','가상 하드웨어'],['자원','일반적으로 적음','일반적으로 많음']]){const tr=table.insertRow();for(const t of row){const td=tr.insertCell();td.textContent=t;td.style.cssText='border:1px solid #cbd5e1;padding:5px'}}w.append(table);return w;}
+
+function addSupplement(area,data,existing=''){
+ if(!data)return
+ const group=node('section','','v17')
+ group.append(node('strong','추가 설명 · 2026년 A형 가답안 기준'))
+ if(data.explanation.trim()!==existing.trim())group.append(node('p',data.explanation,'v17Text'))
+ if(data.number===10){
+   const btn=node('button','상세 풀이 · 공정압축 시뮬레이션')
+   btn.id='openCrashing'
+   btn.onclick=()=>showCrashing(btn)
+   group.append(btn)
+ }
+ const draw=({50:renderGantt50,53:renderJoin53,78:renderRaid78,92:renderTcp92,96:renderTcp96,100:renderVm100})[data.number]
+ if(draw)group.append(draw())
+ const terms=Object.entries(data.terms).filter(([,v])=>v.trim()!==data.explanation.trim())
+ if(terms.length){
+   group.append(node('b','핵심 용어 · 암기 포인트'))
+   for(const [title,description] of terms){
+     const d=node('details','','term17')
+     d.append(node('summary',title),node('p',description,'v17Text'))
+     group.append(d)
+   }
+ }
+ area.append(group)
+}
+function showCrashing(trigger){
+ const page=$('crashingTemplate').content.firstElementChild.cloneNode(true)
+ document.body.append(page)
+ const put=(id,v)=>{$(id).textContent=v}
+ function updateSolutionSimulation(){const names=['A','B','C','D'],base=[2,4,3,2],prices=[200,100,200,300];const cuts=names.map(n=>Number($('solRange'+n).value));names.forEach((n,i)=>put('solVal'+n,`${base[i]-cuts[i]}일 (${cuts[i]}일 단축)`));const p1=8-cuts[0]-cuts[1]-cuts[3],p2=7-cuts[0]-cuts[2]-cuts[3],days=Math.max(p1,p2),cost=cuts.reduce((v,c,i)=>v+c*prices[i],0);[p1,p2].forEach((p,i)=>{put('solPath'+(i+1),`${p}일${p===days?' · 주공정':''}`);const bar=$('solBar'+(i+1));bar.style.width=(p/8*100)+'%';bar.classList.toggle('critical-bar',p===days)});put('solDuration',days+'일');put('solCost',cost+'만원');const ok=days===6&&cost===300;put('solFeedback',ok?'✓ 목표 6일 달성 · 최소비용 300만원':days<=6?'목표 기간 달성 · 최소 비용과 비교해 보세요.':'목표 6일 · 추가 단축이 필요합니다.');$('solFeedback').style.color=ok?'var(--green)':'var(--muted)'}
+function setSolutionCuts(cuts){['A','B','C','D'].forEach((n,i)=>{$('solRange'+n).value=cuts[i]});updateSolutionSimulation()}
+
+ for(const name of ['A','B','C','D'])$('solRange'+name).oninput=updateSolutionSimulation
+ $('solReset').onclick=()=>setSolutionCuts([0,0,0,0])
+ $('solOptimal').onclick=()=>setSolutionCuts([1,1,0,0])
+ $('closeSolution').onclick=$('solBackBottom').onclick=()=>page.close()
+ page.onclose=()=>{page.remove();trigger.focus({preventScroll:true})}
+ setSolutionCuts([0,0,0,0])
+ page.showModal()
+ page.scrollTop=0
+}
+
+function learn(info){
+ const area=$('learn')
+ area.hidden=false
+ area.replaceChildren()
+ const put=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;area.append(el);return el}
+ put('b','등록 답안 · 저장 완료')
+ put('p',info.answers.join('\n'))
+ if(info.explanation){put('b',info.approved?'승인 해설':'학습 해설 · 검토 전');put('p',info.explanation)}
+ addSupplement(area,info.supplement,info.explanation)
+ if(info.comparison?.length){
+   put('b','선택지별 비교')
+   for(const v of info.comparison){
+     const box=node('div','','optionReview')
+     const badge=v.accepted?'등록 답안':v.selected?'내 오답':'다른 선택지'
+     box.dataset.mark=v.accepted?'answer':v.selected?'wrong':'other'
+     box.append(node('strong',v.number+'번 · '+badge+(v.selected&&v.accepted?' · 내 선택':'')),node('p',v.label))
+     if(v.reason||v.concept)box.append(node('p',v.reason||'관련 용어 · '+v.concept,'concept'))
+     area.append(box)
+   }
+ }
+ const otherTerms=info.terms.filter(t=>!Object.hasOwn(info.supplement?.terms||{},t.split(' · ')[0]))
+ if(otherTerms.length){
+   $('terms').hidden=false
+   $('terms').replaceChildren(node('b','용어 설명'),...otherTerms.map(t=>node('p',t,'concept')))
+ }
+ if(!info.explanation){
+ const id=key(),btn=put('button','AI 해설·암기 포인트 보기'),msg=put('p','PC에서 작성하는 초안입니다. 그림과 표는 해석하지 못할 수 있습니다.')
+ btn.onclick=async()=>{
+ btn.disabled=true;msg.textContent='로컬 모델이 작성 중입니다…'
+ try{
+ const requestDraft=()=>get(base+'/practice/explain/'+id.replace('-','/'),{method:'POST',headers:{'X-Learner-Request':'1','X-Learner-Account':user}})
+ let a=await requestDraft()
+ while(a.pending){
+   msg.textContent='PC에서 해설을 작성 중입니다. 다른 문제로 이동해도 계속 작성되며, 완료 후 이 문항에서 다시 볼 수 있습니다.'
+   await new Promise(resolve=>setTimeout(resolve,5000))
+   if(!msg.isConnected||key()!==id)return
+   a=await requestDraft()
+ }
+ msg.textContent='AI 초안 · 정답 및 근거 확인 필요\n'+a.text
+ btn.hidden=true
+ }catch(e){msg.textContent=e.message;btn.disabled=false}
+ }
+ }
+}
+run(async()=>{
+ if(location.port==='18081')$('home').hidden=true
+ else{
+ const me=await fetch(base+'/auth/me',{cache:'no-store'})
+ if(me.ok){user=(await me.json()).username;document.querySelector("[data-display]").dataset.user=user;await send('sync')}
+ else if(me.status===401)$('home').textContent='로그인하고 기록 저장'
+ else throw Error('계정 확인 실패. 새로고침하세요.')
+ }
+ studyYears=state.years||await get('years')
+ for(const year of studyYears)y.add(new Option(year+'년',year))
+ if(active())y.value=active().year
+ const mode=new URLSearchParams(location.search).get('mode')
+ if(user&&!active()&&mode==='new'){
+ fresh=true
+ for(const year of studyYears){
+ if(Array.from({length:year<2010?100:120},(_,i)=>state.latest[year+'-'+(i+1)]).some(r=>!(r?.attempted??r?.choices.length>0))){y.value=year;break}
+ }
+ }
+ const target=new URLSearchParams(location.search).get('question')
+ if(user&&!active()&&target&&studyYears.includes(Number(target.split('-')[0]))&&/^20[0-9]{2}-[0-9]{1,3}$/.test(target))await jump(target)
+ else await load(active()?.position||1)
+ if(user&&!active()){
+ if(mode==='resume'&&state.last)await jump(state.last)
+ if(mode==='repeat'||mode==='weak')await focus(mode)
+ else if(['rank','similar','cards'].includes(mode))await openStudyIndex(mode)
+ else if(['wrong','stars','notes','setup','stats'].includes(mode))$(mode).onclick()
+ }
+})
+</script></html>

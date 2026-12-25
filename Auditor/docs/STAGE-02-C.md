@@ -1,0 +1,23 @@
+# Stage 02-C — Rich Content & Learning Media Engine v0.3.3
+
+## Upgrade
+Back up MySQL, then extract the complete package into `D:\08.GomsBook-Exam` (contains Auditor/). Preserve .env and all volumes/Secrets/PVCs. Start `scripts\Start-Auditor.ps1` or `scripts\Start-Auditor-K8s.ps1` (then `Open-Auditor-K8s.ps1`). DB migration creates `bank_learning_asset` automatically. Existing source ZIP and text data are unchanged. The local admin URL is `/auditor/admin/` on port 18080 or 18081.
+
+## Administrator workflow
+1. Existing 2026 A questions already in bank: no reimport. Otherwise use Stage 02-B package upload/review/approve/import with Auditor-2026-A-Reanalysis.zip.
+2. Open 문제은행, choose a question and expand original preview separately. In 학습 콘텐츠 및 이미지 관리 choose `full` for a candidate full-question image, `question` for a stem image, or `option-N` for an option image. PNG/JPEG <=4 MiB. Images are independently stored in MySQL (normalized PNG, metadata removed). No existing source image is promoted automatically.
+3. For full-question candidate choose JSON `{"layout":"FULL_IMAGE","stem":[],"options":{}}`, save, then upload the corresponding `2026-NNN-full-candidate.png` at `full`. For structured content select BLOCKS, optionally set `stem` and `options` (keys are option number strings). When blocks exist they REPLACE corresponding text, not append; use text blocks to preserve all prose. A question image is appended after the stem; option images appear below each option. For example:
+```json
+{"layout":"BLOCKS","stem":[{"type":"text","text":"문제 전체 본문"},{"type":"table","rows":[["활동","기간"],["A","2"]]},{"type":"code","language":"sql","text":"SELECT * FROM T;"},{"type":"math","text":"Y=A+B"}],"options":{"1":[{"type":"math","text":"Y=AB"}]}}
+```
+4. Compare with original for missing content and any answer marks. Confirm both review checkboxes and record note, then approve learning media. Finalize official answer with evidence first if available (finalization invalidates learning approval). Re-review after any modification. Public status is only allowed if existing final-answer policy and learning-review gate both pass; no general-user learning API is exposed yet.
+5. For 28 use full candidate or upload four separate choice images plus accurate source text. For 84 use full image or structured KaTeX. Preview checkboxes are not actual grading or learning records. Screen-reader accessibility for full raster questions requires later alt-text enhancement.
+
+## Candidate generation
+Separate candidate archive contains 31 PNGs and candidate-report.json. All are REVIEW_REQUIRED. It is not a question import ZIP; extract it and upload images individually. `tools/prepare_learning_candidates.py` optionally regenerates candidates locally with Python dependencies in `tools/requirements-candidates.txt`; arguments: original PDF, canonical JSON, output directory. Uses exact 2026 profile, converts page-level PDF text rendering mode 2 to 0, confirms 4 circled markers and no stroke markers within every crop. This removes the known mechanism of the bold answer marks, not proof that all visual answer cues or content errors are absent. Only Q28 and Q84 have been visually spot-checked in this stage. Check each image and each option against original. Preserve Q118 omitted option and provisional answer status.
+
+## API and DB
+`GET/PUT /v1/admin/questions/{id}/learning`, `POST/GET/DELETE /v1/admin/questions/{id}/learning/assets/{slot}`, `POST /v1/admin/questions/{id}/learning/review`. Every endpoint admin-authenticated. Revision conflict returns 409. Each mutation returns draft status, clears review except approval itself, logs history; no direct public access to image. Image review records digest per slot. Rich content + review metadata in bank_question.source, image binary in bank_learning_asset. Prior source preview and import schema unchanged. History stores metadata not binary snapshots; deleted/replaced image bytes not recoverable from history.
+
+## Verification
+30 Python tests including actual 120-question ZIP and all 31 candidate image upload paths in SQLite test harness; no auto-approval, draft publication rejected, bad inputs rejected. Syntax checks only on TS/TSX. Actual npm build/typecheck not run (offline package cache missing), MySQL/Docker/K8s/browser tests not run. KaTeX dependency added; npm install required. SQL/Java/etc highlighting is lightweight keyword highlighting, not a full language parser. Table/code/math reconstruction is manual; candidate full-image layout preserves original visual layout. No automatic semantic validation or final-key verification. A-form only as before.

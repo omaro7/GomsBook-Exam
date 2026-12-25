@@ -1,0 +1,16 @@
+import {request,base,type Question} from '../learner/client';
+export type ExamItem=Omit<Question,'terms'>&{position:number;choice:number|null;marked:boolean;answer?:number;knowledge?:{explanation?:string;choices?:{number:number;explanation:string}[];terms?:Question['terms']}};
+export type Counts={total:number;correct:number;wrong:number;unanswered:number};
+export type Result=Counts&{score:number;bySubject:Record<string,Counts>};
+export type Exam={id:string;year:number;scope:string;mode:'ORDERED'|'RANDOM';status:'ACTIVE'|'SUBMITTED';revision:number;reason:string|null;result:Result|null;deadline:string;server_now:string;started_at:string;submitted_at:string|null;items:ExamItem[]};
+export type ExamSummary=Pick<Exam,'id'|'year'|'scope'|'mode'|'result'|'reason'|'submitted_at'>;
+export type Start={year:number;scope:string;mode:'ORDERED'|'RANDOM';minutes:number;count?:number};
+const path=(id:string)=>'/exams/'+encodeURIComponent(id);
+export const currentExam=()=>request<{exam:Exam|null}>('/exams/current');
+export const examHistory=()=>request<{items:ExamSummary[]}>('/exams');
+export const startExam=(body:Start)=>request<Exam>('/exams','POST',body);
+export const getExam=(id:string)=>request<Exam>(path(id));
+export const saveExamItem=(e:Exam,position:number,patch:{choice?:number|null;marked?:boolean})=>request<Exam>(path(e.id)+'/items/'+position,'PUT',{...patch,revision:e.revision});
+export const submitExam=(id:string)=>request<Exam>(path(id)+'/submit','POST');
+export const examAsset=(id:string,position:number,slot:string)=>base+path(id)+'/items/'+position+'/media/'+encodeURIComponent(slot);
+export const reviewItems=(e:Exam,wrongOnly:boolean)=>e.status==='SUBMITTED'?e.items.filter(q=>!wrongOnly||q.choice!==q.answer):[];

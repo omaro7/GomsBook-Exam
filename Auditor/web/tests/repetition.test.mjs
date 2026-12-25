@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {calendar,queues} from '../src/repetition/engine.ts';import {loadRepetition,cardRecord} from '../src/learner/client.ts';
+const plan={today:'2026-12-31',items:[{id:'a',state:'due',due_date:'2026-12-30'},{id:'b',state:'new',due_date:null},{id:'c',state:'scheduled',due_date:'2027-01-01'},{id:'d',state:'scheduled',due_date:'2027-01-01'}],wrong_ids:['q']};
+test('separate due/new/wrong queues preserve server order',()=>assert.deepEqual(queues(plan),{due:['a'],fresh:['b'],wrong:['q']}));
+test('calendar crosses year and excludes overdue',()=>assert.deepEqual(calendar(plan,3),[{day:'2026-12-31',count:0},{day:'2027-01-01',count:2},{day:'2027-01-02',count:0}]));
+test('empty calendar is safe',()=>assert.deepEqual(calendar({today:'',items:[],wrong_ids:[]}),[]));
+test('schedule and revision-aware card rating API',async()=>{const old=globalThis.fetch;try{globalThis.fetch=async(url,options)=>{if(url.endsWith('/repetition'))return {ok:true,json:async()=>plan};assert.deepEqual(JSON.parse(options.body),{rating:'easy',revision:2});return {ok:true,json:async()=>({status:'ok'})}};assert.deepEqual(await loadRepetition(),plan);await cardRecord('a',{rating:'easy',revision:2})}finally{globalThis.fetch=old}});
