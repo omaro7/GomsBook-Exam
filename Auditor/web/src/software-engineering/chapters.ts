@@ -1,3 +1,4 @@
+import type { Chapter } from '../textbook/Chapter'
 export const chapters: Chapter[] = [
   {
     "title": "소프트웨어공학과 생명주기",
@@ -2349,13 +2350,3 @@ export const chapters: Chapter[] = [
     ]
   }
 ]
-interface Chapter {
- title: string
- refs: string
- intro: string
- sections: [string, string | string[][]][]
- example: string
- audit: string
- trap: string
- questions: {stem:string, options:{text:string,correct:boolean,why:string}[]}[]
-}
