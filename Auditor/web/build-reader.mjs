@@ -13,7 +13,7 @@ const {output} = await build({
   }
 })
 if(output.length!==1 || output[0].type!=='chunk') throw Error('Expected one reader bundle')
-const css = await readFile('src/textbook/book.css','utf8')
+const css = await readFile(slug==='database' ? 'src/database/book.css' : 'src/textbook/book.css','utf8')
 const html = `<!doctype html><html lang="ko"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GomsBook-Exam | ${title}</title><style>${css}</style></head>

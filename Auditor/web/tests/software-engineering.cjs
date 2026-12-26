@@ -1,6 +1,6 @@
 const {chromium}=require('playwright')
 const assert=require('node:assert/strict')
-const url=require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../dist-private/'+(process.argv[2] || 'software-engineering')+'.html')).href
+const url=require('node:url').pathToFileURL(require('node:path').resolve(__dirname,'../dist-private/software-engineering.html')).href
 ;(async()=>{
  const browser=await chromium.launch({channel:'chrome'})
  try{
