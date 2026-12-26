@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && vite build admin --config admin/vite.config.ts --outDir ../dist/admin",
+    "build": "tsc --noEmit && vite build && vite build admin --config admin/vite.config.ts --outDir ../dist/admin && node build-reader.mjs",
     "preview": "vite preview",
     "dev:admin": "vite admin --config admin/vite.config.ts"
   },

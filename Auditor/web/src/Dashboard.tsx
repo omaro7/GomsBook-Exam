@@ -22,6 +22,7 @@ export default function Dashboard(){
  <div className="dial" style={{background:'conic-gradient(#58eac6 '+pct+'%,#ffffff32 0)'}}><div><b>{p?Number(pct.toFixed(pct>0&&pct<0.1||pct>99.9&&pct<100?2:1))+'%':'–'}</b><small>학습 진도</small></div></div></div>
    <div className="groupHead"><h2>감리 및 사업관리</h2><a href="/auditor/theory/">이론 · 예상문제 →</a></div>
  <div className="links"><a href="/auditor/theory/#calculations">CPM · PERT · EVM 계산 심화 →</a></div>
+ <div className="groupHead"><h2>소프트웨어공학</h2><a href="/auditor/theory/software-engineering/">이론 · 예상문제 →</a></div>
  <h2>내 문제은행</h2>
  <div className="tiles">{items.map(([label,value,mode],i)=><a key={mode} href={'/practice/?mode='+mode}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true"><path d={icons[i]}/></svg><span>{label}</span><strong>{p?value.toLocaleString():'–'}</strong></a>)}</div>
  {!p?.active&&<div className="focusLinks"><a href="/practice/?mode=repeat">오답 반복 <b>{p?due:'–'}문항</b> →</a><a href="/practice/?mode=weak">취약 과목 집중　→</a></div>}
