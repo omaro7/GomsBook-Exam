@@ -1,0 +1,78 @@
+body{background:#f5f7fa;color:#18263a;font-family:system-ui,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+header{background:linear-gradient(112deg,#102e60,#1752bb)}
+header small,#home{color:#d7e7ff}
+#home{float:right;font-size:14px;text-decoration:none;font-weight:650}
+.panel{border-color:#e0e6ec;border-radius:20px}
+h2,h3{color:#19334d}
+button,input,.source,.trap{border-radius:12px}
+button{border-color:#d7e0ef;color:#19334d;font-weight:600}
+button.active,.primary{color:white;background:#285fca;border-color:#285fca}
+nav button{color:white;background:transparent;border-color:#ffffff55}
+nav button.active{background:white;color:#123d8f;border-color:white}
+button:focus-visible,input:focus-visible{outline:3px solid #2e71dc;outline-offset:3px}
+footer.study-footer .mode-switch,.flow span,.source,.choice.sel:not(.correct):not(.wrong){background:#edf3ff;color:#123d8f;border-color:#afc8f4}
+footer.study-footer{box-shadow:0 -4px 18px #102e600d}
+#bar{background:#58eac6}
+@media(max-width:500px){header small{font-size:11px}#home{font-size:12px}nav button{padding:7px}h1{clear:both}.panel{border-radius:16px}}
+
+/* Reading layout: keep the controls compact and let the header scroll away. */
+@media screen{
+ html{scroll-padding-bottom:calc(var(--hud,0px) + 12px)}
+ header{position:static;display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:10px max(16px,calc((100vw - 1120px)/2))}
+ header>small:not(#stat){display:none}
+ #home{grid-area:1/2;float:none}
+ h1{grid-area:1/1;font-size:20px}
+ nav{grid-area:2/1;margin:0;gap:4px}
+ nav button{font-size:14px;padding:7px 11px;border-radius:9px}
+ #stat{grid-area:2/2;font-size:13px}
+ header .progress{grid-column:1/-1;height:4px;margin:2px 0 0}
+ main{max-width:1152px;margin-top:14px;padding:0 16px}
+ .panel{padding:20px 24px;margin:0 0 14px;border-radius:16px}
+ .panel h2{margin:8px 0;font-size:22px}
+ .panel h3{margin:10px 0 6px;font-size:17px;color:#174995}
+ .panel p{margin:8px 0;line-height:1.65}
+ .panel .row button{font-size:14px;padding:8px 12px}
+ .study-copy,.study-aside{min-width:0}
+ .study-aside .trap{margin:0 0 12px}
+ .study-aside .source summary{line-height:1.55}
+ .study-aside .source details{padding:7px 0}
+ .study-aside .completion-toggle{width:100%;min-height:42px}
+ .study-aside .row{margin-top:10px!important}
+ .study-aside .row .primary{display:none}
+ footer#foot.study-footer{padding:8px max(12px,env(safe-area-inset-right),calc((100vw - 1120px)/2)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left),calc((100vw - 1120px)/2))}
+ footer.study-footer button{min-height:42px;font-size:15px;padding:7px 10px}
+ .choice{margin:6px 0;padding:10px 14px}
+}
+@media screen and (min-width:900px){
+ .theory-view .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,31%);column-gap:28px;align-items:start}
+ .theory-view .panel>.row,.theory-view h2{grid-column:1/-1}
+ .study-aside{border-left:1px solid #e0e6ec;padding-left:22px}
+ .study-copy h3{margin-top:0}
+ .study-copy p{margin:0 0 12px}
+ footer.study-footer{grid-template-columns:2fr 1fr 1fr}
+ footer.study-footer:has(.check-answer){grid-template-columns:1.65fr 1.3fr 1fr 1fr}
+ footer.study-footer .mode-switch,footer.study-footer .check-answer{grid-column:auto}
+}
+@media screen and (max-width:899px){
+ header{padding:8px 12px;gap:4px}
+ h1{font-size:17px}
+ #home{font-size:12px}
+ nav{grid-column:1/-1;justify-content:space-between}
+ nav button{flex:1 0 auto;font-size:13px;padding:7px 4px;border-color:transparent}
+ #stat{grid-area:3/1/4/3;font-size:12px;line-height:1.4}
+ header .progress{grid-row:4}
+ main{margin-top:8px;padding:0 8px}
+ .panel{padding:12px 14px}
+ .panel h2{font-size:19px;margin:6px 0}
+ .panel h3{font-size:16px;margin:6px 0}
+ .panel p{font-size:15px;line-height:1.6;margin:6px 0}
+ .panel .row{font-size:12px;gap:4px}
+ .panel .row button{font-size:13px;padding:7px 9px}
+ .study-aside .trap{font-size:14px;line-height:1.55;padding:9px 12px;margin:10px 0}
+ footer.study-footer{gap:5px}
+ footer.study-footer button{font-size:14px;padding:6px 3px}
+ footer.study-footer:has(.check-answer) .mode-switch,footer.study-footer .check-answer{grid-column:auto;font-size:13px}
+}
+@media screen and (max-height:480px){
+ footer.study-footer button{min-height:32px;font-size:12px}
+}

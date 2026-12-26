@@ -1,0 +1,95 @@
+const assert = require('node:assert/strict')
+const {chromium} = require('playwright')
+const url = require('node:url').pathToFileURL(require('node:path').resolve('../../Temp/auditor-study.html')).href
+async function run(){
+ const browser = await chromium.launch({channel:'chrome'})
+ try {
+ for(const width of [360,390,1280]){
+  const p=await browser.newPage({viewport:{width,height:760}})
+  p.setDefaultTimeout(2500)
+  p.on('pageerror',console.error)
+  await p.goto(url)
+  const click=t=>p.getByText(t,{exact:true}).first().click()
+  const find=s=>p.locator(s)
+  const hud=async()=>{
+   await p.waitForTimeout(80)
+   assert(await p.evaluate(()=>{
+    window.scrollTo(0,document.body.scrollHeight)
+    return document.documentElement.scrollWidth<=innerWidth && document.querySelector('.panel').getBoundingClientRect().bottom<=document.querySelector('footer').getBoundingClientRect().top
+   }))
+  }
+  assert.equal(await find('.toc button').count(),59)
+  await find('input').fill('독립성')
+  assert(await find('#results button').count())
+  await click('이론')
+  await hud()
+  assert(await find('footer button').nth(-2).isDisabled())
+  for(const done of [true,false,true]){
+   await find('.completion-toggle').click()
+   assert.equal(await find('.completion-toggle').getAttribute('aria-pressed'),String(done))
+   assert((await find('#stat').innerText()).includes(done?'1/59':'0/59'))
+   await click('목차')
+   assert.equal((await find('.toc button').first().innerText()).includes('✓'),done)
+   await click('이론')
+  }
+  for(let i=0;i<3;i++) await find('.row button').first().click()
+  await find('.mode-switch').click()
+  const wrong=await p.evaluate(()=>(lessons[0].a+1)%4)
+  await find('.choice').nth(wrong).click()
+  await find('.mode-switch').click()
+  await find('.mode-switch').click()
+  assert.equal(await find('.choice.sel').count(),1)
+  await find('.check-answer').click()
+  await find('.mode-switch').click()
+  await find('.mode-switch').click()
+  assert.equal(await find('.choice.wrong').count(),1)
+  assert.equal(await find('.panel p strong').count(),4)
+  await hud()
+  await find('footer button').last().click()
+  assert.equal(await find('.choice.sel').count(),0)
+  await p.reload()
+  await click('이론')
+  assert(await p.evaluate(()=>idx===1 && saved.answers[0]===false && saved.done.includes(0)))
+  for(const tab of ['오답','즐겨찾기']){
+   await click(tab)
+   await click('삭제')
+   assert((await find('h2').innerText()).includes('(0)'))
+  }
+  await click('조문')
+  assert.equal(await find('details').count(),131)
+  await find('input').fill('제3조')
+  assert(await find('details').count())
+  await click('자료')
+  assert.equal(await find('details').count(),9)
+  await click('목차')
+  await find('.toc button').last().click()
+  assert(await find('footer button').last().isDisabled())
+  await find('.mode-switch').click()
+  assert(await find('footer button').last().isDisabled())
+  await click('자료')
+  p.once('dialog',d=>d.dismiss())
+  await click('학습기록 초기화')
+  assert(await p.evaluate(()=>saved.done.length===1))
+  p.once('dialog',d=>d.accept())
+  await click('학습기록 초기화')
+  await p.reload()
+  assert(await p.evaluate(()=>saved.done.length===0 && idx===0))
+  await p.goto(url+'#calculations')
+  await p.reload()
+  const expected=['13일','(5, 2)','7일, 2일','65만 원','6일, 4일²','20일, 3일','15.87%','(−50, −150)','0.80, 1.20','1,320, −120','1,725','1.20, 0.80']
+  await find('.mode-switch').click()
+  for(const [i,label] of expected.entries()){
+   assert(await p.evaluate(i=>idx===47+i,i))
+   await find('.choice').filter({hasText:label}).first().click()
+   await find('.check-answer').click()
+   assert.equal(await find('.choice.sel.correct').count(),1,label)
+   assert.equal(await find('.panel p strong').count(),4)
+   await hud()
+   if(i<11)await find('footer button').last().click()
+  }
+  console.log(width,'PASS')
+  await p.close()
+ }
+ } finally {await browser.close()}
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,34 @@
+services:
+  db:
+    image: mysql:8.4
+    tmpfs: [/var/lib/mysql]
+    environment:
+      MYSQL_DATABASE: auditor
+      MYSQL_USER: auditor
+      MYSQL_PASSWORD: ephemeral
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+    volumes:
+      - ../../deploy/mysql/init.sql:/docker-entrypoint-initdb.d/001.sql:ro
+    healthcheck:
+      test: ["CMD", "mysql", "--protocol=TCP", "-uauditor", "-pephemeral", "auditor", "-e", "SELECT 1"]
+      interval: 3s
+      retries: 40
+  api:
+    image: gomsbook-auditor-api:latest
+    volumes:
+      - ../../api/app:/app/app:ro
+      - ../../output/restored:/restored:ro
+      - ../../output/learning:/learning:ro
+    environment:
+      DB_USER: auditor
+      DB_PASSWORD: ephemeral
+      DB_NAME: auditor
+      LEARNER_COOKIE_SECURE: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/v1/health', timeout=4)"]
+      interval: 3s
+      retries: 30
+    ports: ["127.0.0.1:18939:8000"]
