@@ -30,10 +30,10 @@ const all=units.flatMap((u,unit)=>u.questions.map((item,j)=>({
 })))
 const digits='①②③④'
 const pad=(n:number)=>String(n).padStart(2,'0')
-function Lesson({index}:{index:number}){
+function Lesson({index,action}:{index:number,action?:React.ReactNode}){
   const u=units[index]
   return <>
-    <section className="card"><span className="tag">{u.part} · {index+1}/{units.length}</span>
+    <section className="card"><div className="row between"><span className="tag">{u.part} · {index+1}/{units.length}</span>{action}</div>
       <h2>{u.name}</h2><p className="small">{u.refs==='보완'?'심화 보완 단원':'2026 A형 연계: '+u.refs+'번'}</p>
       <h3>핵심 이론</h3><p>{u.theory}</p></section>
     <section className="card"><h3>핵심 비교표</h3><table><thead><tr><th>개념</th><th>정의 및 구분</th></tr></thead>
@@ -90,10 +90,11 @@ function App(){
     set({...s,answers,shown:{...s.shown,[q.id]:show},keepWrong:s.filter==='wrong'?q.id:undefined})
   }
   function open(numbers=false){setMap(numbers);dialog.current?.showModal()}
+  const completion=<button className={s.done[s.unit]?'done':''} aria-pressed={!!s.done[s.unit]} onClick={()=>set({...s,done:{...s.done,[s.unit]:!s.done[s.unit]}})}>{s.done[s.unit]?'완료 취소':'학습완료'}</button>
   const menu=<><div className="stats">
-    <div className="stat"><b>{done}/{units.length}</b>학습완료</div>
-    <div className="stat"><b>{graded.length}/{all.length}</b>채점 완료</div>
-    <div className="stat"><b>{graded.length?Math.round(100*(1-wrong.length/graded.length))+'%':'—'}</b>정답률</div>
+    <div className="stat"><b>{done}/{units.length}</b><span className="small">학습완료</span></div>
+    <div className="stat"><b>{graded.length}/{all.length}</b><span className="small">채점 완료</span></div>
+    <div className="stat"><b>{graded.length?Math.round(100*(1-wrong.length/graded.length))+'%':'—'}</b><span className="small">정답률</span></div>
     </div><div className="track"><i style={{width:100*done/units.length+'%'}}/></div>
     <div className="row"><button onClick={()=>start('all')}>전체 예상문제</button>
       <button onClick={()=>start('fav')}>즐겨찾기 ({fav.length})</button>
@@ -106,7 +107,7 @@ function App(){
     <button onClick={()=>{dialog.current?.close();window.print()}}>전체 교재 인쇄 / PDF 저장</button>
     <p className="small">v1.0.0 · {units.length}개 단원 · {all.length}문항<br/>{stored?'학습 기록은 이 브라우저에 저장됩니다.':'저장 불가 · 새로고침 시 기록이 사라질 수 있습니다.'}</p></>
   return <>
-    <header><div className="head"><div><a className="brand" href="/auditor/">← GOMSBOOK EXAM / AUDITOR</a>
+    <header><div className="head"><div><a className="brand" href="/auditor/">GOMSBOOK EXAM / AUDITOR</a>
       <h1>데이터베이스 학습교재</h1></div><div className="row"><button onClick={()=>open()}>☰ 학습 메뉴</button>
       <button onClick={()=>theory()}>이론</button></div></div></header>
     <div className="shell"><aside><h2>학습 목차</h2>{menu}</aside>
@@ -114,7 +115,7 @@ function App(){
       <div className="modebar row"><button className="active">이론 학습</button>
         <button onClick={()=>start('unit')}>단원 예상문제</button><button onClick={()=>start('all')}>전체 문제</button>
         <button onClick={()=>start('wrong')}>오답노트</button></div>
-      <Lesson index={s.unit}/>
+      <Lesson index={s.unit} action={completion}/>
       <section className="card"><h3>시험 대비</h3><p>핵심 비교표를 확인한 뒤 단원별 3문제를 풀고, 해설에서 오답 선택지까지 확인하세요.</p>
         <button className="primary" onClick={()=>start('unit')}>예상문제 풀기 (3문항)</button>
         <p className="small">기출번호는 주제 연계 표시이며 예상문제는 신규 창작 문항입니다. <a href="https://auditor.nia.or.kr/front/guide/bbsView.do?bbsSn=5&amp;nttSn=2201" target="_blank" rel="noopener">NIA 2026년 문제 및 답안 게시글</a></p></section>
@@ -132,7 +133,7 @@ function App(){
       </section>}</main></div>
     <footer className="dock"><div className="dock-inner">{!quiz ? <>
       <button disabled={!s.unit} onClick={()=>theory(s.unit-1)}>이전 단원</button>
-      <button className={s.done[s.unit]?'done':''} aria-pressed={!!s.done[s.unit]} onClick={()=>set({...s,done:{...s.done,[s.unit]:!s.done[s.unit]}})}>{s.done[s.unit]?'완료 취소':'학습완료'}</button>
+      {completion}
       <button className="primary" onClick={()=>start('unit')}>예상문제 풀기</button>
       <button disabled={s.unit===units.length-1} onClick={()=>theory(s.unit+1)}>다음 단원</button>
     </> : <><button onClick={()=>theory()}>현재 단원 이론</button>{q ? <>

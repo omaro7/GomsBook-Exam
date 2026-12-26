@@ -10,6 +10,13 @@ const url=require('node:url').pathToFileURL(require('node:path').resolve(__dirna
   const click=selector=>p.locator(selector).click()
   await p.waitForSelector('aside .unit')
   assert.equal(await p.locator('aside .unit').count(),21)
+  for(const width of [1340,1056,820]){
+    await p.setViewportSize({width,height:820})
+    assert(await p.locator('aside .stat .small').evaluateAll(nodes=>nodes.length===3 && nodes.every(n=>n.getClientRects().length===1 && n.offsetWidth<=n.parentElement.clientWidth)))
+  }
+  await click('main .card button[aria-pressed]')
+  assert.equal(await p.locator('.dock .done').innerText(),'완료 취소')
+  await click('.dock .done')
   await click('.dock button:nth-child(2)')
   await click('.modebar button:nth-child(3)')
   await click('.quiz-head button:first-child')
